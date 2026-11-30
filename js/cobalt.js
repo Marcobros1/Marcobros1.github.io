@@ -32,9 +32,6 @@
     const RAMPA = " .:-=+*#%@";
     const CELDA_X = 8;
     const CELDA_Y = 16;
-    // 20 fotogramas por segundo: el ruido se mueve despacio y a 30 no se nota la diferencia,
-    // pero cada fotograma redibuja miles de glifos
-    const FPS = 20;
     // Resolución del lienzo: hasta 1,25 píxeles físicos por píxel CSS. En pantallas escaladas
     // (1,5 o 2) los glifos de 12 px se siguen leyendo nítidos y el lienzo pesa casi la mitad
     const ESCALA_MAX = 1.25;
@@ -52,7 +49,10 @@
     const FUNDIDO = 72;
     let visible = true;
     let corriendo = false;
-    let ultimo = 0;
+    // Por celda, lo que no cambia entre fotogramas: la máscara de densidad y el
+    // fundido junto a los huecos. Se calculan al medir, no en cada fotograma
+    let mascaras = new Float32Array(0);
+    let fundidos = new Float32Array(0);
     const puntero = { x: -1e4, y: -1e4 };
 
     // Último instante pintado: los repintados fuera del bucle lo reutilizan para
@@ -71,7 +71,7 @@
       columnas = Math.ceil(ancho / CELDA_X);
       filas = Math.ceil(alto / CELDA_Y);
       estrecho = ancho < 960;
-      ctx.font = `${12 * escala}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.font = `${12 * escala}px "Geist Mono", ui-monospace, monospace`;
       ctx.textBaseline = "top";
 
       // Coordenadas en píxeles, relativas al hero. El bloque de texto se mide por
@@ -86,8 +86,20 @@
       });
       const medidas = (sel) => [...hero.querySelectorAll(sel)].map((el) => el.getBoundingClientRect());
       huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn"))];
-      const tarjeta = medidas(".hero__escenario");
+      // El campo de ruido deja libre el sitio del retrato (el del compañero o el ASCII)
+      const tarjeta = medidas(".hero__escenario, .retrato-ascii");
       if (tarjeta.length) huecos.push(caja(tarjeta));
+
+      mascaras = new Float32Array(columnas * filas);
+      fundidos = new Float32Array(columnas * filas);
+      for (let f = 0; f < filas; f++) {
+        for (let c = 0; c < columnas; c++) {
+          const i = f * columnas + c;
+          // Más denso hacia la derecha. Los huecos alrededor del contenido los pone atenuar()
+          mascaras[i] = estrecho ? 0.6 : Math.min(1, Math.max(0.35, (c / columnas - 0.15) / 0.5));
+          fundidos[i] = atenuar(c, f);
+        }
+      }
     }
 
     // 0 dentro de un hueco, 1 a FUNDIDO px o más de cualquiera, y una rampa suave entre medias
@@ -121,14 +133,16 @@
 
       for (let f = 0; f < filas; f++) {
         for (let c = 0; c < columnas; c++) {
-          // Más denso hacia la derecha. Los huecos alrededor del contenido los pone atenuar().
-          const mascara = estrecho ? 0.6 : Math.min(1, Math.max(0.35, (c / columnas - 0.15) / 0.5));
-          let v = ruido(c, f, t) * mascara;
+          const i = f * columnas + c;
+          // Dentro de un hueco no se pinta nada: ni se calcula el ruido
+          const fundido = fundidos[i];
+          if (fundido === 0) continue;
+          let v = ruido(c, f, t) * mascaras[i];
           const d = Math.hypot((c - pc) * 0.5, f - pf);
           if (d < 9) v += (1 - d / 9) * 0.55;
           if (estrecho) v = Math.min(v, 0.42);
           // La atenuación va después de la lupa: el puntero tampoco pinta dentro del hueco
-          v *= atenuar(c, f);
+          v *= fundido;
           if (v < 0.2) continue;
           const glifo = Math.min(RAMPA.length - 1, Math.floor(v * RAMPA.length));
           const capa = Math.min(tintas.length - 1, Math.floor(v * tintas.length));
@@ -152,9 +166,8 @@
         corriendo = false;
         return;
       }
+      // Un dibujo por refresco de pantalla; el ruido avanza con el reloj, no con los fotogramas
       requestAnimationFrame(bucle);
-      if (ahora - ultimo < 1000 / FPS) return;
-      ultimo = ahora;
       pintar(ahora / 1000);
     }
 
@@ -195,7 +208,7 @@
     });
 
     // El lienzo no dispara la carga de la fuente: hay que pedirla
-    const fuente = document.fonts ? document.fonts.load('12px "JetBrains Mono"') : Promise.resolve();
+    const fuente = document.fonts ? document.fonts.load('12px "Geist Mono"') : Promise.resolve();
     fuente.catch(() => {}).then(() => {
       medir();
       pintar(quieto.matches ? 12 : performance.now() / 1000);
@@ -215,6 +228,8 @@
     // revuelto nunca cambia el tamaño del titular, así que el hero (y el campo
     // ASCII que se mide con él) no se mueve durante la animación.
     const final = titular.textContent.trim();
+    // El marcado original (por ejemplo, la palabra de remate en cursiva) se restaura al terminar
+    const original = titular.innerHTML;
     const real = document.createElement("span");
     real.className = "sr-only";
     real.textContent = final;
@@ -247,7 +262,7 @@
         requestAnimationFrame(paso);
       } else {
         titular.classList.remove("descifrar");
-        titular.textContent = final;
+        titular.innerHTML = original;
       }
     }
     requestAnimationFrame(paso);

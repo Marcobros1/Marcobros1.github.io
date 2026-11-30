@@ -1,0 +1,517 @@
+/* ============================================
+   Editorial: sistema tipográfico de la portada.
+   Tres familias, cada una con un papel:
+   - Instrument Serif para los titulares, grandes y con contraste.
+   - Geist Mono para todo lo corto: metadatos, etiquetas, navegación, botones.
+   - Instrument Sans solo para párrafos largos: la mono cansa en texto corrido.
+   El choque entre la serif editorial y la mono técnica es la voz de la web.
+   Sustituye las familias de Cobalt sin tocar cobalt.css.
+   ============================================ */
+
+:root {
+  --font-titular: "Instrument Serif", "Times New Roman", serif;
+  --font-texto: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-lectura: "Instrument Sans", system-ui, sans-serif;
+
+  /* Cobalt reparte su tipografía en tres variables: se redirigen todas a las dos nuevas */
+  --font-display: var(--font-titular);
+  --font-body: var(--font-texto);
+  --font-outlier: var(--font-texto);
+
+  /* La serif es fina: se usa siempre a 400 y gana peso con el tamaño, no con la negrita */
+  --display-weight: 400;
+  --tracking-display: -0.02em;
+
+  /* Escala de titulares: más grande que la de Cobalt, la serif lo pide */
+  --text-display: clamp(3.5rem, 7vw + 1rem, 8.5rem);
+  --text-display-s: clamp(3rem, 5.5vw + 1rem, 7rem);
+  --text-section: clamp(2.5rem, 3vw + 1rem, 4.5rem);
+  --text-title: clamp(1.75rem, 1.2vw + 1.1rem, 2.5rem);
+
+  /* La mono es ancha: el texto corrido va algo más pequeño y con más interlineado */
+  --text-md: 0.9375rem;
+  --text-lead: clamp(1rem, 0.3vw + 0.92rem, 1.1875rem);
+}
+
+body {
+  font-family: var(--font-texto);
+  font-weight: 400;
+  line-height: 1.7;
+  font-feature-settings: "ss01", "ss02";
+}
+
+/* ---------- Titulares en serif ---------- */
+h1,
+h2,
+.page-head__title,
+.project__title,
+.bio__heading,
+.contact__info h2 {
+  font-family: var(--font-titular);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.95;
+}
+
+/* La palabra de remate del titular, en cursiva cobalto */
+.titular-remate {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+/* Los subtítulos de tarjeta y de línea de tiempo son de lectura: mono a peso medio */
+h3,
+.timeline__item h3,
+.indice__nombre {
+  font-family: var(--font-texto);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* Los nombres de proyecto sí son titulares: serif */
+.project__title,
+.indice__nombre {
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--text-title);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* ---------- Texto corrido: Instrument Sans ---------- */
+.hero__sub,
+.page-head__lead,
+.bio__text p,
+.timeline__item p,
+.project__desc,
+.capitulo__lead,
+.codigo__pie,
+.guia__texto {
+  font-family: var(--font-lectura);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.hero__sub,
+.page-head__lead {
+  max-width: 48ch;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.bio__text p,
+.project__desc {
+  max-width: 62ch;
+}
+
+/* ---------- Metadatos y etiquetas: mono pequeña en mayúsculas ---------- */
+.timeline__year,
+.indice__tipo,
+.indice__dato,
+.project__tags li,
+.form__label,
+.codigo__barra,
+.bio__caption,
+.guia__nombre {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Navegación y botones: mono, sin aspecto de tecla ---------- */
+.brand,
+.nav__link {
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.btn {
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   Retrato ASCII del hero (js/retrato-ascii.js)
+   Ocupa el sitio que tenía el retrato del compañero. Tres tintas, tomadas de
+   los tokens: la piel en cobalto claro, lo oscuro en tinta y los labios en cobalto.
+   ============================================ */
+.retrato-ascii {
+  --retrato-piel: oklch(62% 0.12 256);
+  --retrato-oscuro: var(--color-ink);
+  --retrato-labios: var(--color-accent);
+  justify-self: center;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+  /* Aparece cuando el lienzo ya tiene el primer dibujo, sin parpadeo */
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.retrato-ascii.is-listo {
+  opacity: 1;
+}
+
+.retrato-ascii__lienzo {
+  display: block;
+}
+
+/* Sin JavaScript no hay retrato: el hueco no ocupa sitio */
+html:not(.js) .retrato-ascii {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retrato-ascii {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .retrato-ascii {
+    width: min(100%, 320px);
+    margin-top: var(--space-xl);
+  }
+}
+
+/* ============================================
+   Cabecera de caracteres (estilo terminal)
+   Los enlaces se unen con una línea de "=" que rellena el hueco entre ellos.
+   La línea va en un pseudoelemento: los lectores de pantalla no la leen.
+   El enlace activo se marca con corchetes, no con subrayado.
+   ============================================ */
+@media (min-width: 761px) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .brand {
+    flex-shrink: 0;
+  }
+
+  /* La navegación ocupa todo el ancho que queda y reparte la línea entre los enlaces */
+  .site-header .nav {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .site-header .nav__list {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .site-header .nav__list li {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+  }
+
+  /* Cada enlace va precedido por una línea de "=" que llena su hueco */
+  .site-header .nav__list li::before {
+    content: "==================================================================================";
+    flex: 1;
+    min-width: var(--space-md);
+    overflow: hidden;
+    white-space: nowrap;
+    margin-inline: var(--space-sm);
+    font-family: var(--font-texto);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    color: var(--color-rule-2);
+    pointer-events: none;
+  }
+
+  /* Barra de progreso: cada tramo se tiñe de cobalto según se avanza hacia su sección
+     (--relleno, de 0 a 1, lo pone js/santal.js). El color va en el fondo recortado
+     al texto, así que solo se colorean los "=" */
+  .js .site-header .nav__list li::before {
+    background: linear-gradient(
+      to right,
+      var(--color-accent) calc(var(--relleno, 0) * 100%),
+      var(--color-rule-2) calc(var(--relleno, 0) * 100%)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.site-header .nav__link {
+  border-bottom: 0;
+  padding-inline: 0.15em;
+  white-space: nowrap;
+}
+
+.site-header .nav__link:hover {
+  border-bottom: 0;
+  color: var(--color-accent);
+}
+
+/* Activo: entre corchetes y en cobalto */
+.site-header .nav__link[aria-current] {
+  border-bottom: 0;
+  color: var(--color-accent);
+}
+
+.site-header .nav__link[aria-current]::before {
+  content: "[";
+}
+
+.site-header .nav__link[aria-current]::after {
+  content: "]";
+}
+
+/* Móvil: los cuatro enlaces en una rejilla de 2 x 2, sin que uno se quede solo en otra línea */
+@media (max-width: 760px) {
+  .site-header .nav__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 0 var(--space-lg);
+  }
+}
+
+/* ============================================
+   Casos de estudio (Portfolio)
+   Cada caso es un informe técnico: código de caso y titular enorme en serif,
+   una ficha en mono con los datos, el medio a todo el ancho y tres apartados
+   (problema, solución, resultado) en columnas. Rompe la rejilla de tarjetas.
+   ============================================ */
+.casos {
+  display: grid;
+  gap: var(--space-4xl);
+  margin: var(--space-2xl) 0 var(--space-4xl);
+}
+
+.caso {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "cabeza ficha"
+    "medio medio"
+    "informe informe"
+    "enlaces enlaces";
+  gap: var(--space-xl) var(--gap-columns);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-rule-2);
+}
+
+.caso__cabeza { grid-area: cabeza; }
+.caso__ficha { grid-area: ficha; }
+.caso__medio { grid-area: medio; }
+.caso__informe { grid-area: informe; }
+.caso__enlaces { grid-area: enlaces; }
+
+.caso__codigo {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.caso__titulo {
+  margin: 0;
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 6vw + 1rem, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.caso__resumen {
+  margin: var(--space-lg) 0 0;
+  max-width: 40ch;
+  font-family: var(--font-lectura);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+/* Ficha: pares etiqueta y valor en mono, alineados como una tabla de datos */
+.caso__ficha {
+  align-self: end;
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+}
+
+.caso__ficha div {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+  border-bottom: 1px dashed var(--color-rule-2);
+}
+
+.caso__ficha dt {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.caso__ficha dd {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* El dato que define el caso, grande y en cobalto */
+.caso__ficha .caso__dato {
+  font-family: var(--font-titular);
+  font-size: 2.5rem;
+  line-height: 0.9;
+  color: var(--color-accent);
+}
+
+.caso__medio {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-rule-2);
+  background: var(--color-graphite);
+}
+
+.caso__medio img,
+.caso__medio video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.caso__informe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+/* Rótulos de sistema: "--Problema", en mono, como etiquetas de un informe */
+.caso__rotulo {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.caso__informe p {
+  margin: 0;
+  font-family: var(--font-lectura);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+
+.caso__enlaces {
+  margin: 0;
+}
+
+.caso__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Móvil y tableta: todo en una columna */
+@media (max-width: 960px) {
+  .caso {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "cabeza"
+      "ficha"
+      "medio"
+      "informe"
+      "enlaces";
+  }
+
+  .caso__informe {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+/* ============================================
+   Estado en directo de las APIs (js/estado-apis.js)
+   Etiqueta en mono con un punto de color: gris al comprobar, ámbar latiendo
+   mientras Render arranca la API, verde en línea y rojo si no responde.
+   El texto dice lo mismo que el color, para quien no distinga los tonos.
+   ============================================ */
+.estado-api {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-2);
+}
+
+.estado-api[hidden] {
+  display: none;
+}
+
+.estado-api__punto {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+.estado-api[data-estado="despertando"] .estado-api__punto {
+  background: oklch(75% 0.15 75);
+  animation: estado-latido 1.2s ease-in-out infinite;
+}
+
+.estado-api[data-estado="en-linea"] .estado-api__punto {
+  background: oklch(72% 0.17 150);
+  box-shadow: 0 0 0 3px oklch(72% 0.17 150 / 0.2);
+}
+
+.estado-api[data-estado="caida"] .estado-api__punto {
+  background: var(--color-error);
+}
+
+@keyframes estado-latido {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estado-api[data-estado="despertando"] .estado-api__punto {
+    animation: none;
+  }
+}

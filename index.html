@@ -50,15 +50,18 @@
   <link rel="icon" href="assets/images/favicon.ico?v=3" sizes="any">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=3">
   <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/fuentes-cobalt.css">
+  <link rel="stylesheet" href="css/fuentes-editorial.css?v=2">
   <link rel="stylesheet" href="css/tokens.css?v=23">
   <link rel="stylesheet" href="css/cobalt.css?v=33">
   <link rel="stylesheet" href="css/santal.css?v=15">
-  <script src="js/cobalt.js?v=27" defer></script>
+  <link rel="stylesheet" href="css/tipografia.css?v=8">
+  <script src="js/cobalt.js?v=30" defer></script>
   <script src="js/codigo-fondo.js?v=4" defer></script>
   <script src="js/codigo-en-vivo.js?v=5" defer></script>
   <script src="js/contacto.js?v=1" defer></script>
-  <script src="js/santal.js?v=9" defer></script>
+  <script src="js/retrato-ascii.js?v=2" defer></script>
+  <script src="js/estado-apis.js?v=3" defer></script>
+  <script src="js/santal.js?v=10" defer></script>
 </head>
 <body>
 
@@ -93,7 +96,7 @@
       <section class="hero escena__capa" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero__texto">
-            <h1 id="hero-title">Hago software que se puede mantener.</h1>
+            <h1 id="hero-title">Hago software que se puede <span class="titular-remate">mantener.</span></h1>
             <p class="hero__sub">
               Soy <strong>Marco</strong>, ingeniero informático. Hago juegos en Unity, APIs REST, bases de datos y herramientas de visión por computador, y los publico en GitHub, GitLab e itch.io.
             </p>
@@ -103,9 +106,9 @@
             </div>
           </div>
 
-          <!-- Hueco del retrato: el acompañante se coloca aquí, en grande, mientras
-               el hero está a la vista, y salta a la esquina al bajar (js/cobalt.js) -->
-          <div class="hero__escenario" aria-hidden="true"></div>
+          <!-- Retrato en caracteres (js/retrato-ascii.js), dibujado desde marco-cara.png.
+               Es decorativo: el compañero de la esquina es el retrato con texto alternativo -->
+          <div class="retrato-ascii" data-imagen="assets/images/marco-cara.png?v=2" aria-hidden="true"></div>
         </div>
       </section>
     </div>
@@ -288,6 +291,94 @@
         </p>
       </div>
 
+      <!-- ============ CASOS DE ESTUDIO ============ -->
+      <!-- Dos proyectos contados a fondo. Datos de AGENTS.md, del repositorio público de
+           BRLoop (releases, tests/README.md) y de la ficha del TFG en Theseus -->
+      <section class="casos" aria-labelledby="casos-titulo">
+        <h2 class="sr-only" id="casos-titulo">Casos de estudio</h2>
+
+        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask">
+          <header class="caso__cabeza">
+            <p class="caso__codigo">CASO.01</p>
+            <h3 class="caso__titulo" id="caso-your-mask">Your Mask</h3>
+            <p class="caso__resumen">Un plataformero 2D donde cada máscara es una parte de la personalidad del protagonista, y jugar es recomponerla.</p>
+          </header>
+
+          <dl class="caso__ficha">
+            <div><dt>Tipo</dt><dd>Trabajo de fin de grado</dd></div>
+            <div><dt>Papel</dt><dd>Investigación, diseño y desarrollo, en solitario</dd></div>
+            <div><dt>Stack</dt><dd>Unity, C#</dd></div>
+            <div><dt>Año</dt><dd>2025 · LAB University (Finlandia)</dd></div>
+            <div><dt>Nota</dt><dd class="caso__dato">10</dd></div>
+          </dl>
+
+          <figure class="caso__medio">
+            <video controls preload="none" poster="assets/images/juegos/your-mask.webp?v=1" aria-label="Partida de Your Mask, 3 minutos 20 segundos">
+              <source src="assets/videos/demo.mp4" type="video/mp4">
+              <a href="assets/videos/demo.mp4">Descargar el vídeo de Your Mask</a>.
+            </video>
+          </figure>
+
+          <div class="caso__informe">
+            <section>
+              <h4 class="caso__rotulo">--Problema</h4>
+              <p>¿Puede un videojuego servir para explorar la identidad? El TFG parte de la teoría de la persona de Carl Jung y de la idea del mundo como voluntad y representación de Schopenhauer.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Solución</h4>
+              <p>Las máscaras son la mecánica central: cada una representa un aspecto de la psique del protagonista. Resolviendo retos y explorando el mundo, el jugador reconstruye su verdadero yo.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Resultado</h4>
+              <p>Juego completo y memoria de investigación, calificados con un 10. La memoria está publicada en abierto en Theseus, el repositorio de las universidades de ciencias aplicadas de Finlandia.</p>
+            </section>
+          </div>
+
+          <p class="caso__enlaces">
+            <a href="https://www.theseus.fi/handle/10024/892691" target="_blank" rel="noopener">Leer la memoria en Theseus <span aria-hidden="true">↗</span></a>
+          </p>
+        </article>
+
+        <article class="caso" id="brloop" aria-labelledby="caso-brloop">
+          <header class="caso__cabeza">
+            <p class="caso__codigo">CASO.02</p>
+            <h3 class="caso__titulo" id="caso-brloop">BRLoop</h3>
+            <p class="caso__resumen">Un reproductor de audio de Wii y GameCube que respeta los puntos de bucle de cada canción, sin convertir el fichero.</p>
+          </header>
+
+          <dl class="caso__ficha">
+            <div><dt>Tipo</dt><dd>Aplicación de escritorio, código abierto (MIT)</dd></div>
+            <div><dt>Papel</dt><dd>Desarrollo completo, en solitario</dd></div>
+            <div><dt>Stack</dt><dd>C, Python y PowerShell para las pruebas</dd></div>
+            <div><dt>Versión</dt><dd>1.0.1 · Windows</dd></div>
+            <div><dt>Pruebas</dt><dd class="caso__dato">180</dd></div>
+          </dl>
+
+          <figure class="caso__medio">
+            <img src="assets/images/software/brloop.webp?v=2" alt="Ventana de BRLoop con tres ficheros BRSTM en la biblioteca, la información del fichero abierto y los controles de reproducción" width="1280" height="720" loading="lazy">
+          </figure>
+
+          <div class="caso__informe">
+            <section>
+              <h4 class="caso__rotulo">--Problema</h4>
+              <p>Las canciones de los juegos de Wii y GameCube vienen en BRSTM, con un punto de bucle para sonar sin fin. Para escucharlas en el ordenador, lo habitual es convertirlas, y en la conversión el bucle se pierde.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Solución</h4>
+              <p>Un núcleo en C que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés. Nada del fichero se da por bueno sin comprobarlo antes.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Resultado</h4>
+              <p>180 comprobaciones contra vgmstream, la herramienta de referencia: el audio decodificado sale idéntico byte a byte, y 38 ficheros corruptos a propósito fallan con el código de error exacto. Cada versión se publica sola desde una etiqueta de Git.</p>
+            </section>
+          </div>
+
+          <p class="caso__enlaces">
+            <a href="https://github.com/Marcobros1/brloop" target="_blank" rel="noopener">Ver el código en GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </article>
+      </section>
+
       <!-- Índice: todos los proyectos de un vistazo, con su tipo y dónde verlo -->
       <section aria-labelledby="indice-title">
         <h2 class="sr-only" id="indice-title">Índice de proyectos</h2>
@@ -356,25 +447,6 @@
       </div>
 
       <section class="projects" aria-label="Juegos">
-
-        <article class="project cut" id="your-mask">
-          <div class="project__media project__media--portada">
-            <video controls preload="none" poster="assets/images/juegos/your-mask.webp?v=1" aria-label="Partida de Your Mask, 3 minutos 20 segundos">
-              <source src="assets/videos/demo.mp4" type="video/mp4">
-              <a href="assets/videos/demo.mp4">Descargar el vídeo de Your Mask</a>.
-            </video>
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">Your Mask</h3>
-            <p class="project__desc">
-              Plataformero 2D con narrativa sobre identidad y autopercepción, donde las
-              máscaras son la mecánica central. Influido por Jung y Schopenhauer.
-              Investigación y producción individual completa, con calificación 10.
-            </p>
-            <ul class="project__tags"><li>Unity</li><li>C#</li><li>Narrativa</li><li>Psicología</li></ul>
-            <a class="project__link" href="https://www.theseus.fi/handle/10024/892691" target="_blank" rel="noopener">Ver en Theseus ↗</a>
-          </div>
-        </article>
 
         <article class="project cut" id="randomazer">
           <div class="project__media project__media--portada">
@@ -491,23 +563,9 @@
             <a class="project__link" href="https://rastro-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/rastro-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-rastro" target="_blank" rel="noopener">Código de la API ↗</a>
+            <!-- Estado en directo de la API (js/estado-apis.js). Sin JavaScript se queda oculto -->
+            <p class="estado-api" data-api="api-rastro" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
-          </div>
-        </article>
-
-        <article class="project cut" id="brloop">
-          <div class="project__media project__media--portada">
-            <img src="assets/images/software/brloop.webp?v=2" alt="Ventana de BRLoop con tres ficheros BRSTM en la biblioteca, la información del fichero abierto y los controles de reproducción" width="1280" height="720" loading="lazy">
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">BRLoop</h3>
-            <p class="project__desc">
-              Reproductor de ficheros BRSTM, el formato de audio de Wii y GameCube,
-              que respeta los puntos de bucle de cada archivo sin convertirlos.
-              Núcleo en C y aplicación de escritorio para Windows, con tests automatizados.
-            </p>
-            <ul class="project__tags"><li>C</li><li>Audio</li><li>Escritorio</li><li>Tests</li></ul>
-            <a class="project__link" href="https://github.com/Marcobros1/brloop" target="_blank" rel="noopener">Ver en GitHub ↗</a>
           </div>
         </article>
 
@@ -535,6 +593,8 @@
             <ul class="project__tags"><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>JWT</li><li>Render</li></ul>
             <a class="project__link" href="https://api-fitval-marcodemiguel.onrender.com/docs" target="_blank" rel="noopener">Ver la API y Swagger ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+            <p class="estado-api" data-api="api-fitval" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
+            <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
 

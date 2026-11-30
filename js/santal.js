@@ -122,7 +122,68 @@
     marcar();
   }
 
+  /* ---------- Cabecera: la línea de "=" se rellena con el avance ---------- */
+  // Cada tramo de "=" va antes de un enlace y se llena mientras se recorre la sección
+  // anterior: el tramo de Biografía, durante Inicio; el de Portfolio, durante Biografía.
+  // Se llena del todo justo cuando su enlace se marca como activo (misma línea, a un
+  // tercio de la pantalla). El primer tramo, el de Inicio, está lleno desde el principio.
+  // No es una animación, es el estado de la lectura: se mantiene con movimiento reducido.
+  function iniciarProgreso() {
+    const tramos = [...document.querySelectorAll(".site-header .nav__list li")];
+    const secciones = tramos.map((li) => {
+      const a = li.querySelector('a[href^="#"]');
+      return a ? document.getElementById(a.getAttribute("href").slice(1)) : null;
+    });
+    if (!tramos.length || secciones.some((s) => !s)) return;
+
+    // Posición de cada sección en la página; solo cambia si cambia la maquetación
+    let inicios = [];
+    let tope = 0;
+    function medir() {
+      inicios = secciones.map((s, i) => (i === 0 ? 0 : s.getBoundingClientRect().top + window.scrollY));
+      // La última sección puede no llegar a la línea si la página se acaba antes:
+      // su tramo se completa al llegar al final
+      tope = document.documentElement.scrollHeight - window.innerHeight + window.innerHeight / 3;
+    }
+
+    let pendiente = false;
+    const valores = [];
+    function pintar() {
+      pendiente = false;
+      const lectura = window.scrollY + window.innerHeight / 3;
+      tramos.forEach((li, i) => {
+        let v = 1;
+        if (i > 0) {
+          const desde = inicios[i - 1];
+          const hasta = Math.min(inicios[i], tope);
+          v = Math.min(1, Math.max(0, (lectura - desde) / Math.max(1, hasta - desde)));
+        }
+        // Solo se escribe si cambia de forma visible: evita estilos en cada píxel de scroll
+        const redondeado = Math.round(v * 1000) / 1000;
+        if (valores[i] !== redondeado) {
+          valores[i] = redondeado;
+          li.style.setProperty("--relleno", String(redondeado));
+        }
+      });
+    }
+
+    const programar = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(pintar);
+    };
+    window.addEventListener("scroll", programar, { passive: true });
+    // Fuentes, imágenes y el propio tamaño de ventana cambian dónde empieza cada sección
+    new ResizeObserver(() => {
+      medir();
+      programar();
+    }).observe(document.body);
+    medir();
+    pintar();
+  }
+
   iniciarNavegacion();
+  iniciarProgreso();
   iniciarComentarios();
   iniciarTonos();
 
