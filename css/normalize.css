@@ -1,0 +1,152 @@
+/* ============================================ */
+/*  normalize.css — reset hecho a mano         */
+/*  Sin librerías externas. Solo lo necesario.  */
+/* ============================================ */
+
+/* ---------------------------------------- */
+/*  1. MODELO DE CAJAS UNIVERSAL            */
+/* ---------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  box-sizing: border-box;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* ---------------------------------------- */
+/*  2. MARGENES Y PADDINGS                 */
+/* ---------------------------------------- */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd,
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------- */
+/*  3. LISTAS SIN ESTILO                   */
+/* ---------------------------------------- */
+ul,
+ol {
+  list-style: none;
+}
+
+/* ---------------------------------------- */
+/*  4. MEDIOS (img, video, svg, canvas)     */
+/* ---------------------------------------- */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* ---------------------------------------- */
+/*  5. TIPOGRAFÍA HEREDADA                  */
+/* ---------------------------------------- */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------------------------------------- */
+/*  6. FORMULARIOS                         */
+/* ---------------------------------------- */
+input,
+textarea,
+select {
+  background: transparent;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ---------------------------------------- */
+/*  7. ENLACES SIN SUBRAYADO               */
+/* ---------------------------------------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------- */
+/*  8. ACCESIBILIDAD: FOCUS VISIBLE         */
+/* ---------------------------------------- */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------- */
+/*  9. ELEMENTOS DE SECCIÓN                 */
+/* ---------------------------------------- */
+address {
+  font-style: normal;
+}
+
+b, strong {
+  font-weight: 700;
+}
+
+small {
+  font-size: 0.8em;
+}
+
+sub, sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+
+/* ---------------------------------------- */
+/* 10. RESALTE DE BÚSQUEDA Y SELECCIÓN     */
+/* ---------------------------------------- */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------------------------------------- */
+/* 11. ACCESIBILIDAD: RESPETA PREF. MOVIM.  */
+/* ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

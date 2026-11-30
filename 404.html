@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | Marco de Miguel Parga</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
+  <!-- Las antiguas páginas sueltas viven ahora como secciones de la portada.
+       GitHub Pages no admite redirecciones del servidor, así que se hacen aquí -->
+  <script>
+    (function () {
+      var secciones = {
+        "/pages/biografia.html": "#biografia",
+        "/pages/portfolio.html": "#portfolio",
+        "/pages/contacto.html": "#contacto"
+      };
+      var destino = secciones[location.pathname];
+      if (destino) location.replace("/" + destino);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070b16; color: #eef2fb; font-family: system-ui, sans-serif; text-align: center; }
+    a { color: #9cb8ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Esta página no existe</h1>
+    <p><a href="/">Volver al portafolio de Marco</a></p>
+  </main>
+</body>
+</html>

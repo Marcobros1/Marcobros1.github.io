@@ -1,0 +1,283 @@
+/* ============================================
+   Santal: escenas de scroll.
+   Cada .escena es un contenedor alto; su .escena__capa es sticky y
+   ocupa una pantalla, así que se queda quieta mientras dura la escena.
+   js/santal.js publica --p (0 a 1) en la escena; aquí solo se usan
+   transform y opacity, que no cambian la maquetación ni empujan nada.
+   Sin la clase santal-escenas (sin JS o con movimiento reducido)
+   todo queda en su estado normal.
+   ============================================ */
+
+/* ---------- Estructura común (solo escritorio: en móvil no hay escenas fijas) ---------- */
+@media (min-width: 961px) {
+  .santal-escenas .escena {
+    position: relative;
+  }
+
+  /* La capa se pega bajo la cabecera de navegación (72 px) y ocupa el resto de la pantalla */
+  .santal-escenas .escena__capa {
+    position: sticky;
+    top: 72px;
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
+  }
+}
+
+/* ---------- Escena del hero ---------- */
+/* Dura dos pantallas: una en la que se ve el hero y otra en la que se aleja */
+@media (min-width: 961px) {
+  .santal-escenas .escena--hero {
+    height: 200vh;
+    height: 200dvh;
+  }
+
+  .santal-escenas .escena--hero .hero {
+    display: flex;
+    align-items: center;
+  }
+
+  /* La perspectiva va en el padre directo del titular: solo afecta a sus hijos inmediatos */
+  .santal-escenas .escena--hero .hero > .container {
+    width: 100%;
+    perspective: 1200px;
+  }
+
+  /* El titular retrocede en profundidad y se desvanece en la segunda mitad del recorrido */
+  .santal-escenas .escena--hero .hero__texto {
+    transform-origin: 30% 50%;
+    transform:
+      translateZ(calc(var(--p, 0) * -600px))
+      rotateX(calc(var(--p, 0) * 18deg));
+    opacity: calc(1 - max(0, var(--p, 0) - 0.4) * 1.6);
+    will-change: transform, opacity;
+  }
+}
+
+/* ---------- Capítulo: tarjetas que entran escalonadas al bajar ---------- */
+/* --p va de 0 (el capítulo asoma por abajo) a 1 (sale por arriba) */
+@media (min-width: 961px) {
+  /* Las tarjetas entran escalonadas en el primer tercio del recorrido.
+     Sin transición: la entrada de cobalt.js (600 ms) haría que siguieran al scroll con retraso */
+  .santal-escenas .capitulo .project {
+    --entrada: clamp(0, (var(--p, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
+    opacity: var(--entrada);
+    transform: translateY(calc((1 - var(--entrada)) * 48px));
+    transition: none;
+  }
+
+  .santal-escenas .capitulo .project:nth-child(2) { --orden: 1; }
+  .santal-escenas .capitulo .project:nth-child(3) { --orden: 2; }
+  .santal-escenas .capitulo .project:nth-child(4) { --orden: 3; }
+}
+
+
+/* ---------- Página larga: enlace de la sección visible ---------- */
+/* js/santal.js marca la sección activa con aria-current="true" (no es otra página, es una parte de esta).
+   Mismo aspecto que el enlace de página actual de cobalt.css */
+.nav__link[aria-current="true"] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ---------- Página larga: se oscurece por secciones ---------- */
+/* Cuatro tonos: Inicio (papel), Biografía (azul claro), Portfolio (azul oscuro), Contacto (azul noche).
+   Cada sección sustituye en sí misma las variables de color de Cobalt, así todo lo que pinta Cobalt
+   dentro (tarjetas, etiquetas, botones, formulario) sigue su tono sin tocar cobalt.css.
+   El cambio de color está en un degradado al principio de cada sección, en una franja sin texto:
+   el texto nunca queda sobre un tono intermedio.
+   Contraste comprobado en cada tono: texto 4,5:1 como mínimo y bordes de campo 3:1. */
+
+.tono--inicio {
+  --santal-fondo: oklch(98.6% 0.005 250);
+  --santal-campo: oklch(60% 0.02 256);
+}
+
+.tono--biografia,
+body[data-tono="biografia"] .tono-fijo {
+  --color-paper: oklch(86% 0.028 255);
+  --color-paper-2: oklch(82% 0.032 255);
+  --color-ink: oklch(21% 0.028 262);
+  --color-ink-2: oklch(33% 0.025 260);
+  --color-muted: oklch(42% 0.022 258);
+  --color-rule: oklch(76% 0.03 256);
+  --color-rule-2: oklch(62% 0.03 256);
+  --color-accent: oklch(43% 0.2 262);
+  --color-focus: oklch(43% 0.2 262);
+  --color-accent-ink: oklch(98.6% 0.005 250);
+  --color-accent-edge: oklch(34% 0.17 262);
+  --color-key-face: oklch(93% 0.015 255);
+  --color-key-edge: oklch(70% 0.03 256);
+  --color-error: oklch(45% 0.19 27);
+  --santal-campo: oklch(52% 0.03 258);
+}
+
+.tono--portfolio,
+body[data-tono="portfolio"] .tono-fijo {
+  --color-paper: oklch(30% 0.06 262);
+  --color-paper-2: oklch(34% 0.06 262);
+  --color-ink: oklch(96% 0.01 250);
+  --color-ink-2: oklch(84% 0.02 254);
+  --color-muted: oklch(75% 0.03 256);
+  --color-rule: oklch(40% 0.05 260);
+  --color-rule-2: oklch(55% 0.05 258);
+  --color-accent: oklch(80% 0.11 254);
+  --color-focus: oklch(80% 0.11 254);
+  --color-accent-ink: oklch(18% 0.04 262);
+  --color-accent-edge: oklch(62% 0.12 256);
+  --color-key-face: oklch(37% 0.06 262);
+  --color-key-edge: oklch(24% 0.05 262);
+  --color-error: oklch(75% 0.14 27);
+  --santal-campo: oklch(64% 0.05 256);
+}
+
+.tono--contacto,
+body[data-tono="contacto"] .tono-fijo {
+  --color-paper: #070b16;
+  --color-paper-2: oklch(19% 0.03 262);
+  --color-ink: oklch(96% 0.01 250);
+  --color-ink-2: oklch(84% 0.02 254);
+  --color-muted: oklch(72% 0.03 256);
+  --color-rule: oklch(30% 0.04 260);
+  --color-rule-2: oklch(45% 0.04 258);
+  --color-accent: oklch(80% 0.11 254);
+  --color-focus: oklch(80% 0.11 254);
+  --color-accent-ink: oklch(18% 0.04 262);
+  --color-accent-edge: oklch(62% 0.12 256);
+  --color-key-face: oklch(24% 0.04 262);
+  --color-key-edge: oklch(14% 0.03 262);
+  --color-error: oklch(75% 0.14 27);
+  --santal-campo: oklch(52% 0.04 258);
+}
+
+/* Las sombras de tecla de Cobalt se calculan en :root con los colores de papel: se repiten
+   aquí para que lean el tono de cada sección, y con una sombra que también funciona en oscuro */
+.tono--biografia,
+.tono--portfolio,
+.tono--contacto,
+body[data-tono] .tono-fijo {
+  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.12);
+  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+}
+
+/* Cada sección pinta su tono de borde a borde de la ventana. Las secciones son .container
+   (ancho limitado), así que el fondo lo pinta un ::before que se sale por los lados.
+   La franja de arriba es un degradado desde el tono de la sección anterior (--tono-previo)
+   y ocupa el margen superior, donde aún no hay texto */
+/* Sin isolation ni z-index propio: el fondo de la sección (::before con z-index: -2) queda en el
+   contexto de la página, por debajo del código de fondo (js/codigo-fondo.js, z-index: -1).
+   Si la sección creara su propio contexto, su fondo opaco taparía las líneas de código */
+.tono--biografia,
+.tono--portfolio,
+.tono--contacto {
+  --franja: 160px;
+  position: relative;
+  color: var(--color-ink);
+  padding-top: calc(var(--franja) + var(--space-xl));
+}
+
+.tono--biografia { --tono-previo: oklch(98.6% 0.005 250); }
+.tono--portfolio { --tono-previo: oklch(86% 0.028 255); }
+.tono--contacto { --tono-previo: oklch(30% 0.06 262); }
+
+.tono--biografia::before,
+.tono--portfolio::before,
+.tono--contacto::before {
+  content: "";
+  position: absolute;
+  /* Se sale 4 px por arriba: con zoom de pantalla (1,5 en Windows) el borde entre dos secciones
+     cae en medio píxel y dejaba ver una línea del papel del <body>. La franja de arriba empieza
+     en el tono anterior, así que el solape no se nota */
+  inset: -4px calc(50% - 50vw) 0;
+  z-index: -2;
+  background:
+    linear-gradient(var(--tono-previo), var(--color-paper)) top / 100% var(--franja) no-repeat,
+    var(--color-paper);
+  pointer-events: none;
+}
+
+/* Código de fondo: Cobalt lo pinta con la tinta de papel al 7 %. Sobre los tonos oscuros esa tinta
+   casi no se distingue del fondo, así que sigue el tono de la sección bajo la cabecera
+   (body[data-tono]): tinta oscura sobre los claros y tinta clara sobre los oscuros */
+body[data-tono="portfolio"] .codigo-fondo__fila,
+body[data-tono="contacto"] .codigo-fondo__fila {
+  color: oklch(96% 0.01 250);
+  opacity: 0.09;
+}
+
+/* Campos del formulario: --color-rule-2 no llega a 3:1 en todos los tonos */
+.tono--contacto .form__input,
+.tono--contacto .form__textarea {
+  border-color: var(--santal-campo);
+}
+
+/* El halo de lectura de Cobalt usa el color de papel: con las variables de la sección ya sigue su tono */
+
+/* ---------- Elementos fijos: siguen el tono de la sección que pasa bajo la cabecera ---------- */
+/* js/santal.js marca body[data-tono]. Sin transición en el texto, para que nunca quede a medias */
+.tono-fijo.site-header {
+  background: var(--color-paper);
+  border-bottom-color: var(--color-rule);
+  transition: background-color 400ms var(--ease-out), border-color 400ms var(--ease-out);
+}
+
+.tono-fijo .brand,
+.tono-fijo .nav__link {
+  color: var(--color-ink-2);
+}
+
+.tono-fijo .nav__link:hover,
+.tono-fijo .nav__link[aria-current] {
+  color: var(--color-ink);
+}
+
+/* El pie sigue al azul noche de Contacto en vez del grafito fijo de Cobalt */
+.site-footer.tono--pie {
+  --color-paper: #070b16;
+  background: #070b16;
+  border-top: var(--rule-hair) solid oklch(30% 0.04 260);
+}
+
+.site-footer.tono--pie p {
+  color: oklch(72% 0.03 256);
+}
+
+/* El lienzo de detrás sigue al tono de la sección bajo la cabecera, así el rebote del scroll al
+   final no enseña papel claro. Se pinta en el <html> y el <body> queda transparente: si el <body>
+   tuviera fondo propio, taparía el código de fondo (js/codigo-fondo.js), que va con z-index: -1 */
+html:has(.site-footer.tono--pie) {
+  background: var(--color-paper);
+}
+
+html:has(body[data-tono="contacto"]) {
+  background: #070b16;
+}
+
+html:has(.site-footer.tono--pie) body {
+  background: transparent;
+}
+
+/* ---------- Formulario de contacto (js/contacto.js) ---------- */
+/* Cobalt muestra los errores con :user-invalid, que no se aplica con novalidate.
+   js/contacto.js marca los campos con aria-invalid: se muestran igual */
+.form__field:has([aria-invalid="true"]) .form__error,
+.form__row:has(> [aria-invalid="true"]) .form__error {
+  display: block;
+}
+
+.form__input[aria-invalid="true"],
+.form__textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.form__aviso[data-tipo="error"] {
+  color: var(--color-error);
+}
+
+/* Trampa para bots: fuera de la vista y de la tabulación, sin estilos en línea */
+.form__trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

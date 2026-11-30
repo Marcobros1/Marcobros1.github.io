@@ -1,0 +1,1449 @@
+/* Hallmark · shape: Cobalt, sitio de cuatro páginas · genre: modern-minimal · theme: cobalt (dealt 2/3) · job: hire · idea: "Software que se puede mantener, con el código a la vista" · vibe: "técnico, preciso, sin adornos"
+ * paper: oklch(98.6% 0.005 250) · accent: oklch(52% 0.19 258) · display: Familjen Grotesk · body: IBM Plex Sans · hero: titular, frase y dos teclas, con la tarjeta de presentación al lado · nav: marca a la izquierda, cuatro enlaces · footer: copyright en grafito · imagery: fotos y emblemas reales de los proyectos · signature: campo de puntos de fondo y paneles con dos esquinas cortadas
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: pendiente de render en móvil */
+
+/* ============================================
+   Base
+   ============================================ */
+
+html {
+  scroll-padding-top: 96px;
+  overflow-x: clip;
+  scrollbar-color: var(--color-muted) var(--color-paper);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  caret-color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  z-index: var(--z-tooltip);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-radius: var(--radius-input);
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* ============================================
+   Cabecera y navegación
+   ============================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
+  min-height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+/* Se muestra a 34 px desde un original de 256: al reducir tanto, el modo
+   pixelado descarta píxeles y borra las líneas finas de los ojos. Aquí se deja
+   el suavizado del navegador, que promedia y los conserva */
+.brand__mark {
+  width: 34px;
+  height: 34px;
+}
+
+.brand__accent {
+  color: var(--color-accent);
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav__link:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-rule-2);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ============================================
+   Teclas y paneles (componentes de Cobalt)
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-xl);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-md);
+  text-decoration: none;
+  box-shadow: var(--shadow-key);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-key-press);
+}
+
+/* Secundaria: tecla sin relieve, pero opaca, para que el campo ASCII no se vea a través */
+.btn--quiet {
+  background: var(--color-paper);
+  border-color: var(--color-rule-2);
+  box-shadow: none;
+}
+
+.btn--principal {
+  background: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-key-accent);
+}
+
+.cut {
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+}
+
+@supports (corner-shape: bevel) {
+  .cut {
+    corner-shape: bevel round bevel round;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Portada: hero
+   ============================================ */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-3xl) var(--section-gap-s);
+  overflow: hidden;
+}
+
+/* Campo de puntos detrás del texto: la rejilla de celda de Cobalt, sin script */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--color-glyph-1) 1px, transparent 1px);
+  background-size: var(--cell-w) var(--cell-h);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap-columns);
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin: var(--space-lg) 0 0;
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* Hueco donde el acompañante se coloca en grande mientras el hero está a la
+   vista. Solo reserva el sitio: el retrato es el mismo elemento fijo de
+   .guia, que js/cobalt.js mueve encima de este hueco */
+.hero__escenario {
+  justify-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+
+/* Sin JavaScript no hay acompañante, así que el hueco no ocupa sitio */
+html:not(.js) .hero__escenario {
+  display: none;
+}
+
+/* ============================================
+   Páginas interiores: cabecera de página y secciones
+   ============================================ */
+
+.page {
+  padding-block: var(--space-3xl) var(--section-gap-s);
+}
+
+.page-head {
+  max-width: var(--container);
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.page-head__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-display-s);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.page-head__title--sm {
+  font-size: var(--text-section);
+}
+
+.page-head__lead {
+  margin: var(--space-md) 0 0;
+  max-width: 60ch;
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+}
+
+
+
+.page-head--section {
+  margin-top: var(--section-gap-s);
+  margin-bottom: var(--space-xl);
+}
+
+.page-head--section .page-head__title {
+  margin: 0;
+}
+
+/* ============================================
+   Lista de proyectos (tarjetas cortadas)
+   ============================================ */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects > .project {
+  min-width: 0;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.project__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: var(--space-md);
+  background: var(--color-paper-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.project__media img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+}
+
+/* Con portada real, la imagen llena el marco de borde a borde a 16:9 */
+.project__media--portada {
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-graphite);
+}
+
+.project__media--portada img,
+.project__media--portada video {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.project__media--portada video {
+  object-fit: contain;
+  background: var(--color-graphite);
+}
+
+.project:hover .project__media--portada img {
+  transform: scale(1.03);
+}
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+  padding: var(--space-xl);
+}
+
+.project__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+}
+
+.project__desc {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+}
+
+.project__desc strong {
+  color: var(--color-ink);
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__tags li {
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+}
+
+.project__link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+}
+
+.project__link:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* Varios enlaces seguidos: solo el primero empuja hacia el fondo de la tarjeta */
+.project__link + .project__link {
+  margin-top: calc(-1 * var(--space-sm));
+}
+
+.project__aviso {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* ============================================
+   Biografía: foto, texto y listas de trayectoria
+   ============================================ */
+
+.bio {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.bio__figure {
+  margin: 0;
+  position: sticky;
+  top: 100px;
+}
+
+.bio__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+@supports (corner-shape: bevel) {
+  .bio__photo {
+    corner-shape: bevel round bevel round;
+  }
+}
+
+.bio__caption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.bio__text p {
+  margin: 0 0 var(--space-lg);
+  max-width: 68ch;
+  color: var(--color-ink-2);
+}
+
+.bio__heading {
+  margin: var(--space-2xl) 0 var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--gap-columns);
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.timeline__year {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.timeline__item h3 {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+/* Certificaciones: el título es el enlace a la credencial verificable */
+/* El relleno vertical da 44 px de zona táctil sin mover el texto */
+.cert__enlace {
+  display: inline-block;
+  padding-block: var(--space-sm);
+  margin-block: calc(-1 * var(--space-sm));
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+
+.cert__enlace::after {
+  content: " ↗";
+  color: var(--color-muted);
+}
+
+.cert__enlace:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.timeline__item p {
+  margin: 0;
+  color: var(--color-ink-2);
+}
+
+.bio__skills h3 {
+  margin: var(--space-lg) 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.bio__skills h3:first-child {
+  margin-top: 0;
+}
+
+/* ============================================
+   Contacto
+   ============================================ */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.form__row {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.form__row--half {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.form__row--half .form__field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.form__label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.form__input,
+.form__textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.form__textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.form__input:focus-visible,
+.form__textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.form__input:disabled,
+.form__textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form__submit {
+  justify-self: start;
+}
+
+/* El aviso de cada campo solo aparece cuando el usuario ya lo ha tocado y es inválido */
+.form__error {
+  display: none;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+.form__field:has(:user-invalid) .form__error,
+.form__row:has(> :user-invalid) .form__error {
+  display: block;
+}
+
+.form__input:user-invalid,
+.form__textarea:user-invalid {
+  border-color: var(--color-error);
+}
+
+.contact__info {
+  padding: var(--space-xl);
+}
+
+/* Texto y botones a la izquierda, retrato a la derecha a lo alto de la tarjeta */
+.contact__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-lg);
+  align-items: start;
+}
+
+.contact__info > * {
+  grid-column: 1;
+}
+
+.contact__info > .contact__avatar {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+}
+
+.contact__avatar {
+  display: block;
+  width: 140px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.contact__info a[href^="mailto"] {
+  overflow-wrap: anywhere;
+}
+
+.contact__info h2 {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+/* Redes: teclas cuadradas que flotan desfasadas y saltan al pasar el ratón,
+   las mismas dos animaciones que tenía el tema Persona */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social__link {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-key);
+  animation: social-flota 3.4s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i, 0) * 180ms);
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.social__link:hover,
+.social__link:focus-visible {
+  background: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-key-accent);
+  animation: social-salto 550ms var(--ease-out);
+}
+
+.social__link:active {
+  box-shadow: var(--shadow-key-press);
+  animation: none;
+  transform: translateY(2px);
+}
+
+.social__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+@keyframes social-flota {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes social-salto {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-8px) scale(1.12) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) scale(0.97) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================
+   Pie de página en grafito: la única banda oscura
+   ============================================ */
+
+.site-footer {
+  background: var(--color-graphite);
+  color: var(--color-graphite-ink);
+}
+
+.site-footer__inner {
+  padding-block: var(--space-xl);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-graphite-muted);
+}
+
+/* ============================================
+   Animaciones (js/cobalt.js)
+   ============================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Titular que se descifra: la copia invisible fija el tamaño y el revuelto va
+   superpuesto, recortado a esa misma caja, para no mover nada de la página */
+.descifrar {
+  position: relative;
+}
+
+.descifrar__molde {
+  visibility: hidden;
+}
+
+.descifrar__vista {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Campo ASCII: sustituye a la rejilla de puntos cuando hay JavaScript */
+.campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero--campo::before {
+  display: none;
+}
+
+/* Índice de proyectos: lista con año y tipo, vista previa con ratón */
+.indice {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.indice__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr);
+  gap: var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.indice__nombre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.indice__fila:hover .indice__nombre,
+.indice__nombre:focus-visible {
+  color: var(--color-accent);
+  transform: translateX(var(--space-xs));
+}
+
+.indice__tipo {
+  color: var(--color-ink-2);
+}
+
+.indice__dato {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.indice__vista {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-tooltip);
+  width: 280px;
+  aspect-ratio: 16 / 9;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--cut) 2px var(--cut) 2px;
+  overflow: hidden;
+  background: var(--color-graphite);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.indice__vista.is-activa {
+  opacity: 1;
+}
+
+.indice__vista img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Entradas al hacer scroll: solo lo que empieza fuera de pantalla */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Acompañante: la cara en la esquina y una caja de diálogo que se abre sobre ella.
+   Sin JavaScript no aparece: solo se muestra cuando el script le pone is-lista */
+.guia {
+  display: none;
+}
+
+.guia.is-lista {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  max-width: calc(100% - 2 * var(--space-lg));
+  pointer-events: none;
+}
+
+.guia__caja,
+.guia__cara {
+  pointer-events: auto;
+}
+
+.guia__caja {
+  position: relative;
+  width: 380px;
+  max-width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-float);
+  animation: guia-entra var(--dur-long) var(--ease-out) both;
+}
+
+@supports (corner-shape: bevel) {
+  .guia__caja {
+    corner-shape: bevel round bevel round;
+  }
+}
+
+.guia__caja[hidden] {
+  display: none;
+}
+
+/* Pico del bocadillo, apuntando a la cara */
+.guia__caja::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: var(--space-lg);
+  width: 12px;
+  height: 12px;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-right: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper);
+  transform: rotate(45deg);
+}
+
+.guia__nombre {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+.guia__texto {
+  margin: 0;
+  min-height: 4.8em;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.guia__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.guia__boton {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-input);
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.guia__boton:hover {
+  transform: translateY(-1px);
+}
+
+.guia__boton:active {
+  transform: translateY(1px);
+}
+
+.guia__siguiente {
+  background: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+}
+
+.guia__cerrar {
+  background: transparent;
+}
+
+.guia__cara {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  padding: var(--space-2xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-card);
+  background: var(--color-key-face);
+  box-shadow: var(--shadow-key);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.guia__cara:hover {
+  transform: translateY(-2px);
+}
+
+.guia__cara:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-key-press);
+}
+
+.guia__cara img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.guia.is-abierta .guia__cara {
+  border-color: var(--color-accent-edge);
+}
+
+/* En el escenario del hero: el retrato en grande sobre .hero__escenario, con el
+   bocadillo debajo. Va en posición absoluta, así se desplaza con la página, y
+   js/cobalt.js le da la posición y el tamaño del hueco (--esc-x, --esc-y, --esc-w).
+   Al salir el hero de la vista, el script lo devuelve a la esquina con un salto */
+.guia.is-lista.en-escenario {
+  position: absolute;
+  left: var(--esc-x);
+  top: var(--esc-y);
+  right: auto;
+  bottom: auto;
+  z-index: var(--z-raised);
+  width: var(--esc-w);
+  max-width: none;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.guia.en-escenario .guia__cara {
+  width: var(--esc-w);
+  height: var(--esc-w);
+  padding: var(--space-md);
+  border-bottom-width: 4px;
+}
+
+/* El bocadillo puede ser más ancho que el retrato: se centra bajo él y, en
+   móvil, su ancho lo limita --esc-caja, que el script calcula sin la barra de scroll */
+.guia.en-escenario .guia__caja {
+  flex-shrink: 0;
+  width: var(--esc-caja, 380px);
+  translate: var(--esc-desvio, 0px) 0;
+}
+
+/* El pico del bocadillo apunta hacia arriba, al retrato */
+.guia.en-escenario .guia__caja::after {
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  top: -7px;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+@keyframes guia-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+/* Transiciones entre páginas: la cabecera y el pie se quedan, el contenido se cruza */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: cabecera;
+}
+
+.site-footer {
+  view-transition-name: pie;
+}
+
+::view-transition-old(root) {
+  animation: salida-pagina 180ms var(--ease-in) both;
+}
+
+::view-transition-new(root) {
+  animation: entrada-pagina 320ms var(--ease-out) both;
+}
+
+@keyframes salida-pagina {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes entrada-pagina {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ============================================
+   Ajustes de tamaño
+   ============================================ */
+
+@media (max-width: 960px) {
+  .hero .container,
+  .bio,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bio__figure {
+    position: static;
+    max-width: 320px;
+  }
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .guia.is-lista {
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    max-width: calc(100% - 2 * var(--space-sm));
+  }
+  .guia__cara {
+    width: 80px;
+    height: 80px;
+  }
+  .guia__caja {
+    width: auto;
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+  }
+  .guia__texto {
+    min-height: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .guia__acciones {
+    margin-top: var(--space-xs);
+  }
+  /* En móvil el retrato va encima del texto: al lado dejaba una columna tan
+     estrecha que partía el email y apilaba los iconos de redes */
+  .contact__info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact__info > .contact__avatar {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: var(--space-md);
+  }
+  .contact__avatar {
+    width: 96px;
+  }
+  .form__row--half {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .project__body {
+    padding: var(--space-lg);
+  }
+  .hero__escenario {
+    width: min(100%, 220px);
+  }
+}
+
+@media (max-width: 560px) {
+  .indice__fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-xs) var(--space-md);
+  }
+  .indice__tipo {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--text-sm);
+  }
+  /* Sin columna fija, el dato ocupaba la 1 y empujaba el nombre a la derecha */
+  .indice__nombre {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .indice__dato {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .cert__enlace,
+  .indice__nombre,
+  .social__link,
+  .guia__boton,
+  .guia__cara,
+  .project__media--portada img {
+    transition: none;
+  }
+  .project:hover .project__media--portada img {
+    transform: none;
+  }
+  .guia__caja {
+    animation: none;
+  }
+  .social__link,
+  .social__link:hover,
+  .social__link:focus-visible {
+    animation: none;
+  }
+  .indice__fila:hover .indice__nombre,
+  .indice__nombre:focus-visible {
+    transform: none;
+  }
+  .js .reveal,
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Halo de lectura: el texto lleva un resplandor del color de la página. El código
+   de fondo se desvanece alrededor de cada letra en vez de cortarse en un borde */
+.hero h1,
+.hero__sub,
+.page-head__title,
+.page-head__lead,
+.bio__caption,
+.bio__heading,
+.bio__text h3,
+.bio__text p,
+.bio__text li,
+.timeline__item,
+.project__desc,
+.project__aviso,
+.indice__nombre,
+.indice__tipo,
+.indice__dato,
+.form__label {
+  text-shadow: 0 0 3px var(--color-paper), 0 0 8px var(--color-paper);
+}
+
+/* ============================================================
+   Código de fondo (js/codigo-fondo.js)
+   Líneas de código real que cruzan la página, detrás de todo y muy tenues.
+   Ni clics ni selección: es decoración, no contenido.
+   ============================================================ */
+.codigo-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.codigo-fondo__fila {
+  position: absolute;
+  top: calc(8% + var(--fila) * 11%);
+  left: 0;
+  margin: 0;
+  white-space: pre;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1;
+  color: var(--color-ink);
+  opacity: 0.07;
+  will-change: transform;
+}
+
+/* ============================================================
+   Código en vivo (pages/portfolio.html + js/codigo-en-vivo.js)
+   Ventana de terminal con fragmentos leídos de los repos públicos.
+   ============================================================ */
+.codigo {
+  margin: 0;
+}
+
+.codigo__ventana {
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--cut) 2px var(--cut) 2px;
+  background: var(--color-graphite);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.codigo__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-graphite-2);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-graphite-muted);
+}
+
+.codigo__ruta {
+  overflow-wrap: anywhere;
+}
+
+.codigo__pausa {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-graphite-muted);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-graphite-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.codigo__pausa:hover {
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-2);
+}
+
+.codigo__pausa:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 2px;
+}
+
+.codigo__texto {
+  margin: 0;
+  padding: var(--space-lg);
+  min-height: 18em;
+  overflow-x: auto;
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-graphite-ink);
+  white-space: pre;
+  tab-size: 4;
+}
+
+.codigo__pie {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-graphite-2);
+  font-size: var(--text-sm);
+  color: var(--color-graphite-muted);
+}
+
+.codigo__estado {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-graphite-muted);
+}
+
+.codigo__estado a {
+  color: var(--color-accent-2);
+}
+
+@media (max-width: 560px) {
+  .codigo__texto {
+    padding: var(--space-md);
+    font-size: var(--text-xs);
+  }
+}

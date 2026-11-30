@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Plataformas 2D">
+  <rect width="160" height="100" fill="#12121a"/>
+  <g fill="#e60012">
+    <rect x="18" y="66" width="30" height="6"/>
+    <rect x="64" y="48" width="30" height="6"/>
+    <rect x="110" y="72" width="30" height="6"/>
+  </g>
+  <g fill="#f2f0eb">
+    <rect x="52" y="66" width="6" height="6"/>
+    <rect x="98" y="48" width="6" height="6"/>
+  </g>
+  <path d="M40 60 L64 44 L88 60 Z" fill="#ffd400"/>
+  <circle cx="132" cy="30" r="9" fill="#f2f0eb"/>
+  <path d="M0 84 L160 12" stroke="#e60012" stroke-width="2" opacity="0.5"/>
+</svg>
