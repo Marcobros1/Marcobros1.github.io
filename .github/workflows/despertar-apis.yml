@@ -1,0 +1,38 @@
+# Mantiene despiertas las APIs de Render (plan gratuito) en horario laboral.
+# Render duerme un servicio tras 15 minutos sin peticiones y tarda hasta un minuto
+# en arrancarlo. Con una petición cada 10 minutos, de lunes a viernes de 8:00 a 20:00
+# (hora de España), quien abra una demo desde el portfolio la encuentra despierta.
+#
+# Cupo: el plan gratuito da 750 horas al mes para todos los servicios. Este horario
+# gasta unas 12 h x 22 días x 2 APIs = 528 h. Despiertas todo el día no cabrían.
+#
+# GitHub usa UTC y no cambia de hora: la franja 7-18 UTC es 8:00-20:00 en invierno
+# y 9:00-21:00 en verano.
+name: despertar-apis
+
+on:
+  schedule:
+    - cron: "*/10 7-18 * * 1-5"
+  workflow_dispatch: # para lanzarlo a mano desde la pestaña Actions
+
+permissions: {}
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        api:
+          - nombre: api-fitval
+            salud: https://api-fitval-marcodemiguel.onrender.com/api/v1/health
+          - nombre: api-rastro
+            salud: https://api-rastro-marcodemiguel.onrender.com/api/health
+    name: ${{ matrix.api.nombre }}
+    steps:
+      - name: Llamar al health
+        run: >-
+          curl -fsS --retry 3 --retry-delay 20 --retry-all-errors --max-time 90
+          -o /dev/null -w "${{ matrix.api.nombre }}: %{http_code} en %{time_total} s\n"
+          "${{ matrix.api.salud }}"
