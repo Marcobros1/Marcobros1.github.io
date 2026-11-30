@@ -1,4 +1,6 @@
-# Mantiene despiertas las APIs de Render (plan gratuito) en horario laboral.
+# Mantiene despiertas las APIs de Render (plan gratuito) en horario laboral y
+# publica en estado.json el resultado de la última comprobación.
+#
 # Render duerme un servicio tras 15 minutos sin peticiones y tarda hasta un minuto
 # en arrancarlo. Con una petición cada 10 minutos, de lunes a viernes de 8:00 a 20:00
 # (hora de España), quien abra una demo desde el portfolio la encuentra despierta.
@@ -8,6 +10,11 @@
 #
 # GitHub usa UTC y no cambia de hora: la franja 7-18 UTC es 8:00-20:00 en invierno
 # y 9:00-21:00 en verano.
+#
+# estado.json se sube a la rama estado-apis y no a main: main es la rama que GitHub
+# Pages convierte en web, y cada push allí dispara una compilación (el límite son
+# 10 por hora). La web lee el fichero desde raw.githubusercontent.com, que sí
+# admite peticiones de cualquier origen.
 name: despertar-apis
 
 on:
@@ -15,24 +22,59 @@ on:
     - cron: "*/10 7-18 * * 1-5"
   workflow_dispatch: # para lanzarlo a mano desde la pestaña Actions
 
-permissions: {}
+permissions:
+  contents: write
+
+# Dos comprobaciones a la vez podrían empujar el mismo fichero y una fallaría
+concurrency:
+  group: despertar-apis
+  cancel-in-progress: false
 
 jobs:
   despertar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        api:
-          - nombre: api-fitval
-            salud: https://api-fitval-marcodemiguel.onrender.com/api/v1/health
-          - nombre: api-rastro
-            salud: https://api-rastro-marcodemiguel.onrender.com/api/health
-    name: ${{ matrix.api.nombre }}
+    timeout-minutes: 8
     steps:
-      - name: Llamar al health
-        run: >-
-          curl -fsS --retry 3 --retry-delay 20 --retry-all-errors --max-time 90
-          -o /dev/null -w "${{ matrix.api.nombre }}: %{http_code} en %{time_total} s\n"
-          "${{ matrix.api.salud }}"
+      - name: Traer la rama del estado
+        uses: actions/checkout@v4
+        with:
+          ref: estado-apis
+
+      - name: Comprobar las APIs
+        run: |
+          : > comprobaciones.tsv
+          while IFS='|' read -r nombre url; do
+            [ -z "$nombre" ] && continue
+            lectura=$(curl -sS --retry 3 --retry-delay 20 --retry-all-errors --max-time 90 \
+              -o /dev/null -w '%{http_code} %{time_total}' "$url" 2>/dev/null) || lectura="000 0"
+            printf '%s\t%s\t%s\n' "$nombre" "${lectura%% *}" "${lectura##* }" >> comprobaciones.tsv
+            echo "$nombre: ${lectura%% *} en ${lectura##* } s"
+          done <<'APIS'
+          api-rastro|https://api-rastro-marcodemiguel.onrender.com/api/health
+          api-fitval|https://api-fitval-marcodemiguel.onrender.com/api/v1/health
+          APIS
+
+      - name: Escribir estado.json
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const apis = {};
+          for (const linea of fs.readFileSync("comprobaciones.tsv", "utf8").trim().split("\n")) {
+            const [nombre, codigo, segundos] = linea.split("\t");
+            apis[nombre] = { codigo: Number(codigo), segundos: Math.round(Number(segundos) * 10) / 10 };
+          }
+          const estado = { actualizado: new Date().toISOString(), apis };
+          fs.writeFileSync("estado.json", JSON.stringify(estado, null, 2) + "\n");
+          NODE
+
+      - name: Publicar el estado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado.json
+          if git diff --cached --quiet; then
+            echo "El estado no ha cambiado"
+          else
+            git commit -m "estado: comprobación de las APIs"
+            git push origin estado-apis
+          fi
