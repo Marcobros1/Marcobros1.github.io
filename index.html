@@ -434,7 +434,7 @@
             <span class="indice__dato">Netlify</span>
           </li>
           <li class="indice__fila">
-            <a class="indice__nombre" href="#api-fitval">api-fitval</a>
+            <a class="indice__nombre" href="#fitval-web">FitVal (web)</a>
             <span class="indice__tipo">API REST, NestJS</span>
             <span class="indice__dato">GitHub</span>
           </li>
@@ -582,17 +582,21 @@
           </div>
         </article>
 
-        <article class="project cut" id="api-fitval">
+        <article class="project cut" id="fitval-web">
+          <div class="project__media project__media--portada">
+            <img src="assets/images/software/fitval-web.webp?v=1" alt="Página de planes de FitVal con cuatro tarifas mensuales de gimnasio" width="1197" height="673" loading="lazy">
+          </div>
           <div class="project__body">
-            <h3 class="project__title">api-fitval</h3>
+            <h3 class="project__title">FitVal (web)</h3>
             <p class="project__desc">
-              API REST para un gimnasio con registro, login con JWT y rutas protegidas
-              por guards. Base de datos en Supabase y API desplegada en Render, con
-              documentación interactiva en Swagger.
+              Web del gimnasio FitVal: los socios ven los planes y el horario de clases,
+              y el personal crea y borra clases. Usa api-fitval, la API REST que la sostiene.
             </p>
-            <ul class="project__tags"><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>JWT</li><li>Render</li></ul>
-            <a class="project__link" href="https://api-fitval-marcodemiguel.onrender.com/docs" target="_blank" rel="noopener">Ver la API y Swagger ↗</a>
-            <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+            <ul class="project__tags"><li>React 19</li><li>TypeScript</li><li>RTK Query</li><li>Zod</li><li>Vite</li></ul>
+            <a class="project__link" href="https://fitval-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
+            <a class="project__link" href="https://github.com/Marcobros1/fitval-web" target="_blank" rel="noopener">Código de la web ↗</a>
+            <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Código de la API ↗</a>
+            <!-- Estado en directo de la API que usa la web (js/estado-apis.js) -->
             <p class="estado-api" data-api="api-fitval" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
