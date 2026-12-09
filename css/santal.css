@@ -51,6 +51,12 @@
     opacity: calc(1 - max(0, var(--p, 0) - 0.4) * 1.6);
     will-change: transform, opacity;
   }
+
+  /* El campo y el retrato se van con el titular: antes seguían enteros sobre el hero ya vacío */
+  .santal-escenas .escena--hero .campo,
+  .santal-escenas .escena--hero .retrato-ascii {
+    opacity: calc(1 - max(0, var(--p, 0) - 0.35) * 1.8);
+  }
 }
 
 /* ---------- Capítulo: tarjetas que entran escalonadas al bajar ---------- */
@@ -81,10 +87,9 @@
 
 /* ---------- Página larga: se oscurece por secciones ---------- */
 /* Cuatro tonos: Inicio (papel), Biografía (azul claro), Portfolio (azul oscuro), Contacto (azul noche).
-   Cada sección sustituye en sí misma las variables de color de Cobalt, así todo lo que pinta Cobalt
-   dentro (tarjetas, etiquetas, botones, formulario) sigue su tono sin tocar cobalt.css.
-   El cambio de color está en un degradado al principio de cada sección, en una franja sin texto:
-   el texto nunca queda sobre un tono intermedio.
+   El tono es de toda la pantalla: cuando una sección pasa bajo la cabecera, js/santal.js marca
+   body[data-tono] y se sustituyen las variables de color de Cobalt en :root, así todo lo que pinta
+   Cobalt (tarjetas, etiquetas, botones, formulario) sigue el tono sin tocar cobalt.css.
    Contraste comprobado en cada tono: texto 4,5:1 como mínimo y bordes de campo 3:1. */
 
 .tono--inicio {
@@ -92,8 +97,7 @@
   --santal-campo: oklch(60% 0.02 256);
 }
 
-.tono--biografia,
-body[data-tono="biografia"] .tono-fijo {
+:root:has(body[data-tono="biografia"]) {
   --color-paper: oklch(86% 0.028 255);
   --color-paper-2: oklch(82% 0.032 255);
   --color-ink: oklch(21% 0.028 262);
@@ -111,8 +115,7 @@ body[data-tono="biografia"] .tono-fijo {
   --santal-campo: oklch(52% 0.03 258);
 }
 
-.tono--portfolio,
-body[data-tono="portfolio"] .tono-fijo {
+:root:has(body[data-tono="portfolio"]) {
   --color-paper: oklch(30% 0.06 262);
   --color-paper-2: oklch(34% 0.06 262);
   --color-ink: oklch(96% 0.01 250);
@@ -130,8 +133,7 @@ body[data-tono="portfolio"] .tono-fijo {
   --santal-campo: oklch(64% 0.05 256);
 }
 
-.tono--contacto,
-body[data-tono="contacto"] .tono-fijo {
+:root:has(body[data-tono="contacto"]) {
   --color-paper: #070b16;
   --color-paper-2: oklch(19% 0.03 262);
   --color-ink: oklch(96% 0.01 250);
@@ -150,49 +152,57 @@ body[data-tono="contacto"] .tono-fijo {
 }
 
 /* Las sombras de tecla de Cobalt se calculan en :root con los colores de papel: se repiten
-   aquí para que lean el tono de cada sección, y con una sombra que también funciona en oscuro */
-.tono--biografia,
-.tono--portfolio,
-.tono--contacto,
-body[data-tono] .tono-fijo {
+   aquí para que lean el tono actual, y con una sombra que también funciona en oscuro */
+:root:has(body[data-tono]) {
   --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.12);
   --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
 }
 
-/* Cada sección pinta su tono de borde a borde de la ventana. Las secciones son .container
-   (ancho limitado), así que el fondo lo pinta un ::before que se sale por los lados.
-   La franja de arriba es un degradado desde el tono de la sección anterior (--tono-previo)
-   y ocupa el margen superior, donde aún no hay texto */
-/* Sin isolation ni z-index propio: el fondo de la sección (::before con z-index: -2) queda en el
-   contexto de la página, por debajo del código de fondo (js/codigo-fondo.js, z-index: -1).
-   Si la sección creara su propio contexto, su fondo opaco taparía las líneas de código */
+/* Fundido entre tonos: el tono es de toda la pantalla, no de cada sección. js/santal.js cambia
+   body[data-tono] al cruzar a otra sección y los colores pasan al nuevo en 500 ms. Registrar las
+   variables como <color> es lo que permite animarlas; sin registrar, cambiarían de golpe */
+@property --color-paper { syntax: "<color>"; inherits: true; initial-value: oklch(98.6% 0.005 250); }
+@property --color-paper-2 { syntax: "<color>"; inherits: true; initial-value: oklch(96.2% 0.008 252); }
+@property --color-ink { syntax: "<color>"; inherits: true; initial-value: oklch(21% 0.028 262); }
+@property --color-ink-2 { syntax: "<color>"; inherits: true; initial-value: oklch(36% 0.022 260); }
+@property --color-muted { syntax: "<color>"; inherits: true; initial-value: oklch(50% 0.018 258); }
+@property --color-rule { syntax: "<color>"; inherits: true; initial-value: oklch(90% 0.009 252); }
+@property --color-rule-2 { syntax: "<color>"; inherits: true; initial-value: oklch(83% 0.012 252); }
+@property --color-accent { syntax: "<color>"; inherits: true; initial-value: oklch(52% 0.19 258); }
+@property --color-key-face { syntax: "<color>"; inherits: true; initial-value: oklch(99.4% 0.003 250); }
+@property --color-key-edge { syntax: "<color>"; inherits: true; initial-value: oklch(80% 0.016 254); }
+
+:root {
+  --tono-dur: 500ms;
+  transition:
+    --color-paper var(--tono-dur) var(--ease-in-out),
+    --color-paper-2 var(--tono-dur) var(--ease-in-out),
+    --color-ink var(--tono-dur) var(--ease-in-out),
+    --color-ink-2 var(--tono-dur) var(--ease-in-out),
+    --color-muted var(--tono-dur) var(--ease-in-out),
+    --color-rule var(--tono-dur) var(--ease-in-out),
+    --color-rule-2 var(--tono-dur) var(--ease-in-out),
+    --color-accent var(--tono-dur) var(--ease-in-out),
+    --color-key-face var(--tono-dur) var(--ease-in-out),
+    --color-key-edge var(--tono-dur) var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tono-dur: 0ms;
+  }
+}
+
+/* El fondo lo pinta el <html> con el tono actual, así no hay franjas fijas en la página */
+html {
+  background: var(--color-paper);
+}
+
 .tono--biografia,
 .tono--portfolio,
 .tono--contacto {
-  --franja: 160px;
-  position: relative;
   color: var(--color-ink);
-  padding-top: calc(var(--franja) + var(--space-xl));
-}
-
-.tono--biografia { --tono-previo: oklch(98.6% 0.005 250); }
-.tono--portfolio { --tono-previo: oklch(86% 0.028 255); }
-.tono--contacto { --tono-previo: oklch(30% 0.06 262); }
-
-.tono--biografia::before,
-.tono--portfolio::before,
-.tono--contacto::before {
-  content: "";
-  position: absolute;
-  /* Se sale 4 px por arriba: con zoom de pantalla (1,5 en Windows) el borde entre dos secciones
-     cae en medio píxel y dejaba ver una línea del papel del <body>. La franja de arriba empieza
-     en el tono anterior, así que el solape no se nota */
-  inset: -4px calc(50% - 50vw) 0;
-  z-index: -2;
-  background:
-    linear-gradient(var(--tono-previo), var(--color-paper)) top / 100% var(--franja) no-repeat,
-    var(--color-paper);
-  pointer-events: none;
+  padding-top: var(--section-gap-s);
 }
 
 /* Código de fondo: Cobalt lo pinta con la tinta de papel al 7 %. Sobre los tonos oscuros esa tinta
@@ -213,11 +223,10 @@ body[data-tono="contacto"] .codigo-fondo__fila {
 /* El halo de lectura de Cobalt usa el color de papel: con las variables de la sección ya sigue su tono */
 
 /* ---------- Elementos fijos: siguen el tono de la sección que pasa bajo la cabecera ---------- */
-/* js/santal.js marca body[data-tono]. Sin transición en el texto, para que nunca quede a medias */
+/* Leen las mismas variables de :root, así que se funden a la vez que el resto */
 .tono-fijo.site-header {
   background: var(--color-paper);
   border-bottom-color: var(--color-rule);
-  transition: background-color 400ms var(--ease-out), border-color 400ms var(--ease-out);
 }
 
 .tono-fijo .brand,
@@ -246,10 +255,6 @@ body[data-tono="contacto"] .codigo-fondo__fila {
    tuviera fondo propio, taparía el código de fondo (js/codigo-fondo.js), que va con z-index: -1 */
 html:has(.site-footer.tono--pie) {
   background: var(--color-paper);
-}
-
-html:has(body[data-tono="contacto"]) {
-  background: #070b16;
 }
 
 html:has(.site-footer.tono--pie) body {

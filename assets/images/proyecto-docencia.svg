@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Docencia Unity">
-  <rect width="160" height="100" fill="#12121a"/>
-  <text x="34" y="72" font-family="monospace" font-size="52" fill="#e60012">&lt;/&gt;</text>
-  <rect x="26" y="82" width="108" height="4" fill="#f2f0eb"/>
-  <circle cx="122" cy="30" r="10" fill="#ffd400"/>
-  <path d="M118 30 l3 3 l6 -7" stroke="#12121a" stroke-width="2" fill="none"/>
-</svg>

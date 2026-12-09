@@ -384,6 +384,31 @@ html:not(.js) .hero__escenario {
   transform: scale(1.03);
 }
 
+/* Sprite del Pixelizador: entero y nítido sobre una rejilla de píxel, no recortado como una captura */
+.project__media--sprite {
+  background-color: var(--color-graphite);
+  background-image:
+    linear-gradient(var(--color-graphite-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-graphite-2) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+.project__media--sprite picture {
+  display: contents;
+}
+
+.project__media--sprite img {
+  width: auto;
+  height: 86%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.project:hover .project__media--sprite img {
+  transform: none;
+}
+
 .project__body {
   display: flex;
   flex-direction: column;
@@ -927,6 +952,19 @@ html:not(.js) .hero__escenario {
   object-fit: cover;
 }
 
+.indice__vista--contener img {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* La captura en caracteres que se disuelve encima de la imagen (js/cobalt.js) */
+.indice__velo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 /* Entradas al hacer scroll: solo lo que empieza fuera de pantalla */
 .js .reveal {
   opacity: 0;
@@ -936,8 +974,8 @@ html:not(.js) .hero__escenario {
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
-  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 50ms);
 }
 
 /* Acompañante: la cara en la esquina y una caja de diálogo que se abre sobre ella.

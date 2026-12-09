@@ -50,18 +50,18 @@
   <link rel="icon" href="assets/images/favicon.ico?v=3" sizes="any">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=3">
   <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/fuentes-editorial.css?v=2">
+  <link rel="stylesheet" href="css/fuentes-editorial.css?v=3">
   <link rel="stylesheet" href="css/tokens.css?v=23">
-  <link rel="stylesheet" href="css/cobalt.css?v=33">
-  <link rel="stylesheet" href="css/santal.css?v=15">
-  <link rel="stylesheet" href="css/tipografia.css?v=8">
-  <script src="js/cobalt.js?v=30" defer></script>
+  <link rel="stylesheet" href="css/cobalt.css?v=36">
+  <link rel="stylesheet" href="css/santal.css?v=19">
+  <link rel="stylesheet" href="css/tipografia.css?v=14">
+  <script src="js/cobalt.js?v=34" defer></script>
   <script src="js/codigo-fondo.js?v=4" defer></script>
   <script src="js/codigo-en-vivo.js?v=5" defer></script>
   <script src="js/contacto.js?v=1" defer></script>
   <script src="js/retrato-ascii.js?v=2" defer></script>
-  <script src="js/estado-apis.js?v=3" defer></script>
-  <script src="js/santal.js?v=10" defer></script>
+  <script src="js/estado-apis.js?v=4" defer></script>
+  <script src="js/santal.js?v=11" defer></script>
 </head>
 <body>
 
@@ -96,9 +96,9 @@
       <section class="hero escena__capa" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero__texto">
-            <h1 id="hero-title">Hago software que se puede <span class="titular-remate">mantener.</span></h1>
+            <h1 id="hero-title">Marco de Miguel <span class="titular-remate">Parga.</span></h1>
             <p class="hero__sub">
-              Soy <strong>Marco</strong>, ingeniero informático. Hago juegos en Unity, APIs REST, bases de datos y herramientas de visión por computador, y los publico en GitHub, GitLab e itch.io.
+              Ingeniero informático. Programo juegos en Unity, APIs REST y herramientas en C y Python, y lo publico todo en GitHub, GitLab e itch.io.
             </p>
             <div class="hero__actions">
               <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
@@ -418,7 +418,7 @@
             <span class="indice__tipo">Roguelike de acción 2D</span>
             <span class="indice__dato">itch.io</span>
           </li>
-          <li class="indice__fila">
+          <li class="indice__fila" data-vista="assets/images/software/pixelizador-quieto.webp?v=1" data-vista-ajuste="contener">
             <a class="indice__nombre" href="#pixelizador">Pixelizador</a>
             <span class="indice__tipo">Visión por computador, GPU</span>
             <span class="indice__dato">GitLab</span>
@@ -433,10 +433,10 @@
             <span class="indice__tipo">Web React con API REST propia</span>
             <span class="indice__dato">Netlify</span>
           </li>
-          <li class="indice__fila">
+          <li class="indice__fila" data-vista="assets/images/software/fitval-web.webp?v=1">
             <a class="indice__nombre" href="#fitval-web">FitVal (web)</a>
-            <span class="indice__tipo">API REST, NestJS</span>
-            <span class="indice__dato">GitHub</span>
+            <span class="indice__tipo">Web React con API NestJS propia</span>
+            <span class="indice__dato">Netlify</span>
           </li>
         </ul>
       </section>
@@ -447,6 +447,21 @@
       </div>
 
       <section class="projects" aria-label="Juegos">
+
+        <article class="project project--destacado cut" id="hooking-to-top">
+          <div class="project__media project__media--portada">
+            <img src="assets/images/juegos/hooking-to-top.webp?v=2" alt="Portada de Hooking to Top" width="640" height="360" loading="lazy">
+          </div>
+          <div class="project__body">
+            <h3 class="project__title">Hooking to Top</h3>
+            <p class="project__desc">
+              Proyecto de equipo internacional, dirigido como Team Lead de siete personas
+              especializadas, hasta la entrega final.
+            </p>
+            <ul class="project__tags"><li>Unity</li><li>Liderazgo</li><li>Equipo de 7</li></ul>
+            <a class="project__link" href="https://marcobros1.itch.io/hooking-to-top" target="_blank" rel="noopener">Ver en itch.io ↗</a>
+          </div>
+        </article>
 
         <article class="project cut" id="randomazer">
           <div class="project__media project__media--portada">
@@ -475,21 +490,6 @@
             </p>
             <ul class="project__tags"><li>Unity</li><li>Minijuegos</li><li>Equipo de 4</li></ul>
             <a class="project__link" href="https://marcobros1.itch.io/hugos-smoke-sauna" target="_blank" rel="noopener">Ver en itch.io ↗</a>
-          </div>
-        </article>
-
-        <article class="project cut" id="hooking-to-top">
-          <div class="project__media project__media--portada">
-            <img src="assets/images/juegos/hooking-to-top.webp?v=2" alt="Portada de Hooking to Top" width="640" height="360" loading="lazy">
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">Hooking to Top</h3>
-            <p class="project__desc">
-              Proyecto de equipo internacional, dirigido como Team Lead de siete personas
-              especializadas, hasta la entrega final.
-            </p>
-            <ul class="project__tags"><li>Unity</li><li>Liderazgo</li><li>Equipo de 7</li></ul>
-            <a class="project__link" href="https://marcobros1.itch.io/hooking-to-top" target="_blank" rel="noopener">Ver en itch.io ↗</a>
           </div>
         </article>
 
@@ -570,6 +570,13 @@
         </article>
 
         <article class="project cut" id="pixelizador">
+          <!-- Fotogramas reales de frames_output/ del repositorio: la persona recortada sin chroma key y pixelada -->
+          <div class="project__media project__media--portada project__media--sprite">
+            <picture>
+              <source srcset="assets/images/software/pixelizador-quieto.webp?v=1" media="(prefers-reduced-motion: reduce)">
+              <img src="assets/images/software/pixelizador.webp?v=1" alt="Sprite pixelado de una persona caminando, generado por el Pixelizador a partir de un vídeo, sin fondo" width="130" height="345" loading="lazy">
+            </picture>
+          </div>
           <div class="project__body">
             <h3 class="project__title">Pixelizador</h3>
             <p class="project__desc">
@@ -621,50 +628,45 @@
         <p class="page-head__lead">Fuera del motor: software en equipo, aula y titulaciones.</p>
       </div>
 
-      <section class="projects" aria-label="Ingeniería, docencia y formación">
+      <!-- Lista editorial, sin tarjetas: el año en serif grande marca el ritmo, como un índice de CV -->
+      <section class="trayecto" aria-label="Ingeniería, docencia y formación">
 
-        <article class="project cut" id="equipos-internacionales">
-          <div class="project__media">
-            <img src="assets/images/proyecto-plataformas.svg" alt="Ilustración de un equipo de desarrollo distribuido" width="160" height="100" loading="lazy">
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">Desarrollo de software en equipos internacionales</h3>
-            <p class="project__desc">
+        <article class="trayecto__fila" id="equipos-internacionales">
+          <p class="trayecto__año">2025</p>
+          <div class="trayecto__cuerpo">
+            <h3 class="trayecto__titulo">Desarrollo de software en equipos internacionales</h3>
+            <p class="trayecto__desc">
               Programador de mecánicas de gameplay en UPV + LAB University (Finlandia):
               planificación, implementación, pruebas y entrega de un producto a un
               cliente externo.
             </p>
-            <ul class="project__tags"><li>Gameplay</li><li>Planificación</li><li>Entrega a cliente</li></ul>
           </div>
+          <ul class="trayecto__tags"><li>Gameplay</li><li>Planificación</li><li>Entrega a cliente</li></ul>
         </article>
 
-        <article class="project cut" id="interactive-upv">
-          <div class="project__media">
-            <img src="assets/images/proyecto-docencia.svg" alt="Ilustración de una clase de programación" width="160" height="100" loading="lazy">
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">Interactive UPV, Alcoy</h3>
-            <p class="project__desc">
+        <article class="trayecto__fila" id="interactive-upv">
+          <p class="trayecto__año">2021<span class="trayecto__hasta">–2025</span></p>
+          <div class="trayecto__cuerpo">
+            <h3 class="trayecto__titulo">Interactive UPV, Alcoy</h3>
+            <p class="trayecto__desc">
               Alumno y profesor de programación Unity. Desde 2024, profesor de diseño 2D,
               POO y fundamentos de Unity para estudiantes que empezaban.
             </p>
-            <ul class="project__tags"><li>Unity</li><li>Docencia</li><li>POO</li></ul>
           </div>
+          <ul class="trayecto__tags"><li>Unity</li><li>Docencia</li><li>POO</li></ul>
         </article>
 
-        <article class="project cut" id="formacion">
-          <div class="project__media">
-            <img src="assets/images/proyecto-interactive.svg" alt="Emblema de formación" width="160" height="100" loading="lazy">
-          </div>
-          <div class="project__body">
-            <h3 class="project__title">Formación</h3>
-            <p class="project__desc">
+        <article class="trayecto__fila" id="formacion">
+          <p class="trayecto__año">2021<span class="trayecto__hasta">–hoy</span></p>
+          <div class="trayecto__cuerpo">
+            <h3 class="trayecto__titulo">Formación</h3>
+            <p class="trayecto__desc">
               Grado en Ingeniería Informática (UPV). Bachelor's Degree in ICT en LAB
               University (Lahti, 2025), cursado íntegramente en inglés. Bootcamp Full
               Stack Developer en The Bridge (sept 2026, en curso).
             </p>
-            <ul class="project__tags"><li>UPV</li><li>LAB Finlandia</li><li>The Bridge</li></ul>
           </div>
+          <ul class="trayecto__tags"><li>UPV</li><li>LAB Finlandia</li><li>The Bridge</li></ul>
         </article>
 
       </section>

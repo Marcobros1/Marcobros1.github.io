@@ -95,8 +95,9 @@
       for (let f = 0; f < filas; f++) {
         for (let c = 0; c < columnas; c++) {
           const i = f * columnas + c;
-          // Más denso hacia la derecha. Los huecos alrededor del contenido los pone atenuar()
-          mascaras[i] = estrecho ? 0.6 : Math.min(1, Math.max(0.35, (c / columnas - 0.15) / 0.5));
+          // Más denso hacia la derecha, pero contenido: el retrato es la figura y el campo, el fondo.
+          // Los huecos alrededor del contenido los pone atenuar()
+          mascaras[i] = estrecho ? 0.5 : Math.min(0.75, Math.max(0.3, (c / columnas - 0.15) / 0.6));
           fundidos[i] = atenuar(c, f);
         }
       }
@@ -143,7 +144,7 @@
           if (estrecho) v = Math.min(v, 0.42);
           // La atenuación va después de la lupa: el puntero tampoco pinta dentro del hueco
           v *= fundido;
-          if (v < 0.2) continue;
+          if (v < 0.26) continue;
           const glifo = Math.min(RAMPA.length - 1, Math.floor(v * RAMPA.length));
           const capa = Math.min(tintas.length - 1, Math.floor(v * tintas.length));
           capas[capa].push(c, f, glifo);
@@ -279,8 +280,12 @@
     caja.setAttribute("aria-hidden", "true");
     const imagen = document.createElement("img");
     imagen.alt = "";
-    caja.append(imagen);
+    // Encima de la captura, la misma captura en caracteres, que se disuelve celda a celda
+    const velo = document.createElement("canvas");
+    velo.className = "indice__velo";
+    caja.append(imagen, velo);
     document.body.append(caja);
+    const revelar = crearRevelado(velo);
 
     let x = 0;
     let y = 0;
@@ -311,7 +316,10 @@
       fila.addEventListener("pointerenter", () => {
         if (fila.dataset.vista) {
           imagen.src = fila.dataset.vista;
+          // Un sprite vertical se ve entero; una captura llena el marco
+          caja.classList.toggle("indice__vista--contener", fila.dataset.vistaAjuste === "contener");
           caja.classList.add("is-activa");
+          revelar(fila.dataset.vista);
         } else {
           caja.classList.remove("is-activa");
         }
@@ -319,6 +327,105 @@
     }
 
     lista.addEventListener("pointerleave", () => caja.classList.remove("is-activa"));
+  }
+
+  // Dibuja la imagen en caracteres sobre el lienzo y la borra celda a celda en orden
+  // aleatorio, dejando ver la captura de debajo. Las imágenes se guardan para no
+  // volver a decodificarlas. Con movimiento reducido no hace nada: se ve la captura
+  function crearRevelado(lienzo) {
+    const ctx = lienzo.getContext("2d");
+    const RAMPA = "@#%8&$Bwm*oahkbdpq0ZOLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,^`'. ";
+    const CELDA_X = 7;
+    const CELDA_Y = 14;
+    const DURACION = 520;
+    const cache = new Map();
+    let turno = 0;
+
+    function cargar(src) {
+      if (!cache.has(src)) {
+        const img = new Image();
+        img.src = src;
+        cache.set(src, img.decode().then(() => img));
+      }
+      return cache.get(src);
+    }
+
+    return function revelar(src) {
+      if (quieto.matches) return;
+      const mio = ++turno;
+      const ancho = lienzo.clientWidth;
+      const alto = lienzo.clientHeight;
+      const escala = Math.min(window.devicePixelRatio || 1, 2);
+      lienzo.width = Math.round(ancho * escala);
+      lienzo.height = Math.round(alto * escala);
+      const columnas = Math.ceil(ancho / CELDA_X);
+      const filas = Math.ceil(alto / CELDA_Y);
+      const estilo = getComputedStyle(raiz);
+      const fondo = estilo.getPropertyValue("--color-graphite").trim();
+      const tinta = estilo.getPropertyValue("--color-accent-2").trim();
+      // Mientras se decodifica, el velo tapa la captura con el fondo liso
+      ctx.fillStyle = fondo;
+      ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+
+      cargar(src).then((img) => {
+        if (mio !== turno) return;
+        const muestra = document.createElement("canvas");
+        muestra.width = columnas;
+        muestra.height = filas;
+        const mctx = muestra.getContext("2d", { willReadFrequently: true });
+        mctx.drawImage(img, 0, 0, columnas, filas);
+        const datos = mctx.getImageData(0, 0, columnas, filas).data;
+
+        ctx.fillStyle = fondo;
+        ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+        ctx.font = `${Math.round(CELDA_Y * 0.8 * escala)}px "Geist Mono", ui-monospace, monospace`;
+        ctx.textBaseline = "top";
+        ctx.fillStyle = tinta;
+        const total = columnas * filas;
+        const luces = new Float32Array(total);
+        let media = 0;
+        for (let i = 0; i < total; i++) {
+          luces[i] = (0.299 * datos[i * 4] + 0.587 * datos[i * 4 + 1] + 0.114 * datos[i * 4 + 2]) / 255;
+          media += luces[i];
+        }
+        media /= total;
+        let maximo = 0.05;
+        for (let i = 0; i < total; i++) maximo = Math.max(maximo, Math.abs(luces[i] - media));
+        // La densidad sale de cuánto se aparta cada celda del tono medio de la captura, no de su
+        // brillo: en una web clara o en un juego oscuro se marcan igual el texto, los bordes y los bloques
+        const orden = [];
+        for (let i = 0; i < total; i++) {
+          const v = Math.abs(luces[i] - media) / maximo;
+          const glifo = RAMPA[Math.min(RAMPA.length - 1, Math.floor((1 - v) * (RAMPA.length - 1)))];
+          if (glifo !== " ") ctx.fillText(glifo, (i % columnas) * CELDA_X * escala, Math.floor(i / columnas) * CELDA_Y * escala);
+          orden.push(i);
+        }
+        for (let i = orden.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [orden[i], orden[j]] = [orden[j], orden[i]];
+        }
+
+        const inicio = performance.now();
+        let hechas = 0;
+        function paso(ahora) {
+          if (mio !== turno) return;
+          // Arranca despacio y acaba deprisa: la imagen en caracteres se llega a leer
+          const t = Math.min(1, (ahora - inicio) / DURACION);
+          const hasta = Math.floor(orden.length * t * t);
+          for (; hechas < hasta; hechas++) {
+            const i = orden[hechas];
+            ctx.clearRect((i % columnas) * CELDA_X * escala, Math.floor(i / columnas) * CELDA_Y * escala, CELDA_X * escala + 1, CELDA_Y * escala + 1);
+          }
+          if (t < 1) requestAnimationFrame(paso);
+          else ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+        }
+        requestAnimationFrame(paso);
+        // Si el navegador frena los fotogramas (pestaña en segundo plano), el velo no se queda tapando la captura
+        setTimeout(() => {
+          if (mio === turno) ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+        }, DURACION + 150);
+      }).catch(() => ctx.clearRect(0, 0, lienzo.width, lienzo.height));
+    };
   }
 
   /* ---------- Entradas al hacer scroll ---------- */
@@ -337,7 +444,9 @@
         entrada.target.classList.add("is-visible");
         observador.unobserve(entrada.target);
       }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    // Se dispara un poco antes de que la pieza llegue: así ya está entrando cuando se lee,
+    // en vez de verse gris un instante al llegar con el scroll
+    }, { rootMargin: "0px 0px 12% 0px", threshold: 0 });
 
     const alto = window.innerHeight;
     for (const pieza of piezas) {

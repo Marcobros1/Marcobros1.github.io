@@ -93,9 +93,8 @@
   }
 
   /* ---------- Página larga: tono de la sección bajo la cabecera ---------- */
-  // Cada sección pinta su propio tono en css/santal.css. Aquí solo se marca en el <body>
-  // qué sección pasa por debajo de la cabecera (data-tono), para que la cabecera, el compañero
-  // y el código de fondo, que son fijos, tomen ese mismo tono. No anima nada.
+  // Marca en el <body> qué sección pasa por debajo de la cabecera (data-tono). Con eso
+  // css/santal.css cambia el tono de toda la pantalla y lo funde con una transición de CSS.
   function iniciarTonos() {
     const ids = ["biografia", "portfolio", "contacto"];
     const secciones = ids.map((id) => document.getElementById(id));
