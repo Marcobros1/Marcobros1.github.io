@@ -1,0 +1,764 @@
+/* ============================================
+   Modo juego (js/modo-juego.js)
+   Botón "Jugar" de la cabecera, personaje, resaltado de la tarjeta pisada y
+   la tira de controles. Todo cuelga de html.modo-juego o se crea al activar,
+   así que al salir la página queda exactamente como estaba.
+   ============================================ */
+
+/* ---------- Botón de la cabecera: el mismo mono que los enlaces ---------- */
+.jugar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: var(--space-lg);
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jugar[hidden] {
+  display: none;
+}
+
+.jugar:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Activo: relleno en cobalto, la única señal fuerte mientras se juega */
+.jugar[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Sin el botón en dos casos:
+   - Pantallas táctiles sin ratón ni trackpad: el modo se juega con teclado.
+     Unos controles en pantalla taparían el contenido a 390 px y competirían
+     con el gesto de scroll.
+   - Ventanas de menos de 761 px: los cuatro enlaces ya llenan la fila de la
+     cabecera y el botón se montaría sobre "Contacto" */
+@media not (any-pointer: fine), (max-width: 760px) {
+  .jugar {
+    display: none;
+  }
+}
+
+/* ============================================
+   Capa del nivel
+   Paleta fija, el azul noche de la sección Contacto: el nivel no cambia de
+   tono según la sección que haya debajo. Contraste comprobado: tinta 96%
+   sobre #070b16 y cobalto claro 80% para el acento.
+   ============================================ */
+.nivel {
+  --nivel-fondo: #070b16;
+  --nivel-tinta: oklch(96% 0.01 250);
+  --nivel-tinta-2: oklch(84% 0.02 254);
+  --nivel-regla: oklch(45% 0.04 258);
+  --nivel-acento: oklch(80% 0.11 254);
+  --nivel-acento-tinta: oklch(18% 0.04 262);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  overflow: hidden;
+  background: var(--nivel-fondo);
+  color: var(--nivel-tinta);
+  font-family: var(--font-texto);
+  outline: none;
+}
+
+.nivel-escena {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Parallax: tres capas de caracteres ---------- */
+.nivel-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Lejos: relieve de glifos, como el retrato ASCII del hero */
+.nivel-fondo--glifos {
+  top: 6vh;
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: oklch(24% 0.045 260);
+}
+
+/* Medio: líneas de código real de los repositorios */
+.nivel-fondo--codigo {
+  top: 14vh;
+  font-size: 13px;
+  line-height: 1.6;
+  color: oklch(30% 0.055 258);
+}
+
+/* Cerca: las reglas de "=" de la navegación */
+.nivel-fondo--reglas {
+  top: 30vh;
+  font-size: 16px;
+  line-height: 2.2;
+  letter-spacing: 0.1em;
+  color: oklch(53% 0.1 258);
+  opacity: 0.35;
+}
+
+/* ---------- Mundo: todo se coloca con transform en coordenadas del nivel ---------- */
+.nivel-mundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.nivel-mundo > *,
+.nivel-estacion > .nivel-cartel {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.nivel-suelo {
+  height: 2px;
+  background: var(--nivel-tinta-2);
+}
+
+.nivel-peldaño {
+  height: 2px;
+  background: var(--nivel-acento);
+}
+
+.nivel-peldaño::after {
+  content: "";
+  display: block;
+  height: 8px;
+  border-inline: 2px solid var(--nivel-acento);
+  opacity: 0.5;
+}
+
+/* Introducción: el nombre del titular, cada palabra sobre su propio escalón */
+.nivel-palabra {
+  margin: 0;
+  padding-top: 4px;
+  border-top: 2px solid var(--nivel-tinta);
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--nivel-tinta);
+}
+
+.nivel-palabra--remate {
+  font-style: italic;
+  color: var(--nivel-acento);
+}
+
+.nivel-pista {
+  margin: 0;
+  width: 34ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nivel-tinta-2);
+}
+
+/* ---------- Escenarios de cada proyecto ----------
+   Todas las plataformas nuevas son reglas finas, como los peldaños: el
+   carácter lo da su movimiento y su colocación, no el dibujo */
+.nivel-plat {
+  height: 2px;
+  background: var(--nivel-tinta-2);
+  will-change: transform;
+}
+
+/* RANDOMAZER: celdas del laberinto con sus muros como glifos de caja */
+.nivel-plat--laberinto {
+  background: var(--nivel-tinta);
+}
+
+.nivel-plat--laberinto::after {
+  content: "";
+  display: block;
+  height: 12px;
+  border-inline: 2px solid var(--nivel-regla);
+}
+
+.nivel-plat--salida {
+  height: 3px;
+  background: var(--nivel-acento);
+}
+
+/* Pied Piper VR: flotan, así que llevan una sombra de punto debajo */
+.nivel-plat--flotante {
+  height: 3px;
+  background: var(--nivel-acento);
+}
+
+.nivel-plat--flotante::after {
+  content: "· · · · ·";
+  display: block;
+  padding-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--nivel-regla);
+}
+
+/* BRLoop: cada plataforma es una muestra de la onda */
+.nivel-plat--onda {
+  height: 3px;
+  background: var(--nivel-acento);
+}
+
+.nivel-plat--onda::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 60px;
+  margin-inline: auto;
+  background: linear-gradient(var(--nivel-acento), transparent);
+  opacity: 0.6;
+}
+
+/* Pixelizador: bloques cuadrados */
+.nivel-plat--bloque {
+  height: 60px;
+  border-top: 2px solid var(--nivel-tinta);
+  background: repeating-conic-gradient(oklch(26% 0.05 258) 0 25%, oklch(20% 0.04 260) 0 50%) 0 0 / 20px 20px;
+}
+
+.nivel-rotulo {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--nivel-tinta-2);
+}
+
+.nivel-rotulo--bucle {
+  color: var(--nivel-acento);
+}
+
+.nivel-bucle {
+  height: 0;
+  border-top: 1px dashed var(--nivel-regla);
+}
+
+.nivel-bucle__cabezal {
+  width: 2px;
+  height: 200px;
+  background: var(--nivel-acento);
+  opacity: 0.7;
+  will-change: transform;
+}
+
+/* Your Mask: la máscara de caracteres tapa la cara mientras se está en su estación.
+   El jugador ya es position: absolute (.nivel-mundo > *), así que sirve de referencia */
+.juego-jugador__mascara {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 56px;
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 11px;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--nivel-tinta);
+  background: var(--nivel-fondo);
+  pointer-events: none;
+}
+
+.juego-jugador__mascara[hidden] {
+  display: none;
+}
+
+/* Pixelizador: la cara se reduce a 16 x 16 y el fondo cambia a bloques */
+.juego-jugador__sprite.is-pixel {
+  image-rendering: pixelated;
+}
+
+.nivel-fondo-pixel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-conic-gradient(oklch(17% 0.04 260) 0 25%, oklch(13% 0.035 262) 0 50%) 0 0 / 32px 32px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.nivel--pixel .nivel-fondo-pixel {
+  opacity: 1;
+}
+
+.nivel--pixel .nivel-fondo {
+  opacity: 0.15;
+}
+
+/* ---------- Gancho: puntos de enganche y cuerda ---------- */
+.nivel-ancla {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--nivel-tinta-2);
+  border-radius: 50%;
+  font-size: 0;
+  cursor: crosshair;
+}
+
+/* El punto al que iría el gancho ahora mismo: en cobalto */
+.nivel-ancla.is-alcance {
+  border-color: var(--nivel-acento);
+  box-shadow: 0 0 0 6px oklch(80% 0.11 254 / 0.18);
+}
+
+.nivel-cuerda {
+  height: 2px;
+  background: var(--nivel-acento);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.nivel-cuerda[hidden] {
+  display: none;
+}
+
+.nivel-plat--repisa {
+  height: 3px;
+  background: var(--nivel-tinta);
+}
+
+/* ---------- Jefe final ---------- */
+.nivel-plat--jefe {
+  height: 3px;
+  background: var(--nivel-tinta);
+}
+
+.nivel-jefe {
+  z-index: 2;
+  margin: 0;
+  border: 2px solid var(--nivel-acento);
+  background: var(--nivel-fondo);
+  padding: 14px;
+  font-family: var(--font-texto);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--nivel-tinta);
+}
+
+.nivel-jefe__vida {
+  z-index: 3;
+  margin: 0;
+  font-size: 13px;
+  color: var(--nivel-acento);
+}
+
+/* ---------- Secciones de ritmo ---------- */
+.nivel-plat--escalon {
+  height: 3px;
+  background: var(--nivel-tinta);
+}
+
+/* Cinta: flechas que dicen hacia dónde empuja */
+.nivel-plat--cinta {
+  height: 3px;
+  background: var(--nivel-acento);
+}
+
+.nivel-plat--cinta::after {
+  content: "› › › › › › › › › › ›";
+  display: block;
+  overflow: hidden;
+  padding-top: 2px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--nivel-acento);
+}
+
+.nivel-rotulo--seccion {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 0;
+  color: var(--nivel-tinta);
+}
+
+/* Tramo oscuro: el agujero de luz es un degradado radial con un borde
+   enorme del color del fondo; mover el agujero es solo un transform */
+.nivel-oscuridad {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.nivel--oscuro .nivel-oscuridad {
+  opacity: 1;
+}
+
+.nivel-oscuridad__luz {
+  position: absolute;
+  top: -360px;
+  left: -360px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 140px, oklch(8% 0.02 262 / 0.97) 240px);
+  box-shadow: 0 0 0 200vmax oklch(8% 0.02 262 / 0.97);
+  will-change: transform;
+}
+
+/* ---------- Peligros ---------- */
+/* Enemigos: valores que rompen programas, en mono y en un rojo apagado que se
+   distingue del cobalto sin añadir un color de marca nuevo */
+.nivel-enemigo {
+  z-index: 1;
+  margin: 0;
+  height: 22px;
+  border: 1px solid oklch(70% 0.14 25);
+  background: var(--nivel-fondo);
+  font-family: var(--font-texto);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+  color: oklch(80% 0.12 25);
+}
+
+.nivel-peldaño--cae {
+  background: repeating-linear-gradient(90deg, var(--nivel-acento) 0 10px, transparent 10px 16px);
+}
+
+.nivel-peldaño--cae[data-estado="temblando"],
+.nivel-peldaño--cae[data-estado="cayendo"] {
+  background: oklch(80% 0.12 25);
+}
+
+/* Al volver al punto de control, el personaje parpadea medio segundo */
+.juego-jugador.is-golpe {
+  opacity: 0.4;
+}
+
+/* ---------- Coleccionables: un corchete de código que guarda un dato ---------- */
+/* Por encima de las estaciones: la ficha de cada una lleva fondo y los taparía */
+.nivel-objeto {
+  z-index: 1;
+  width: 24px;
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--nivel-acento);
+}
+
+.nivel-objeto.is-cogido {
+  visibility: hidden;
+}
+
+.nivel-dato {
+  z-index: 2;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--nivel-acento);
+  background: var(--nivel-fondo);
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--nivel-tinta);
+}
+
+.nivel-dato[hidden] {
+  display: none;
+}
+
+/* ---------- Estaciones ---------- */
+.nivel-estacion {
+  width: 540px;
+}
+
+.nivel-estacion__numero {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--nivel-acento);
+}
+
+.nivel-estacion__nombre {
+  position: absolute;
+  top: 24px;
+  margin: 0;
+  width: 760px;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--nivel-tinta);
+}
+
+.nivel-estacion__ficha {
+  position: absolute;
+  top: 104px;
+  margin: 0;
+  white-space: nowrap;
+  background: var(--nivel-fondo);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nivel-tinta-2);
+}
+
+.nivel-estacion__desc {
+  position: absolute;
+  top: 134px;
+  margin: 0;
+  width: 540px;
+  /* Un velo del fondo detrás del texto: el código del parallax pasa por debajo */
+  padding: 4px 8px 4px 0;
+  background: var(--nivel-fondo);
+  box-shadow: 0 0 12px 8px var(--nivel-fondo);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--nivel-tinta-2);
+}
+
+/* La captura es el cartel: su borde superior es la plataforma */
+.nivel-cartel {
+  margin: 0;
+  overflow: hidden;
+  border-top: 3px solid var(--nivel-tinta);
+  background: oklch(19% 0.03 262);
+}
+
+.nivel-cartel.is-activo {
+  border-top-color: var(--nivel-acento);
+  outline: 2px solid var(--nivel-acento);
+  outline-offset: 4px;
+}
+
+.nivel-cartel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nivel-cartel__img--contener {
+  object-fit: contain;
+}
+
+/* ---------- Meta: Contacto ---------- */
+.nivel-meta__titulo {
+  position: absolute;
+  top: 24px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--nivel-tinta);
+}
+
+.nivel-meta__poste {
+  position: absolute;
+  top: 150px;
+  left: 0;
+  width: 2px;
+  height: 410px;
+  background: var(--nivel-acento);
+}
+
+/* ---------- Barra superior: progreso y salida ---------- */
+.nivel-barra {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--nivel-regla);
+  background: var(--nivel-fondo);
+}
+
+.nivel-barra__progreso {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nivel-tinta-2);
+}
+
+.nivel-barra__marcador {
+  margin: 0 0 0 auto;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--nivel-acento);
+}
+
+.nivel-barra__salir {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--nivel-regla);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--nivel-tinta);
+  font: inherit;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nivel-barra__salir:hover {
+  border-color: var(--nivel-acento);
+  color: var(--nivel-acento);
+}
+
+.nivel :focus-visible {
+  outline: 2px solid var(--nivel-acento);
+  outline-offset: 3px;
+}
+
+/* ---------- Enlaces de Contacto al llegar ---------- */
+.nivel-contacto {
+  position: absolute;
+  top: 84px;
+  right: var(--space-lg);
+  max-width: min(360px, calc(100% - 2 * var(--space-lg)));
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-hair) solid var(--nivel-acento);
+  background: var(--nivel-fondo);
+}
+
+.nivel-contacto[hidden] {
+  display: none;
+}
+
+.nivel-contacto__titulo {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nivel-acento);
+}
+
+.nivel-contacto__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nivel-contacto__resumen {
+  margin: var(--space-sm) 0 0;
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--nivel-regla);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--nivel-tinta-2);
+}
+
+.nivel-contacto__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--nivel-tinta);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nivel-contacto__enlace:hover {
+  color: var(--nivel-acento);
+}
+
+/* ---------- Personaje ---------- */
+.juego-jugador {
+  width: 56px;
+  height: 56px;
+  will-change: transform;
+}
+
+.juego-jugador__sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+/* ---------- Leyenda de teclas y aviso ---------- */
+.juego-hud {
+  position: absolute;
+  left: var(--space-lg);
+  bottom: var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+  max-width: calc(100% - 2 * var(--space-lg));
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.juego-hud p {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--nivel-regla);
+  background: var(--nivel-fondo);
+  color: var(--nivel-tinta-2);
+  justify-self: start;
+}
+
+.juego-hud kbd {
+  font-family: inherit;
+  padding: 0 0.35em;
+  border: var(--rule-hair) solid var(--nivel-regla);
+  border-radius: 3px;
+  color: var(--nivel-tinta);
+}
+
+.juego-hud .juego-hud__aviso {
+  border-color: var(--nivel-acento);
+  color: var(--nivel-tinta);
+}
+
+.juego-hud__aviso[hidden] {
+  display: none;
+}
+
+/* Con la capa abierta, la web de debajo no hace scroll y el compañero
+   (que está por encima de las capas modales) se aparta: el personaje ya es Marco */
+html.modo-juego {
+  overflow: hidden;
+}
+
+.modo-juego .guia {
+  display: none;
+}

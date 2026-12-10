@@ -1477,6 +1477,8 @@ html:not(.js) .hero__escenario {
 
 .codigo__estado a {
   color: var(--color-accent-2);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 @media (max-width: 560px) {

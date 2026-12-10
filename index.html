@@ -52,9 +52,10 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=3">
   <link rel="stylesheet" href="css/tokens.css?v=23">
-  <link rel="stylesheet" href="css/cobalt.css?v=36">
+  <link rel="stylesheet" href="css/cobalt.css?v=37">
   <link rel="stylesheet" href="css/santal.css?v=19">
   <link rel="stylesheet" href="css/tipografia.css?v=14">
+  <link rel="stylesheet" href="css/modo-juego.css?v=12">
   <script src="js/cobalt.js?v=34" defer></script>
   <script src="js/codigo-fondo.js?v=4" defer></script>
   <script src="js/codigo-en-vivo.js?v=5" defer></script>
@@ -62,6 +63,9 @@
   <script src="js/retrato-ascii.js?v=2" defer></script>
   <script src="js/estado-apis.js?v=4" defer></script>
   <script src="js/santal.js?v=11" defer></script>
+  <script src="js/modo-juego-fisica.js?v=6" defer></script>
+  <script src="js/modo-juego-nivel.js?v=10" defer></script>
+  <script src="js/modo-juego.js?v=12" defer></script>
 </head>
 <body>
 
@@ -84,8 +88,13 @@
           <li><a class="nav__link" href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+
+      <!-- Modo juego (js/modo-juego.js): oculto hasta que el script lo enciende, así sin JavaScript no hay botón muerto -->
+      <button class="jugar" type="button" aria-pressed="false" aria-describedby="juego-ayuda" hidden>Jugar</button>
+      <p class="sr-only" id="juego-ayuda">Convierte la página en un nivel de plataformas que se juega con el teclado.</p>
     </div>
   </header>
+  <p class="sr-only" id="juego-anuncio" aria-live="polite"></p>
 
   <!-- ============ CONTENIDO PRINCIPAL ============ -->
   <main id="main">
@@ -683,7 +692,7 @@
             <span class="codigo__ruta" id="codigo-ruta"></span>
             <button class="codigo__pausa" type="button" aria-pressed="false">Pausar</button>
           </div>
-          <pre class="codigo__texto" id="codigo-texto" aria-label="Fragmento de código"><code></code></pre>
+          <pre class="codigo__texto" id="codigo-texto" role="region" aria-label="Fragmento de código"><code></code></pre>
           <p class="codigo__pie" id="codigo-pie"></p>
           <p class="codigo__estado" id="codigo-estado" role="status" hidden></p>
         </div>
