@@ -84,8 +84,12 @@
         y0: Math.min(...rects.map((r) => r.top)) - base.top - HOLGURA,
         y1: Math.max(...rects.map((r) => r.bottom)) - base.top + HOLGURA
       });
-      const medidas = (sel) => [...hero.querySelectorAll(sel)].map((el) => el.getBoundingClientRect());
-      huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn"))];
+      // Hidden elements measure 0x0 at the corner: they would stretch the gap, so they don't count
+      const medidas = (sel) => [...hero.querySelectorAll(sel)]
+        .map((el) => el.getBoundingClientRect())
+        .filter((rect) => rect.width > 0 && rect.height > 0);
+      // The level menu (js/menu-juego.js) replaces the buttons: the field leaves it free too
+      huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn, .menu-principal a"))];
       // El campo de ruido deja libre el sitio del retrato (el del compañero o el ASCII)
       const tarjeta = medidas(".hero__escenario, .retrato-ascii");
       if (tarjeta.length) huecos.push(caja(tarjeta));
@@ -199,10 +203,15 @@
       if (!document.hidden) arrancar();
     });
     // Repinta en el mismo instante tras medir: nunca queda un fotograma en blanco
-    new ResizeObserver(() => {
+    // The text block too: when the level menu replaces the buttons, the gap moves
+    // even if the hero keeps its size
+    const alCambiarDeTamaño = new ResizeObserver(() => {
       medir();
       pintar(tActual);
-    }).observe(hero);
+    });
+    alCambiarDeTamaño.observe(hero);
+    const bloqueDeTexto = hero.querySelector(".hero__texto");
+    if (bloqueDeTexto) alCambiarDeTamaño.observe(bloqueDeTexto);
     quieto.addEventListener("change", () => {
       if (quieto.matches) pintar(tActual);
       else arrancar();
@@ -273,7 +282,7 @@
   // Solo con ratón: en pantallas táctiles no hay hover que seguir.
   function iniciarIndice() {
     const lista = document.querySelector(".indice");
-    if (!lista || !punteroFino.matches) return;
+    if (!lista || !punteroFino.matches || lista.hasAttribute("data-seleccion")) return;
 
     const caja = document.createElement("div");
     caja.className = "indice__vista";
@@ -472,8 +481,25 @@
     // el evento lo pide (detail.abrir), sin simular un clic, que la daría por cerrada
     guia.addEventListener("guia:frases", (e) => {
       frases = [...guia.querySelectorAll(".guia__frases li")].map((li) => li.textContent.trim());
-      if (e.detail && e.detail.abrir) abrir();
+      if (e.detail && e.detail.abrir) abrirSolo();
       else if (!caja.hidden) mostrar(0);
+    });
+
+    // Zonas que la caja no debe tapar (js/menu-juego.js avisa con guia:proteger): el panel
+    // de la selección de proyecto y la ficha de jugador. Mientras están a la vista la caja
+    // no se abre sola y, si estaba abierta, se cierra sin darla por cerrada. Si el
+    // visitante pulsa la cara, se abre igual: lo ha pedido él
+    let protegido = false;
+    document.addEventListener("guia:proteger", (e) => {
+      protegido = Boolean(e.detail);
+      if (protegido && !caja.hidden) ocultar(false);
+    });
+
+    // Otro script puede pedirle una frase suelta (el código Konami, por ejemplo)
+    guia.addEventListener("guia:decir", (e) => {
+      if (!e.detail || !e.detail.texto) return;
+      frases = [e.detail.texto];
+      abrir();
     });
 
     const caja = guia.querySelector(".guia__caja");
@@ -542,6 +568,10 @@
       cara.setAttribute("aria-expanded", "true");
       cara.setAttribute("aria-label", "Cerrar el mensaje de Marco");
       mostrar(0);
+    }
+
+    function abrirSolo() {
+      if (!protegido) abrir();
     }
 
     function ocultar(recordar) {
@@ -651,9 +681,9 @@
     if (!sessionStorage.getItem(claveCerrada) && !sessionStorage.getItem(claveVista)) {
       sessionStorage.setItem(claveVista, "1");
       if (!enEscenario && window.matchMedia("(max-width: 560px)").matches) {
-        window.addEventListener("scroll", () => setTimeout(abrir, 400), { once: true, passive: true });
+        window.addEventListener("scroll", () => setTimeout(abrirSolo, 400), { once: true, passive: true });
       } else {
-        setTimeout(abrir, quieto.matches ? 0 : 1200);
+        setTimeout(abrirSolo, quieto.matches ? 0 : 1200);
       }
     }
   }

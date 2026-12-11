@@ -1,0 +1,781 @@
+/* ============================================
+   La web como menú de un juego (js/menu-juego.js).
+   Selección de nivel, fichas de estadísticas y cursor ▶ del índice.
+   Todo en la mono de la cabecera y con los colores de cada tono de sección:
+   el lenguaje del juego va en los rótulos, no en los párrafos.
+   ============================================ */
+
+/* ---------- Ficha de estadísticas de cada proyecto ---------- */
+/* Pares etiqueta y valor, como la ficha de un personaje. Sin barras: solo datos reales */
+.ficha {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+}
+
+.ficha__par {
+  display: grid;
+  grid-template-columns: 8ch minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding-block: var(--space-2xs);
+}
+
+.ficha__par + .ficha__par {
+  border-top: 1px dashed var(--color-rule-2);
+}
+
+.ficha dt {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.ficha dd {
+  margin: 0;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.ficha__par--dato dd {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* ---------- Índice como menú de selección ---------- */
+/* El cursor ▶ ocupa siempre su hueco: al moverse no desplaza el nombre */
+.indice--menu .indice__nombre::before {
+  content: "▶";
+  display: inline-block;
+  width: 1.4em;
+  font-size: 0.6em;
+  color: var(--color-accent);
+  opacity: 0;
+}
+
+.indice--menu .is-seleccionada .indice__nombre::before {
+  opacity: 1;
+}
+
+.indice--menu .is-seleccionada .indice__nombre {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   Ronda 2: selección de nivel, selección de proyecto,
+   ficha de jugador y créditos
+   ============================================ */
+
+/* ---------- Selección de nivel en la portada ---------- */
+/* Solo con JavaScript (seleccion-de-nivel): la lista ocupa el sitio de los dos botones */
+.seleccion-de-nivel .hero__actions {
+  display: none;
+}
+
+/* ---------- Lista de niveles ---------- */
+.menu-principal[hidden] {
+  display: none;
+}
+
+.menu-principal ul {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-principal a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  min-height: 44px;
+  padding-block: var(--space-xs);
+  font-family: var(--font-texto);
+  font-size: clamp(1rem, 0.5vw + 0.9rem, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* El cursor ▶ reserva su hueco siempre: al moverse no empuja el texto */
+.menu-principal a::before {
+  content: "▶";
+  width: 1.2em;
+  font-size: 0.7em;
+  color: var(--color-accent);
+  opacity: 0;
+}
+
+.menu-principal a.is-seleccionada::before {
+  opacity: 1;
+}
+
+.menu-principal a.is-seleccionada,
+.menu-principal a:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Selección de proyecto ---------- */
+.seleccion {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+/* En la selección la lista es más compacta: el tipo va debajo del nombre */
+.seleccion .indice__fila {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-md);
+  padding-block: var(--space-xs);
+}
+
+.seleccion .indice__tipo {
+  grid-column: 1;
+  grid-row: 2;
+  padding-left: calc(1.4em * 0.6 + 0.2em);
+}
+
+.seleccion .indice__dato {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.seleccion .indice__fila.is-seleccionada {
+  background: color-mix(in oklch, var(--color-accent) 10%, transparent);
+}
+
+/* El panel se queda a la vista mientras se recorre la lista */
+.seleccion__panel {
+  position: sticky;
+  top: calc(72px + var(--space-lg));
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  padding: var(--space-md);
+}
+
+.seleccion__medio {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-graphite);
+  border-radius: 4px;
+}
+
+.seleccion__medio img,
+.seleccion__medio video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seleccion__medio--contener img {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.seleccion__medio [hidden] {
+  display: none;
+}
+
+.seleccion__titulo {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-titular);
+  font-size: var(--text-title);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.seleccion__tipo {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+
+.seleccion__ficha[hidden] {
+  display: none;
+}
+
+.seleccion__abrir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Aviso discreto de logro: aparece 3 s, una vez por sesión, anunciado a lectores de pantalla */
+.seleccion__aviso-logro {
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  background: color-mix(in oklch, var(--color-accent) 8%, transparent);
+}
+
+/* En una columna el panel va arriba y deja de ser fijo */
+@media (max-width: 960px) {
+  .seleccion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seleccion__panel {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ---------- Ficha de desarrollador ---------- */
+.jugador[hidden] {
+  display: none;
+}
+
+.jugador {
+  margin-top: var(--space-2xl);
+  padding: var(--space-lg);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-input);
+}
+
+.jugador__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--color-rule-2);
+}
+
+.jugador__cara {
+  width: 72px;
+  height: 72px;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  image-rendering: pixelated;
+}
+
+.jugador__titulo {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.jugador__nombre {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-titular);
+  font-size: var(--text-title);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.jugador__atributos {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 0.8125rem;
+}
+
+.jugador__fila {
+  display: grid;
+  grid-template-columns: 18ch minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+}
+
+.jugador__fila + .jugador__fila {
+  border-top: 1px dashed var(--color-rule-2);
+}
+
+.jugador__fila dt {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.jugador__fila dd {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.jugador__fila ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jugador__fila--lista li + li {
+  margin-top: var(--space-2xs);
+}
+
+/* Inventario: cada lenguaje o herramienta es una casilla. Sin nivel ni número.
+   Las casillas crecen con su nombre y nunca lo parten: una rejilla de ancho fijo
+   cortaba "JavaScript" o "PostgreSQL" en dos líneas */
+.jugador__fila--inventario ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.jugador__fila--inventario li {
+  flex: 1 0 auto;
+  min-width: 7ch;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Logros: ya conseguidos, son el palmarés. El ★ marca cada uno */
+.jugador__fila--logros li {
+  position: relative;
+  padding-left: 1.6em;
+}
+
+.jugador__fila--logros li + li {
+  margin-top: var(--space-xs);
+}
+
+.jugador__fila--logros li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+@media (max-width: 560px) {
+  .jugador {
+    padding: var(--space-md);
+  }
+
+  .jugador__fila {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+}
+
+/* ---------- Créditos finales ---------- */
+.creditos {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-graphite-2);
+  text-align: center;
+}
+
+.site-footer .creditos__rotulo,
+.site-footer .creditos__fin {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-graphite-ink);
+}
+
+.creditos__lista {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.creditos__lista dt {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-graphite-muted);
+}
+
+.creditos__lista dd {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-titular);
+  font-size: var(--text-lg);
+  color: var(--color-graphite-ink);
+}
+
+/* ============================================
+   Trayectoria en la Biografía: lugares numerados unidos por una línea.
+   Sustituye a las listas de Experiencia y Formación (10/12/2026)
+   ============================================ */
+.mapa__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: var(--rule-hair) solid var(--color-rule-2);
+  margin-left: 0.75rem;
+}
+
+/* Cada lugar es la referencia de su punto: así cada número queda junto a su lugar */
+.mapa__nivel {
+  position: relative;
+  padding: 0 0 var(--space-lg) var(--space-xl);
+}
+
+.mapa__nivel:last-child {
+  padding-bottom: 0;
+}
+
+.mapa__punto {
+  position: absolute;
+  top: 0.35em;
+  left: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mapa__lugar {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.mapa__hitos {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapa__hitos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  max-width: 68ch;
+}
+
+.mapa__hito {
+  color: var(--color-ink-2);
+}
+
+.mapa__fechas {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+@media (max-width: 560px) {
+  .mapa__hitos li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ============================================
+   Pausa con Escape
+   ============================================ */
+.pausa {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklch, var(--color-ink) 80%, transparent);
+  display: grid;
+  place-items: center;
+  z-index: 200;
+  padding: var(--space-xl);
+}
+
+.pausa[hidden] {
+  display: none;
+}
+
+.pausa__titulo {
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-titular);
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.pausa__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: color-mix(in oklch, var(--color-ink) 90%, transparent);
+  border-radius: var(--radius-input);
+}
+
+.pausa__lista li {
+  margin: 0;
+}
+
+.pausa__cerrar,
+.pausa__enlace,
+.pausa__sonido {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-family: var(--font-texto);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pausa__cerrar {
+  font-weight: 600;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pausa__enlace:hover,
+.pausa__enlace:focus-visible {
+  background: color-mix(in oklch, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+}
+
+.pausa__sonido {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: auto;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.pausa__sonido[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* El compañero guiña al activar el código Konami */
+.guia__cara--guiño img {
+  animation: guiño 0.4s steps(1, end) 2;
+}
+
+@keyframes guiño {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ============================================
+   Franja "Nivel completado"
+   ============================================ */
+.nivel-completado {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-titular);
+  font-size: var(--text-title);
+  text-align: center;
+  z-index: 150;
+  border-bottom: var(--rule-hair) solid var(--color-ink);
+}
+
+.nivel-completado[hidden] {
+  display: none;
+}
+
+.nivel-completado__enlace {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+}
+
+/* ============================================
+   Nivel completado: franja con la siguiente sección
+   ============================================ */
+.nivel-completado {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  z-index: 150;
+}
+
+.nivel-completado[hidden] {
+  display: none;
+}
+
+.nivel-completado__enlace {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-ink);
+}
+
+
+/* ============================================
+   Últimamente en GitHub (js/actividad-github.js)
+   Un registro en la mono de la cabecera: cuándo a la izquierda, qué y dónde a la
+   derecha, separados por reglas finas como el índice que tiene debajo.
+   ============================================ */
+.actividad {
+  margin: 0 0 var(--space-2xl);
+}
+
+.actividad[hidden] {
+  display: none;
+}
+
+.actividad__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.actividad__titulo {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.actividad__perfil {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-2);
+}
+
+.actividad__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actividad__fila {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.actividad__enlace {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: var(--space-xs);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.actividad__enlace:hover .actividad__texto,
+.actividad__enlace:focus-visible .actividad__texto {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.actividad__cuando {
+  font-family: var(--font-texto);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.actividad__texto {
+  overflow-wrap: anywhere;
+}
+
+.actividad__texto strong {
+  font-weight: 600;
+}
+
+.actividad__aviso {
+  padding-block: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+}
+
+/* ============================================
+   Clips de gameplay en las tarjetas de Juegos (js/videos-tarjetas.js)
+   El clip va encima de la portada y aparece con un fundido; la portada no se
+   mueve, así la tarjeta no cambia de tamaño
+   ============================================ */
+.project__media--portada .project__clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.project__media--portada.is-reproduciendo .project__clip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project__media--portada .project__clip {
+    transition: none;
+  }
+}
+
+/* Enlaces dentro del texto de un caso de estudio (los compañeros de Furniro):
+   subrayado tenue como el de las certificaciones, en azul al pasar el ratón */
+.caso__informe p a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+
+.caso__informe p a:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}

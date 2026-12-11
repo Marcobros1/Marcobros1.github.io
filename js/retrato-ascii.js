@@ -1,14 +1,150 @@
 /* ============================================
    Retrato ASCII del hero.
-   Dibuja la cara de assets/images/marco-cara.png con caracteres, en un canvas.
-   Cada celda toma el brillo de la imagen y elige un glifo de una rampa: lo
-   oscuro (pelo, contornos) sale denso y lo claro (piel) sale ligero. Con el
-   ratón, las celdas cercanas se revuelven en glifos de código y se recomponen.
-   Sin JavaScript o con movimiento reducido se ve quieto. Es decoración: el
-   canvas lleva aria-hidden y el retrato con texto alternativo sigue en la página.
+   Dibuja la cara con caracteres, en un canvas. El dibujo (DIBUJO, más abajo) sale
+   de la foto assets/images/avatar.jpg con scripts/retrato-desde-foto.cjs, y cada
+   glifo se pinta con la tinta de su zona: piel u oscuro (pelo, cejas y ojos).
+   Con el ratón, las celdas cercanas se revuelven en glifos de código y se recomponen.
+   Sin JavaScript o con movimiento reducido se ve quieto. Es decoración: el canvas
+   lleva aria-hidden y el retrato con texto alternativo sigue en la página.
+   Las funciones puras se exportan para los tests (tests/retrato-ascii.test.mjs).
    ============================================ */
 (() => {
   "use strict";
+
+  // ---------- El dibujo ----------
+
+  // Glifos de la piel al más oscuro: cuanta más tinta tiene el glifo, más oscura
+  // es esa zona de la foto
+  const RAMPA = ".:-+*#%@";
+
+  // Generado con scripts/retrato-desde-foto.cjs (11/12/2026): cada carácter es un
+  // trozo de unos 4 x 8 px de la foto. El dibujo a mano de antes calcaba el sprite
+  // y heredaba su nariz de dibujo animado; la foto da las proporciones reales.
+  // Todas las filas tienen el mismo ancho para que la cara quede centrada.
+  const DIBUJO = [
+    "                                     ....:++:...                                                                        ",
+    "                                  .+***+:::-*++*#+++++++: ...:+-.    .                                                  ",
+    "                               .-##**%#*#*--*%%%@@%%%%%#*+:+*###*#:.....-+-::-.                                         ",
+    "                          . ..*#%%%%@%@@@%%##%%%@@@@@@%#*#########%#****###%###*:. .                                    ",
+    "                         +..*#%%%@@%@@@@@@@@%##%%%@@%%%%%%%%%%#######%#**#%%%####****+..                                ",
+    "                        -:.#%%%%%@%@@@@@@@@@@@%@@@%%%%%%%%%%%%%%%%%%%%%%%#**#%%%%%#####*....                            ",
+    "                       .%.#%%@%%@@@@@@@@%@@@@@@@@%%%%%%%%@%@@@@@@%@@%%@@@%%##*#%%@%%%#%%%%**-...                        ",
+    "                       *+*%%@@%@@@@@@@@@@@@@@@@@@@%%%%%@%@%@@@@@@@@@@@@@@%%%%####%%%@%#%%%%%%*#*.. .                    ",
+    "                 .....+##%%%@@%@@@@@@@@@@@@@@@@@%@%@@%%@@@@@@@@@@@@@@@@@@%%%%%%#####@@%%%%#%%%##*#....                  ",
+    "               .+-#*##%%%@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@%@%%@%%%%##%%@@%%####*#%##:..                  ",
+    "            ..*###%*%#%@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@%@@@@@%#%%#%##%+.*.                 ",
+    "           .*%**%%%%%@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@%%%%%%#%%+*++                 ",
+    "          .*%##%#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@%%@%#%%%#*+                 ",
+    "          .%*#@%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%@@@@@@%@%@@%%%%#+...               ",
+    "         .*#%#@#%@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@%%%%@@@%@%%%%%**..               ",
+    "        .-*.:#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%##%%%%%@%%%@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@%%%@%%%**#-:..           ",
+    "         :+#*#@%@@@@@@@%@@@@@@@@@@@@@%%%%##****+++++**##***####%%%@@@@@@@@@@@@@@@%@@%@@@@@@@@@@@@%%%%%%%%##**           ",
+    "         .+#%@@%@@@@@@@@@@@@@@%%%###***++-----::::::::---++++***##%%%%%%%@@@@@@@@@%@%%@@@@@@@@@@@%%@%%%%###**+.         ",
+    "          .%@@@@@@@@@@@@@@@@%##**+++--::::::............::::---++****#####%@@@@@@@@%%%@@@@@@@@@@@%%%@%%%%%%%##--        ",
+    "         ..%%%@@@@@@@@@@@@%#*++--::::........................::::----++**###%%@@@@@@@@%%@%@@@@@@@@@@@@@@@%%%%##+.       ",
+    "         .#+#@@@@@@@@@@@@%#+-::....................................:::---++*#%%@@@@@@@@@@@@@%%@@@@@@@@@@@%%%%#%%:       ",
+    "          %##%@@@@@@@@@@#*-:..........................................:::---+*##%%@@%%@@%#####%@@@@@@@@@@@@%%%%##.      ",
+    "         .##@%%%@@@@@@@%+:................................................::--+**###%%%%#%#*##*#%@@@@@@@@@@@%%%%%*      ",
+    "  .      *#%%%%@@@@@@@#......................................................::---++++*+*+----++#@@@@@@@@@@@@@%%%#.     ",
+    "   .+.   #%%%@@@@@@@@*.........................................................:::::::......::-+*%@@@@@@%@@@@@%%%#.     ",
+    "    .##::%@@@@@@@@@@+........................................................................:-+#%@@@@@@@%%@@@@@%%.     ",
+    "      .+%@@%@@@@@@@#.........................................................................::+#@@@@@%@%@@@@@%@@%+     ",
+    "     ..+%%%@@@@@@@@+.........................................................................::+#@@@@@@@%%@@@%%%@%+     ",
+    "       .#@@@@@@@@@%:..........................................................................:-%@@@@@@@@%%@@@%@%%*     ",
+    "        +%@@@%%@@@#...........................................................................:-#@@@@@@@@@@%@@%%%%#     ",
+    "         #@@@%%@@@#.............................................................................*@@@@@@@@@@@%%@%%%#.    ",
+    "         :%@@%%%@@#.............................................................................:%@@@@@@@@@@@%%%%%*.    ",
+    "         .%%%%@@@@#.......................................................::..:...............:.:+@@@@@@@@@@@@@%%%%.    ",
+    "          #%%%@@@@%...............................................:::--++*******++++++:.........::#@@@@@@@@@@@@@@%%.    ",
+    "          :@%%@@@@%........:-+*+++++****+-..:::..............:--++*##%%%%%%%%%%%%###%###+-:.....::+%@@@@@@@@@@@@@@*     ",
+    "           #%@@%@@%.....+###%%#%%%%%%%%%%#*++*+:............-+**##%%%%%%%%%%%%%%%%%%#%%%###*+...::-*%@@@@@@@@@@@%@#     ",
+    "            %%%%@@@...+*##%%%%%%%%%%%@%%###**++:-:::....:..:++**##########%##%%%%%%%%%%%%%%##*-:::-:*@@@@@%@@@@@%@.     ",
+    "            +%%%@@@.-##%%%%%%%%%%%%%###**++**+---::.....::::-++++++++----:::::::----+***######*:..::+%@@@@@%@@#*+:      ",
+    "             %@%@@@.###%%##*+--::::::::--++++++--::.......::---+++-----++---------::------+++*+-...:-%@@@@@%#+-+*-.     ",
+    "             %%%%@@.-++++--:::-------+*****+++++--:........:--+++++*****#####%####****+-:------....:.#@@@%@%+-++++.     ",
+    "             .#%%@@..:-::-++++++*####%%%#*****++--:.......:---+++****##**@%%%##@%*%@%%##*--::::.....:+@@@%%%+-+++-.     ",
+    "              .%%@%..::.:+*+#%%#*@%%%##@++***------.......:-----:-##**+-:*%@@%%%**##*****++--:......:+@@@%*:-:+++.      ",
+    "               +%%%-....:+##**+-.+%@@%%*+++++-:-:::......::------:::-++++++-++++*++-------:::........+@@@#:::.-++.      ",
+    "               .*%%+....:-.::++******---+++----::::.......:---:::----++++-+--++------:::............:+@@%+:::::+-.      ",
+    "               .-#@+.........:-:-----++++---:::.::........::--:::..:::-------::::.::...............::+@%#+---:.+-       ",
+    "                .+##..........:::-----:-:......::.........::-::-::::...:::::::::::...................+#.+++-+-:-.       ",
+    "                 -.-.......................................:::::::::.................................+-.--+++-::        ",
+    "                 .:::.......................................::::::.......:..........................-*:.:-+*+--.        ",
+    "                  .:-.......................................:::.....................................*-.-++++-:-         ",
+    "                  ..:.....................................::::::---::...:..........................:*.++:..:--:         ",
+    "                   .........................:..............:------:-----::::.......................-+::....:--.         ",
+    "                   ..:..................:::..................:::....:-------::.....................-:::.....:.          ",
+    "                    ..................::--........................:::-+---+++--::...............:..-:.:::..:-           ",
+    "                    .................::-::..................::::-----+---:::-+++-::................--:.:::-:.           ",
+    "                     ..............::-::...::-+-::...:::::---+*****++---::-::---+*+-::.....:::..:::..                   ",
+    "                       ..........:---:.....:::+++----++++---++++++++++++-----------++-:::.:::::::-.                     ",
+    "                         .......:--:::::::::---+-++--+++++++++*++**++***+--++++---+--++-:::::::::-                      ",
+    "                         .......---::-----:-+-++--+++-++--+++++++++++*+-+++-++---------::-::::::::                      ",
+    "                         .......--::::--+---+++-+-++-------++-:---:------------+--+--:.::-::::::-.                      ",
+    "                          ......::.:::-::.::-:.::...:.::---::::::::::-----+*##*+:--:::::::::::---                       ",
+    "                          ........:::-++-.:::...::..::::::.:--++++++++**#%%*+-:---:...::::--:::+.                       ",
+    "                           .......::::-+*#*++++++-----++++++******#******+--::---::..::::--:::-:                        ",
+    "                           .:.....:.::...:+--++++**************+++--++++--:::::::...:::::-:--::.                        ",
+    "                            .:.....::......:------------::-------++++-::::::::::...:::::::-::-:.                        ",
+    "                             .................::-------::----------::::::::::::...::::::::-:--:.                        ",
+    "                              ...................:::--:------:::::.:::::::::::::::::::::-----::.                        ",
+    "                               .............:.::::---++++++++---::::::::::::::.:::::::::----:::                         ",
+    "                                :.............:::::--+++++++---:::::::::::::::.::::::::-----::                          ",
+    "                                 ..................::---+++----::::..::::::::::::-:-:-----::::                          ",
+    "                                 ...................:::---+-::::..:..:::::::::::------+---:::                           ",
+    "                                 ......................:::::::::......:::::.::---:---+--::::                            ",
+    "                                  ..:...................:-::.::........:::::::-:---+---::::                             ",
+    "                                   ....................:::-::::::::..::..::-::--+++----:::                              ",
+    "                                     ..:.......:...:......:--::--:::::::::-:-+++++---:::                                ",
+    "                                       :-:....:::::-::...::---:--+---------++*+------:                                  ",
+    "                                         ---:-:----+:-:::--------+-+-++++++*+-----::                                    ",
+    "                                           +*+-+-+-+-+++----+++++++*-+++**-----:-                                       ",
+    "                                              ******+++*++++***********+-----:                                          ",
+    "                                                  +*#####**#####***+--:--:                                              ",
+  ];
+
+  // Tinta con la que se pinta cada glifo: el índice de colores() más abajo
+  const TONOS = { piel: 0, oscuro: 1 };
+  const GLIFOS_DE_PIEL = new Set([".", ":", "-"]);
+
+  function tonoDeGlifo(glifo) {
+    return GLIFOS_DE_PIEL.has(glifo) ? TONOS.piel : TONOS.oscuro;
+  }
+
+  // La celda más grande en la que cabe el dibujo entero, con la proporción de un
+  // glifo monoespaciado: el doble de alta que de ancha
+  function tamanoDeCelda(ancho, alto, columnasDibujo, filasDibujo) {
+    const celdaY = Math.min(alto / filasDibujo, (2 * ancho) / columnasDibujo);
+    return { celdaX: celdaY / 2, celdaY };
+  }
+
+  // El dibujo centrado en la rejilla: por celda, el glifo ("" si no se pinta) y su
+  // tinta. Si la rejilla es más pequeña que el dibujo, se recorta por igual a cada lado
+  function celdasDesdeDibujo(dibujo, columnas, filas) {
+    const anchoDibujo = Math.max(...dibujo.map((fila) => fila.length));
+    const margenIzquierdo = Math.floor((columnas - anchoDibujo) / 2);
+    const margenSuperior = Math.floor((filas - dibujo.length) / 2);
+
+    const glifos = new Array(columnas * filas).fill("");
+    const tonos = new Uint8Array(columnas * filas);
+    for (let fila = 0; fila < filas; fila++) {
+      const filaDelDibujo = dibujo[fila - margenSuperior] || "";
+      for (let columna = 0; columna < columnas; columna++) {
+        const glifo = filaDelDibujo[columna - margenIzquierdo] || " ";
+        if (glifo === " ") continue;
+        glifos[fila * columnas + columna] = glifo;
+        tonos[fila * columnas + columna] = tonoDeGlifo(glifo);
+      }
+    }
+    return { glifos, tonos };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { DIBUJO, RAMPA, TONOS, tonoDeGlifo, celdasDesdeDibujo, tamanoDeCelda };
+  }
+  if (typeof document === "undefined") return;
+
+  // ---------- En la página ----------
 
   const hueco = document.querySelector(".retrato-ascii");
   if (!hueco) return;
@@ -16,8 +152,6 @@
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
   const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  // Rampa de más denso a más ligero. El espacio final deja ver el fondo
-  const RAMPA = "@#%&$8BWM*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
   // Glifos de código para el revuelto al pasar el ratón
   const REVUELTO = "{}[]()<>/;=+*!?#01";
   const FUENTE = '"Geist Mono", ui-monospace, monospace';
@@ -37,10 +171,8 @@
   let celdaX = 0;
   let celdaY = 0;
   let escala = 1;
-  // Por celda: índice de glifo en la rampa (o -1 si es fondo) y tono (0 piel, 1 oscuro, 2 labios)
-  let glifos = new Int16Array(0);
+  let glifos = [];
   let tonos = new Uint8Array(0);
-  let imagen = null;
   let visible = true;
   let ultimo = 0;
   const puntero = { c: -100, f: -100 };
@@ -49,23 +181,19 @@
 
   // Colores desde los tokens, para que el retrato siga el tema
   function colores() {
-    const e = getComputedStyle(hueco);
+    const estilo = getComputedStyle(hueco);
     return [
-      e.getPropertyValue("--retrato-piel").trim() || "#8fa6cc",
-      e.getPropertyValue("--retrato-oscuro").trim() || "#10131c",
-      e.getPropertyValue("--retrato-labios").trim() || "#1f4fd1",
+      estilo.getPropertyValue("--retrato-piel").trim() || "#8fa6cc",
+      estilo.getPropertyValue("--retrato-oscuro").trim() || "#10131c",
     ];
   }
 
-  // Muestrea la imagen en una rejilla del tamaño del hueco
-  function muestrear() {
-    if (!imagen) return;
+  // Ajusta la rejilla al hueco y coloca el dibujo en ella
+  function medir() {
     escala = Math.min(window.devicePixelRatio || 1, 1.5);
     const ancho = hueco.clientWidth;
     const alto = hueco.clientHeight;
-    // Celda de 7 x 14 px a escala de pantalla: proporción de un glifo monoespaciado
-    celdaX = Math.max(5, Math.round(ancho / 64));
-    celdaY = celdaX * 2;
+    ({ celdaX, celdaY } = tamanoDeCelda(ancho, alto, DIBUJO[0].length, DIBUJO.length));
     columnas = Math.floor(ancho / celdaX);
     filas = Math.floor(alto / celdaY);
     lienzo.width = Math.round(columnas * celdaX * escala);
@@ -73,35 +201,8 @@
     lienzo.style.width = `${columnas * celdaX}px`;
     lienzo.style.height = `${filas * celdaY}px`;
 
-    // La imagen se reduce a una celda por píxel; así cada celda tiene su color medio
-    const muestra = document.createElement("canvas");
-    muestra.width = columnas;
-    muestra.height = filas;
-    const mctx = muestra.getContext("2d", { willReadFrequently: true });
-    mctx.imageSmoothingEnabled = true;
-    // La cara se centra conservando su proporción
-    const lado = Math.min(columnas, filas * (celdaY / celdaX));
-    const anchoCara = lado;
-    const altoCara = lado * (celdaX / celdaY);
-    mctx.drawImage(imagen, (columnas - anchoCara) / 2, (filas - altoCara) / 2, anchoCara, altoCara);
-    const datos = mctx.getImageData(0, 0, columnas, filas).data;
-
-    glifos = new Int16Array(columnas * filas);
-    tonos = new Uint8Array(columnas * filas);
+    ({ glifos, tonos } = celdasDesdeDibujo(DIBUJO, columnas, filas));
     revuelto = new Float32Array(columnas * filas);
-    for (let i = 0; i < columnas * filas; i++) {
-      const r = datos[i * 4];
-      const g = datos[i * 4 + 1];
-      const b = datos[i * 4 + 2];
-      const a = datos[i * 4 + 3];
-      if (a < 80) { glifos[i] = -1; continue; }
-      const luz = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      // Oscuro: pelo, barba y contornos. Labios: rojos saturados. El resto es piel
-      if (luz < 0.28) tonos[i] = 1;
-      else if (r > 150 && g < 110 && b < 110) tonos[i] = 2;
-      else tonos[i] = 0;
-      glifos[i] = Math.min(RAMPA.length - 2, Math.floor(luz * (RAMPA.length - 1)));
-    }
     ctx.font = `${Math.round(celdaY * 0.82 * escala)}px ${FUENTE}`;
     ctx.textBaseline = "top";
   }
@@ -110,16 +211,16 @@
     ctx.clearRect(0, 0, lienzo.width, lienzo.height);
     const tintas = colores();
     // Una pasada por tinta: cambiar fillStyle en cada celda es lo que más cuesta
-    for (let tono = 0; tono < 3; tono++) {
+    for (let tono = 0; tono < tintas.length; tono++) {
       ctx.fillStyle = tintas[tono];
       for (let f = 0; f < filas; f++) {
         for (let c = 0; c < columnas; c++) {
           const i = f * columnas + c;
-          if (glifos[i] < 0 || tonos[i] !== tono) continue;
+          if (glifos[i] === "" || tonos[i] !== tono) continue;
           const mezcla = revuelto[i];
           const letra = mezcla > 0.15 && Math.random() < mezcla
             ? REVUELTO[(Math.random() * REVUELTO.length) | 0]
-            : RAMPA[glifos[i]];
+            : glifos[i];
           ctx.fillText(letra, c * celdaX * escala, f * celdaY * escala);
         }
       }
@@ -181,21 +282,15 @@
   }).observe(hueco);
 
   new ResizeObserver(() => {
-    muestrear();
+    medir();
     pintar();
   }).observe(hueco);
 
   // La fuente del lienzo no se carga sola: se pide antes del primer dibujo
-  const img = new Image();
-  img.decoding = "async";
-  img.src = hueco.dataset.imagen;
   const fuente = document.fonts ? document.fonts.load(`14px ${FUENTE}`) : Promise.resolve();
-  Promise.all([img.decode(), fuente.catch(() => {})]).then(() => {
-    imagen = img;
-    muestrear();
+  fuente.catch(() => {}).then(() => {
+    medir();
     pintar();
     hueco.classList.add("is-listo");
-  }).catch(() => {
-    // Si la imagen no carga, el hueco se queda vacío y no se ve nada roto
   });
 })();

@@ -1487,3 +1487,17 @@ html:not(.js) .hero__escenario {
     font-size: var(--text-xs);
   }
 }
+
+/* Email directo con su botón de copiar al lado; en pantallas estrechas el botón baja */
+.contact__email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.copiar-email {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font-size: 0.875rem;
+}

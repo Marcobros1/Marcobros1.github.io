@@ -52,20 +52,25 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=3">
   <link rel="stylesheet" href="css/tokens.css?v=23">
-  <link rel="stylesheet" href="css/cobalt.css?v=37">
+  <link rel="stylesheet" href="css/cobalt.css?v=38">
   <link rel="stylesheet" href="css/santal.css?v=19">
-  <link rel="stylesheet" href="css/tipografia.css?v=14">
+  <link rel="stylesheet" href="css/tipografia.css?v=19">
   <link rel="stylesheet" href="css/modo-juego.css?v=12">
-  <script src="js/cobalt.js?v=34" defer></script>
+  <link rel="stylesheet" href="css/menu-juego.css?v=14">
+  <script src="js/cobalt.js?v=37" defer></script>
   <script src="js/codigo-fondo.js?v=4" defer></script>
   <script src="js/codigo-en-vivo.js?v=5" defer></script>
   <script src="js/contacto.js?v=1" defer></script>
-  <script src="js/retrato-ascii.js?v=2" defer></script>
+  <script src="js/copiar-email.js?v=1" defer></script>
+  <script src="js/retrato-ascii.js?v=8" defer></script>
   <script src="js/estado-apis.js?v=4" defer></script>
   <script src="js/santal.js?v=11" defer></script>
   <script src="js/modo-juego-fisica.js?v=6" defer></script>
   <script src="js/modo-juego-nivel.js?v=10" defer></script>
   <script src="js/modo-juego.js?v=12" defer></script>
+  <script src="js/menu-juego.js?v=10" defer></script>
+  <script src="js/actividad-github.js?v=1" defer></script>
+  <script src="js/videos-tarjetas.js?v=2" defer></script>
 </head>
 <body>
 
@@ -113,11 +118,20 @@
               <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
               <a class="btn btn--quiet" href="#biografia">Conóceme</a>
             </div>
+            <!-- Selección de nivel (js/menu-juego.js): con JavaScript sustituye a los dos botones.
+                 Mismos nombres y orden que la cabecera. Sin JavaScript se queda oculta y se ven los botones de siempre -->
+            <nav class="menu-principal" aria-label="Selección de nivel" hidden>
+              <ul>
+                <li><a href="#biografia">Biografía</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+              </ul>
+            </nav>
           </div>
 
-          <!-- Retrato en caracteres (js/retrato-ascii.js), dibujado desde marco-cara.png.
+          <!-- Retrato en caracteres (js/retrato-ascii.js), generado a partir de la foto avatar.jpg.
                Es decorativo: el compañero de la esquina es el retrato con texto alternativo -->
-          <div class="retrato-ascii" data-imagen="assets/images/marco-cara.png?v=2" aria-hidden="true"></div>
+          <div class="retrato-ascii" aria-hidden="true"></div>
         </div>
       </section>
     </div>
@@ -162,9 +176,9 @@
         <article class="project cut">
           <div class="project__body">
             <h3 class="project__title">Full Stack</h3>
-            <p class="project__desc">APIs REST con NestJS y Express sobre PostgreSQL y MongoDB. Ahora amplío mi perfil con un bootcamp Full Stack en The Bridge.</p>
+            <p class="project__desc">Webs en React con Redux Toolkit y APIs REST con NestJS y Express sobre PostgreSQL y MongoDB. Lo aprendo en el bootcamp Full Stack de The Bridge, en proyectos de equipo como Furniro.</p>
             <ul class="project__tags">
-              <li>NestJS</li><li>Express</li><li>PostgreSQL</li><li>MongoDB</li>
+              <li>React</li><li>Redux Toolkit</li><li>NestJS</li><li>PostgreSQL</li>
             </ul>
           </div>
         </article>
@@ -173,7 +187,7 @@
 
 
     <!-- ============ BIOGRAFÍA ============ -->
-    <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo">
+    <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo" data-nivel="1" data-siguiente="portfolio" data-titulo-siguiente="Portfolio">
   <div class="page-head">
         <h2 class="page-head__title" id="biografia-titulo">Biografía</h2>
         <p class="page-head__lead">
@@ -201,48 +215,77 @@
             Ahora estoy en el bootcamp Full Stack Developer de The Bridge.
           </p>
 
-          <h2 class="bio__heading">Experiencia</h2>
-          <ol class="timeline">
-            <li class="timeline__item">
-              <span class="timeline__year">2021-2026</span>
-              <div>
-                <h3>Equipo de desarrollo de software UPV + LAB University</h3>
-                <p>Programador en equipos internacionales España-Finlandia. Lead developer, code integrator y tech owner.</p>
-              </div>
-            </li>
-            <li class="timeline__item">
-              <span class="timeline__year">2021-2025</span>
-              <div>
-                <h3>Interactive UPV, Alcoy</h3>
-                <p>Miembro durante dos años y, después, profesor de programación Unity: diseño 2D, POO y fundamentos de Unity.</p>
-              </div>
-            </li>
-          </ol>
+          <!-- Ficha de desarrollador (js/menu-juego.js). Datos del CV y de AGENTS.md; sin JavaScript
+               no se pinta y la biografía de debajo ya lo cuenta todo -->
+          <section class="jugador" id="ficha-jugador" aria-label="Ficha de desarrollador" hidden></section>
+          <script type="application/json" id="datos-jugador">
+            {
+              "perfil": "Ingeniero informático · Software Developer",
+              "estudios": [
+                "Grado en Ingeniería Informática, UPV (2021-2026)",
+                "Bachelor's Degree in ICT, LAB University, Finlandia (2025)",
+                "Bootcamp Full Stack Developer, The Bridge (en curso)"
+              ],
+              "idiomas": ["Español: nativo", "Inglés: B2, preparando C1"],
+              "lenguajes": ["C#", "C", "C++", "Python", "Java", "JavaScript", "TypeScript"],
+              "herramientas": ["Unity", "Unity XR", ".NET", "React", "Node.js", "Express", "NestJS", "Flutter", "PostgreSQL", "MongoDB", "MySQL", "OpenCV", "ONNX", "Docker", "AWS", "Git"],
+              "certificaciones": [
+                "Unity Junior Programmer (Unity, 2026)",
+                "Fundamentos de AWS (Commit Academy, 2026)",
+                "Unity Essentials (Unity, 2026)"
+              ],
+              "logros": [
+                "Nota 10 en el TFG (Your Mask)",
+                "Team Lead de un equipo de 7 (Hooking to Top)",
+                "Entregado en plazo a un cliente externo (Hugo's Smoke Sauna)",
+                "Cinco juegos publicados en itch.io",
+                "180 pruebas contra vgmstream (BRLoop)",
+                "Profesor de Unity en Interactive UPV desde 2024"
+              ]
+            }
+          </script>
 
-          <h2 class="bio__heading">Formación</h2>
-          <ol class="timeline">
-            <li class="timeline__item">
-              <span class="timeline__year">sept 2026-en curso</span>
-              <div>
-                <h3>Bootcamp Full Stack Developer</h3>
-                <p>The Bridge.</p>
-              </div>
-            </li>
-            <li class="timeline__item">
-              <span class="timeline__year">2025</span>
-              <div>
-                <h3>Bachelor's Degree in Information and Communications Technology (ICT)</h3>
-                <p>LAB University of Applied Sciences, Lahti (Finlandia). Cursado íntegramente en inglés.</p>
-              </div>
-            </li>
-            <li class="timeline__item">
-              <span class="timeline__year">2021-2026</span>
-              <div>
-                <h3>Grado en Ingeniería Informática</h3>
-                <p>Especialidad en Ingeniería de Computadores. Universitat Politècnica de València (UPV).</p>
-              </div>
-            </li>
-          </ol>
+          <!-- Trayectoria (js/menu-juego.js numera cada lugar). Sustituye a las listas de
+               Experiencia y Formación: datos de "Educación" y "Experiencia" en AGENTS.md.
+               Sin JavaScript se lee como una lista de lugares y sus hitos -->
+          <h2 class="bio__heading" id="trayectoria-titulo">Trayectoria</h2>
+          <script type="application/json" id="datos-mapa">
+            [
+              { "lugar": "Alcoy", "desde": "2021", "texto": "Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV", "fechas": "2021-2026" },
+              { "lugar": "Alcoy", "desde": "2021-01", "texto": "Interactive UPV: alumno y, desde 2024, profesor de Unity (diseño 2D, POO y fundamentos)", "fechas": "2021-2025" },
+              { "lugar": "Lahti", "desde": "2024-10", "texto": "TFG: Your Mask", "fechas": "oct 2024 - may 2025" },
+              { "lugar": "Lahti", "desde": "2025", "texto": "Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés", "fechas": "2025" },
+              { "lugar": "Lahti", "desde": "2025-01", "texto": "Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo", "fechas": "2025" },
+              { "lugar": "Valencia", "desde": "2026-09", "texto": "Bootcamp Full Stack Developer, The Bridge", "fechas": "desde sept 2026" },
+              { "lugar": "Valencia", "desde": "2026-11", "texto": "Furniro: tienda online en un equipo de 13 personas, con React y NestJS", "fechas": "desde nov 2026" }
+            ]
+          </script>
+          <div class="mapa" id="mapa">
+            <ol class="mapa__lista" aria-labelledby="trayectoria-titulo">
+              <li class="mapa__nivel">
+                <p class="mapa__lugar">Alcoy</p>
+                <ul class="mapa__hitos">
+                  <li><span class="mapa__hito">Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV</span> <span class="mapa__fechas">2021-2026</span></li>
+                  <li><span class="mapa__hito">Interactive UPV: alumno y, desde 2024, profesor de Unity (diseño 2D, POO y fundamentos)</span> <span class="mapa__fechas">2021-2025</span></li>
+                </ul>
+              </li>
+              <li class="mapa__nivel">
+                <p class="mapa__lugar">Lahti</p>
+                <ul class="mapa__hitos">
+                  <li><span class="mapa__hito">TFG: Your Mask</span> <span class="mapa__fechas">oct 2024 - may 2025</span></li>
+                  <li><span class="mapa__hito">Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés</span> <span class="mapa__fechas">2025</span></li>
+                  <li><span class="mapa__hito">Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo</span> <span class="mapa__fechas">2025</span></li>
+                </ul>
+              </li>
+              <li class="mapa__nivel">
+                <p class="mapa__lugar">Valencia</p>
+                <ul class="mapa__hitos">
+                  <li><span class="mapa__hito">Bootcamp Full Stack Developer, The Bridge</span> <span class="mapa__fechas">desde sept 2026</span></li>
+                  <li><span class="mapa__hito">Furniro: tienda online en un equipo de 13 personas, con React y NestJS</span> <span class="mapa__fechas">desde nov 2026</span></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
 
           <h2 class="bio__heading">Certificaciones</h2>
           <ol class="timeline">
@@ -290,7 +333,7 @@
     </section>
 
     <!-- ============ PORTFOLIO ============ -->
-    <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" aria-labelledby="portfolio-titulo">
+    <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" data-siguiente="contacto" data-titulo-siguiente="Contacto" aria-labelledby="portfolio-titulo">
   <div class="page-head">
         <h2 class="page-head__title" id="portfolio-titulo">Portfolio</h2>
         <p class="page-head__lead">
@@ -306,9 +349,8 @@
       <section class="casos" aria-labelledby="casos-titulo">
         <h2 class="sr-only" id="casos-titulo">Casos de estudio</h2>
 
-        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask">
+        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask" data-ficha-motor="Unity" data-ficha-equipo="En solitario" data-ficha-rol="Investigación, diseño y desarrollo" data-ficha-dato="Nota 10">
           <header class="caso__cabeza">
-            <p class="caso__codigo">CASO.01</p>
             <h3 class="caso__titulo" id="caso-your-mask">Your Mask</h3>
             <p class="caso__resumen">Un plataformero 2D donde cada máscara es una parte de la personalidad del protagonista, y jugar es recomponerla.</p>
           </header>
@@ -346,11 +388,11 @@
           <p class="caso__enlaces">
             <a href="https://www.theseus.fi/handle/10024/892691" target="_blank" rel="noopener">Leer la memoria en Theseus <span aria-hidden="true">↗</span></a>
           </p>
+          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
         </article>
 
-        <article class="caso" id="brloop" aria-labelledby="caso-brloop">
+        <article class="caso" id="brloop" aria-labelledby="caso-brloop" data-ficha-stack="C, Python y PowerShell" data-ficha-equipo="En solitario" data-ficha-dato="180 pruebas">
           <header class="caso__cabeza">
-            <p class="caso__codigo">CASO.02</p>
             <h3 class="caso__titulo" id="caso-brloop">BRLoop</h3>
             <p class="caso__resumen">Un reproductor de audio de Wii y GameCube que respeta los puntos de bucle de cada canción, sin convertir el fichero.</p>
           </header>
@@ -359,12 +401,12 @@
             <div><dt>Tipo</dt><dd>Aplicación de escritorio, código abierto (MIT)</dd></div>
             <div><dt>Papel</dt><dd>Desarrollo completo, en solitario</dd></div>
             <div><dt>Stack</dt><dd>C, Python y PowerShell para las pruebas</dd></div>
-            <div><dt>Versión</dt><dd>1.0.1 · Windows</dd></div>
+            <div><dt>Versión</dt><dd>1.1.0 · Windows</dd></div>
             <div><dt>Pruebas</dt><dd class="caso__dato">180</dd></div>
           </dl>
 
           <figure class="caso__medio">
-            <img src="assets/images/software/brloop.webp?v=2" alt="Ventana de BRLoop con tres ficheros BRSTM en la biblioteca, la información del fichero abierto y los controles de reproducción" width="1280" height="720" loading="lazy">
+            <img src="assets/images/software/brloop.webp?v=3" alt="Ventana de BRLoop 1.1.0 en español: biblioteca con tres ficheros BRSTM, la información del fichero abierto, el control de velocidad y la reproducción con el bucle activado" width="1280" height="720" loading="lazy">
           </figure>
 
           <div class="caso__informe">
@@ -374,30 +416,125 @@
             </section>
             <section>
               <h4 class="caso__rotulo">--Solución</h4>
-              <p>Un núcleo en C que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés. Nada del fichero se da por bueno sin comprobarlo antes.</p>
+              <p>Un núcleo en C que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés que cambia de idioma al momento. La versión 1.1 añade un deslizamiento al cambiar de modo, dibujado con doble búfer para que no parpadee. Nada del fichero se da por bueno sin comprobarlo antes.</p>
             </section>
             <section>
               <h4 class="caso__rotulo">--Resultado</h4>
-              <p>180 comprobaciones contra vgmstream, la herramienta de referencia: el audio decodificado sale idéntico byte a byte, y 38 ficheros corruptos a propósito fallan con el código de error exacto. Cada versión se publica sola desde una etiqueta de Git.</p>
+              <p>180 comprobaciones contra vgmstream, la herramienta de referencia: el audio decodificado sale idéntico byte a byte, y 38 ficheros corruptos a propósito fallan con el código de error exacto. Cada pull request pasa por SonarQube, con medida de cobertura, y por gitleaks, que busca secretos. Cada versión la compila GitHub Actions desde una etiqueta de Git, con su huella SHA-256 y una atestación de procedencia que cualquiera puede verificar.</p>
             </section>
           </div>
 
+          <figure class="caso__codigo">
+            <figcaption class="caso__codigo-pie">
+              <a class="caso__codigo-ruta" href="https://github.com/Marcobros1/brloop/blob/32e27769748796a9eab72ed1fec3b1e774e7a2ba/app/src/player.c#L346-L357" target="_blank" rel="noopener">app/src/player.c<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
+              <span>La vuelta al punto de bucle. En la primera pasada guarda el estado del decodificador al entrar en el bucle y aquí lo restaura, así que el empalme es exacto a nivel de muestra sin fiarse de la tabla del fichero.</span>
+            </figcaption>
+            <pre class="caso__codigo-texto" tabindex="0" style="--lineas: 12" aria-label="Código de app/src/player.c"><span class="caso__codigo-franja" aria-hidden="true"></span><code>if (p-&gt;cursor &gt;= info-&gt;total_samples) {
+    if (p-&gt;loop_enabled &amp;&amp; info-&gt;loop &amp;&amp; p-&gt;have_loop_state) {
+        p-&gt;wraps++;
+        p-&gt;last_wrap_position = info-&gt;loop_start;
+        p-&gt;cursor = info-&gt;loop_start;
+        memcpy(p-&gt;next_decoder_state, p-&gt;loop_entering, sizeof p-&gt;next_decoder_state);
+        p-&gt;next_block = p-&gt;loop_block;
+        p-&gt;decoded_block = PLAYER_BLOCK_NONE;
+        p-&gt;have_prev = 0;
+    } else {
+        break;
+    }</code></pre>
+          </figure>
           <p class="caso__enlaces">
             <a href="https://github.com/Marcobros1/brloop" target="_blank" rel="noopener">Ver el código en GitHub <span aria-hidden="true">↗</span></a>
           </p>
+          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
         </article>
+
+        <!-- Furniro: datos comprobados en GitHub el 11/12/2026 (docs/specs/furniro.md) -->
+        <article class="caso" id="furniro" aria-labelledby="caso-furniro" data-ficha-stack="React, Redux Toolkit, NestJS" data-ficha-equipo="13 personas" data-ficha-rol="Responsable del carril del carrito" data-ficha-dato="Más revisiones del proyecto">
+          <header class="caso__cabeza">
+            <h3 class="caso__titulo" id="caso-furniro">Furniro</h3>
+            <p class="caso__resumen">Una tienda online de muebles hecha entre 13 personas en el bootcamp, trabajando como en una empresa.</p>
+          </header>
+
+          <dl class="caso__ficha">
+            <div><dt>Tipo</dt><dd>Tienda online, backoffice y API, en equipo</dd></div>
+            <div><dt>Papel</dt><dd>Responsable del carril del carrito, en un trío</dd></div>
+            <div><dt>Stack</dt><dd>React, Redux Toolkit, NestJS, PostgreSQL y Playwright</dd></div>
+            <div><dt>Equipo</dt><dd>13 personas</dd></div>
+            <div><dt>PR</dt><dd class="caso__dato">117</dd></div>
+          </dl>
+
+          <figure class="caso__medio">
+            <img src="assets/images/software/furniro.webp?v=1" alt="Catálogo de la tienda Furniro con sillas y taburetes, filtros y la cabecera con la cuenta y el carrito" width="1280" height="720" loading="lazy">
+          </figure>
+
+          <div class="caso__informe">
+            <section>
+              <h4 class="caso__rotulo">--Problema</h4>
+              <p>13 personas construyendo a la vez una tienda, su backoffice y la API, sin pisarse y con cada cambio revisado antes de llegar a producción.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Solución</h4>
+              <p>Cada tarjeta de Jira es una rama y una pull request pequeña, que solo entra con los tests en verde y una revisión. Dirigí el trío del carril del carrito, con <a href="https://github.com/jbalaguersalas" target="_blank" rel="noopener">José<span class="sr-only"> (GitHub, se abre en otra pestaña)</span></a> y <a href="https://github.com/javiervcf98" target="_blank" rel="noopener">Javier<span class="sr-only"> (GitHub, se abre en otra pestaña)</span></a>: las 11 tarjetas estaban a mi nombre y las repartí entre los tres. Al terminar el carrito seguimos juntos con el pago, el cierre de sesión y los tests e2e. Yo hice la cantidad del carrito en Redux Toolkit, el carrito en el móvil, y la cabecera y el pie de la tienda con el desplegable de cuenta, cada parte con sus tests y un test e2e con Playwright.</p>
+            </section>
+            <section>
+              <h4 class="caso__rotulo">--Resultado</h4>
+              <p>La tienda está en línea y las 11 tarjetas del carril están terminadas. Fui quien más revisiones hizo de todo el proyecto: 33 revisiones en 8 pull requests de 7 compañeros, con 9 aprobaciones y 4 peticiones de cambios. El equipo fusionó 117 en total.</p>
+            </section>
+          </div>
+
+          <figure class="caso__codigo">
+            <figcaption class="caso__codigo-pie">
+              <a class="caso__codigo-ruta" href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/blob/0ed2172c846eee951457322e29e89c5249849190/shop/src/features/cart/cartSlice.ts#L95-L113" target="_blank" rel="noopener">shop/src/features/cart/cartSlice.ts<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
+              <span>Cambiar la cantidad de un producto del carrito, de mi pull request #52. Nunca pasa del stock y, con cantidad 0, quita la línea. Devuelve un estado nuevo, sin modificar el anterior.</span>
+            </figcaption>
+            <pre class="caso__codigo-texto" tabindex="0" style="--lineas: 19" aria-label="Código de shop/src/features/cart/cartSlice.ts"><span class="caso__codigo-franja" aria-hidden="true"></span><code>quantityChanged: (state, action: PayloadAction&lt;{ productId: string; quantity: number }&gt;) =&gt; {
+  const { productId, quantity } = action.payload;
+  const line = state.items.find((cartLine) =&gt; cartLine.productId === productId);
+  if (!line || quantity &gt; line.stock) {
+    return state;
+  }
+  if (quantity === 0) {
+    return {
+      ...state,
+      items: state.items.filter((cartLine) =&gt; cartLine.productId !== productId),
+    };
+  }
+  return {
+    ...state,
+    items: state.items.map((cartLine) =&gt;
+      cartLine.productId === productId ? { ...cartLine, quantity } : cartLine,
+    ),
+  };
+},</code></pre>
+          </figure>
+          <p class="caso__enlaces">
+            <a href="https://furniro-shop-prod.netlify.app/" target="_blank" rel="noopener">Abrir la tienda <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/pulls?q=is%3Apr+author%3AMarcobros1" target="_blank" rel="noopener">Ver mis pull requests en GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
+        </article>
+      </section>
+
+      <!-- Últimamente en GitHub (js/actividad-github.js, docs/specs/actividad-github.md).
+           Sin JavaScript se queda oculto -->
+      <section class="actividad" data-actividad aria-labelledby="actividad-titulo" hidden>
+        <div class="actividad__cabeza">
+          <h2 class="actividad__titulo" id="actividad-titulo">Últimamente en GitHub</h2>
+          <a class="actividad__perfil" href="https://github.com/Marcobros1" target="_blank" rel="noopener">Ver mi perfil<span class="sr-only"> de GitHub (se abre en otra pestaña)</span> ↗</a>
+        </div>
+        <ul class="actividad__lista"></ul>
       </section>
 
       <!-- Índice: todos los proyectos de un vistazo, con su tipo y dónde verlo -->
       <section aria-labelledby="indice-title">
         <h2 class="sr-only" id="indice-title">Índice de proyectos</h2>
-        <ul class="indice">
-          <li class="indice__fila" data-vista="assets/images/juegos/your-mask.webp?v=1">
+        <ul class="indice" data-seleccion>
+          <li class="indice__fila" data-vista="assets/images/juegos/your-mask.webp?v=1" data-video="assets/videos/demo.mp4">
             <a class="indice__nombre" href="#your-mask">Your Mask</a>
             <span class="indice__tipo">TFG, plataformas 2D</span>
             <span class="indice__dato">Nota 10</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/hooking-to-top.webp?v=2">
+          <li class="indice__fila" data-vista="assets/images/juegos/hooking-to-top.webp?v=2" data-video="assets/videos/juegos/hooking-to-top.mp4">
             <a class="indice__nombre" href="#hooking-to-top">Hooking to Top</a>
             <span class="indice__tipo">Team Lead, equipo de 7</span>
             <span class="indice__dato">itch.io</span>
@@ -407,12 +544,12 @@
             <span class="indice__tipo">Minijuegos, cliente externo</span>
             <span class="indice__dato">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/pied-piper-vr.webp?v=2">
+          <li class="indice__fila" data-vista="assets/images/juegos/pied-piper-vr.webp?v=2" data-video="assets/videos/juegos/pied-piper-vr.mp4">
             <a class="indice__nombre" href="#pied-piper-vr">Pied Piper VR</a>
             <span class="indice__tipo">VR, Meta Quest 3</span>
             <span class="indice__dato">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/randomazer.webp?v=2">
+          <li class="indice__fila" data-vista="assets/images/juegos/randomazer.webp?v=2" data-video="assets/videos/juegos/randomazer.mp4">
             <a class="indice__nombre" href="#randomazer">RANDOMAZER</a>
             <span class="indice__tipo">3D, generación procedimental</span>
             <span class="indice__dato">itch.io</span>
@@ -422,7 +559,7 @@
             <span class="indice__tipo">Portfolio 3D jugable</span>
             <span class="indice__dato">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/eternal-waves.webp?v=2">
+          <li class="indice__fila" data-vista="assets/images/juegos/eternal-waves.webp?v=2" data-video="assets/videos/juegos/eternal-waves.mp4">
             <a class="indice__nombre" href="#eternal-waves">Eternal Waves of Realism</a>
             <span class="indice__tipo">Roguelike de acción 2D</span>
             <span class="indice__dato">itch.io</span>
@@ -432,10 +569,15 @@
             <span class="indice__tipo">Visión por computador, GPU</span>
             <span class="indice__dato">GitLab</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/brloop.webp?v=2">
+          <li class="indice__fila" data-vista="assets/images/software/brloop.webp?v=3">
             <a class="indice__nombre" href="#brloop">BRLoop</a>
             <span class="indice__tipo">Reproductor de audio en C</span>
             <span class="indice__dato">GitHub</span>
+          </li>
+          <li class="indice__fila" data-vista="assets/images/software/furniro.webp?v=1">
+            <a class="indice__nombre" href="#furniro">Furniro</a>
+            <span class="indice__tipo">Tienda en equipo de 13, React y NestJS</span>
+            <span class="indice__dato">En línea</span>
           </li>
           <li class="indice__fila" data-vista="assets/images/software/rastro-web.webp?v=1">
             <a class="indice__nombre" href="#rastro">Rastro</a>
@@ -457,7 +599,7 @@
 
       <section class="projects" aria-label="Juegos">
 
-        <article class="project project--destacado cut" id="hooking-to-top">
+        <article class="project project--destacado cut" id="hooking-to-top" data-ficha-motor="Unity" data-ficha-equipo="7 personas" data-ficha-rol="Team Lead" data-ficha-dato="Publicado en itch.io">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/hooking-to-top.webp?v=2" alt="Portada de Hooking to Top" width="640" height="360" loading="lazy">
           </div>
@@ -472,7 +614,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="randomazer">
+        <article class="project cut" id="randomazer" data-ficha-motor="Unity" data-ficha-equipo="En solitario" data-ficha-dato="60 FPS">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/randomazer.webp?v=2" alt="Portada de RANDOMAZER" width="640" height="360" loading="lazy">
           </div>
@@ -487,7 +629,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="hugos-smoke-sauna">
+        <article class="project cut" id="hugos-smoke-sauna" data-ficha-motor="Unity" data-ficha-equipo="4 personas" data-ficha-rol="Programación y sistemas" data-ficha-dato="35 iteraciones">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/hugos-smoke-sauna.webp?v=2" alt="Portada de Hugo&rsquo;s Smoke Sauna" width="640" height="360" loading="lazy">
           </div>
@@ -502,7 +644,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="pied-piper-vr">
+        <article class="project cut" id="pied-piper-vr" data-ficha-motor="Unity XR" data-ficha-dato="60 FPS en Meta Quest 3">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/pied-piper-vr.webp?v=2" alt="Portada de Pied Piper VR" width="640" height="360" loading="lazy">
           </div>
@@ -517,7 +659,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="eternal-waves">
+        <article class="project cut" id="eternal-waves" data-ficha-motor="Unity" data-ficha-dato="Oleadas de 20 minutos">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/eternal-waves.webp?v=2" alt="Portada de Eternal Waves of Realism" width="640" height="360" loading="lazy">
           </div>
@@ -532,7 +674,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="game-gallery">
+        <article class="project cut" id="game-gallery" data-ficha-motor="Unity" data-ficha-dato="Publicado en itch.io">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/game-gallery.webp?v=1" alt="Sala de la galería 3D con las portadas de RANDOMAZER y Eternal Waves of Realism colgadas en la pared" width="1280" height="718" loading="lazy">
           </div>
@@ -557,7 +699,7 @@
 
       <section class="projects" aria-label="Software">
 
-        <article class="project cut" id="rastro">
+        <article class="project cut" id="rastro" data-ficha-stack="React 19, Express 5, MongoDB" data-ficha-dato="8 endpoints">
           <div class="project__media project__media--portada">
             <img src="assets/images/software/rastro-web.webp?v=1" alt="Listado de anuncios de Rastro con filtros por categoría, ciudad y precio" width="1197" height="673" loading="lazy">
           </div>
@@ -578,7 +720,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="pixelizador">
+        <article class="project cut" id="pixelizador" data-ficha-stack="Python, OpenCV, ONNX" data-ficha-dato="~60 FPS en RX 6800M">
           <!-- Fotogramas reales de frames_output/ del repositorio: la persona recortada sin chroma key y pixelada -->
           <div class="project__media project__media--portada project__media--sprite">
             <picture>
@@ -598,7 +740,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="fitval-web">
+        <article class="project cut" id="fitval-web" data-ficha-stack="React 19, TypeScript, NestJS">
           <div class="project__media project__media--portada">
             <img src="assets/images/software/fitval-web.webp?v=1" alt="Página de planes de FitVal con cuatro tarifas mensuales de gimnasio" width="1197" height="673" loading="lazy">
           </div>
@@ -618,7 +760,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="sql-gimnasio">
+        <article class="project cut" id="sql-gimnasio" data-ficha-stack="PostgreSQL" data-ficha-dato="8 tablas">
           <div class="project__body">
             <h3 class="project__title">sql-gimnasio</h3>
             <p class="project__desc">
@@ -628,54 +770,6 @@
             <ul class="project__tags"><li>PostgreSQL</li><li>SQL</li><li>Integridad</li></ul>
             <a class="project__link" href="https://github.com/Marcobros1/sql-gimnasio" target="_blank" rel="noopener">Ver en GitHub ↗</a>
           </div>
-        </article>
-
-      </section>
-
-      <div class="page-head page-head--section">
-        <h2 class="page-head__title page-head__title--sm">Ingeniería y docencia</h2>
-        <p class="page-head__lead">Fuera del motor: software en equipo, aula y titulaciones.</p>
-      </div>
-
-      <!-- Lista editorial, sin tarjetas: el año en serif grande marca el ritmo, como un índice de CV -->
-      <section class="trayecto" aria-label="Ingeniería, docencia y formación">
-
-        <article class="trayecto__fila" id="equipos-internacionales">
-          <p class="trayecto__año">2025</p>
-          <div class="trayecto__cuerpo">
-            <h3 class="trayecto__titulo">Desarrollo de software en equipos internacionales</h3>
-            <p class="trayecto__desc">
-              Programador de mecánicas de gameplay en UPV + LAB University (Finlandia):
-              planificación, implementación, pruebas y entrega de un producto a un
-              cliente externo.
-            </p>
-          </div>
-          <ul class="trayecto__tags"><li>Gameplay</li><li>Planificación</li><li>Entrega a cliente</li></ul>
-        </article>
-
-        <article class="trayecto__fila" id="interactive-upv">
-          <p class="trayecto__año">2021<span class="trayecto__hasta">–2025</span></p>
-          <div class="trayecto__cuerpo">
-            <h3 class="trayecto__titulo">Interactive UPV, Alcoy</h3>
-            <p class="trayecto__desc">
-              Alumno y profesor de programación Unity. Desde 2024, profesor de diseño 2D,
-              POO y fundamentos de Unity para estudiantes que empezaban.
-            </p>
-          </div>
-          <ul class="trayecto__tags"><li>Unity</li><li>Docencia</li><li>POO</li></ul>
-        </article>
-
-        <article class="trayecto__fila" id="formacion">
-          <p class="trayecto__año">2021<span class="trayecto__hasta">–hoy</span></p>
-          <div class="trayecto__cuerpo">
-            <h3 class="trayecto__titulo">Formación</h3>
-            <p class="trayecto__desc">
-              Grado en Ingeniería Informática (UPV). Bachelor's Degree in ICT en LAB
-              University (Lahti, 2025), cursado íntegramente en inglés. Bootcamp Full
-              Stack Developer en The Bridge (sept 2026, en curso).
-            </p>
-          </div>
-          <ul class="trayecto__tags"><li>UPV</li><li>LAB Finlandia</li><li>The Bridge</li></ul>
         </article>
 
       </section>
@@ -745,7 +839,11 @@
 
         <aside class="contact__info cut" aria-label="Datos y redes">
           <h2>Directo</h2>
-          <p><a href="mailto:marcodemiguelparga@gmail.com">marcodemiguelparga@gmail.com</a></p>
+          <p class="contact__email">
+            <a href="mailto:marcodemiguelparga@gmail.com">marcodemiguelparga@gmail.com</a>
+            <button class="btn copiar-email" type="button" hidden>Copiar email</button>
+            <span class="sr-only copiar-email__estado" role="status"></span>
+          </p>
           <ul class="social" aria-label="Mis redes">
               <li style="--i:0">
                 <a class="social__link" href="https://github.com/Marcobros1" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub de Marcobros1">
@@ -812,6 +910,17 @@
   <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="site-footer tono--pie">
     <div class="site-footer__inner container">
+      <!-- Créditos finales, como al terminar un juego. Solo datos de la propia web -->
+      <section class="creditos" aria-label="Créditos">
+        <p class="creditos__rotulo">Créditos</p>
+        <dl class="creditos__lista">
+          <div><dt>Diseño y código</dt><dd>Marco de Miguel Parga</dd></div>
+          <div><dt>Tipografías</dt><dd>Instrument Serif, Instrument Sans y Geist Mono</dd></div>
+          <div><dt>Hecho con</dt><dd>HTML, CSS y JavaScript, sin frameworks</dd></div>
+          <div><dt>Sonido</dt><dd>Sintetizado en el navegador con Web Audio</dd></div>
+        </dl>
+        <p class="creditos__fin">Gracias por jugar.</p>
+      </section>
       <p>&copy; 2026 Marco de Miguel Parga</p>
       <p>Looking cool, developer.</p>
     </div>
