@@ -10,6 +10,8 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+  /* Separa el ▶ del texto: en un flex, el espacio del span se pierde */
+  gap: 0.5em;
   min-height: 44px;
   margin-left: var(--space-lg);
   padding: 0 var(--space-sm);

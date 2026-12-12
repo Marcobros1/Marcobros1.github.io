@@ -1,7 +1,7 @@
 // ============================================
 // Modo juego: un nivel de scroll lateral por encima de la web.
 //
-// El botón "Jugar" de la cabecera abre una capa a pantalla completa con un
+// El botón "Modo juego" de la cabecera abre una capa a pantalla completa con un
 // nivel horizontal propio; Esc o "Salir" la cierran y devuelven al mismo
 // punto de la página, con el foco en el botón. La web no se toca por debajo.
 // - Los datos salen del DOM: el nombre del titular, las filas del índice

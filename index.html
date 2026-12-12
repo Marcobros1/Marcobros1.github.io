@@ -14,7 +14,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://marcobros1.github.io/">
   <meta property="og:title" content="Marco de Miguel Parga | Portafolio personal">
-  <meta property="og:description" content="Ingeniero informático. Cinco juegos publicados en itch.io, APIs REST, bases de datos y visión por computador.">
+  <meta property="og:description" content="Ingeniero informático que adora crear experiencias interactivas.">
   <meta property="og:image" content="https://marcobros1.github.io/assets/images/compartir.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="css/cobalt.css?v=38">
   <link rel="stylesheet" href="css/santal.css?v=19">
   <link rel="stylesheet" href="css/tipografia.css?v=19">
-  <link rel="stylesheet" href="css/modo-juego.css?v=12">
+  <link rel="stylesheet" href="css/modo-juego.css?v=13">
   <link rel="stylesheet" href="css/menu-juego.css?v=14">
   <script src="js/cobalt.js?v=37" defer></script>
   <script src="js/codigo-fondo.js?v=4" defer></script>
@@ -67,7 +67,7 @@
   <script src="js/santal.js?v=11" defer></script>
   <script src="js/modo-juego-fisica.js?v=6" defer></script>
   <script src="js/modo-juego-nivel.js?v=10" defer></script>
-  <script src="js/modo-juego.js?v=12" defer></script>
+  <script src="js/modo-juego.js?v=13" defer></script>
   <script src="js/menu-juego.js?v=10" defer></script>
   <script src="js/actividad-github.js?v=1" defer></script>
   <script src="js/videos-tarjetas.js?v=2" defer></script>
@@ -95,7 +95,7 @@
       </nav>
 
       <!-- Modo juego (js/modo-juego.js): oculto hasta que el script lo enciende, así sin JavaScript no hay botón muerto -->
-      <button class="jugar" type="button" aria-pressed="false" aria-describedby="juego-ayuda" hidden>Jugar</button>
+      <button class="jugar" type="button" aria-pressed="false" aria-describedby="juego-ayuda" hidden><span aria-hidden="true">▶</span>Modo juego</button>
       <p class="sr-only" id="juego-ayuda">Convierte la página en un nivel de plataformas que se juega con el teclado.</p>
     </div>
   </header>
@@ -112,7 +112,7 @@
           <div class="hero__texto">
             <h1 id="hero-title">Marco de Miguel <span class="titular-remate">Parga.</span></h1>
             <p class="hero__sub">
-              Ingeniero informático. Programo juegos en Unity, APIs REST y herramientas en C y Python, y lo publico todo en GitHub, GitLab e itch.io.
+              Ingeniero informático especializado en el desarrollo de software y experiencias interactivas. Disfruto creando desde videojuegos y aplicaciones web hasta herramientas y soluciones de escritorio, explorando distintas tecnologías y formas de transformar ideas en productos funcionales.
             </p>
             <div class="hero__actions">
               <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
@@ -145,8 +145,13 @@
       <div class="projects">
         <article class="project cut">
           <div class="project__body">
-            <h3 class="project__title">Game development</h3>
-            <p class="project__desc"><strong>Cinco juegos publicados</strong> en itch.io con Unity y C#. Gameplay, generación procedimental y VR/XR, incluida una app para Meta Quest 3.</p>
+            <h3 class="project__title">Videojuegos</h3>
+              <p class="project__desc">
+                He desarrollado y publicado <strong>cinco videojuegos</strong>
+                en itch.io utilizando Unity y C#. Me gusta experimentar
+                con mecánicas, sistemas de juego y formas de crear
+                experiencias interactivas que merezcan la pena jugar.
+              </p>
             <ul class="project__tags">
               <li>Unity</li><li>C#</li><li>VR/XR</li>
             </ul>
@@ -156,7 +161,7 @@
         <article class="project cut">
           <div class="project__body">
             <h3 class="project__title">Ingeniería de software</h3>
-            <p class="project__desc">Trabajo con varios lenguajes según el proyecto: C, C#, TypeScript, JavaScript, Python y SQL. Cada cambio en mis repositorios pasa revisiones automáticas en GitHub Actions: estilo del código, pruebas y, en los proyectos más grandes, análisis de calidad con SonarQube. En BRLoop también está automatizada la publicación de cada versión nueva.</p>
+            <p class="project__desc">Me preocupo por que el software sea <strong>fiable</strong>. Escribo las pruebas antes que el código (TDD) y cada cambio pasa por <strong>integración continua</strong>: estilo, pruebas y análisis de calidad con SonarQube. <em>BRLoop</em> es un vivo ejemplo de ello, con 180 comprobaciones automatizadas para verificar su comportamiento.</p>
             <ul class="project__tags">
               <li>GitHub Actions</li><li>CI/CD</li><li>SonarQube</li><li>Testing</li>
             </ul>
@@ -166,9 +171,16 @@
         <article class="project cut">
           <div class="project__body">
             <h3 class="project__title">Visión y datos</h3>
-            <p class="project__desc">Visión por computador en GPU con <em>Pixelizador</em>: segmentación con YOLO11x-seg y DirectML, a unos 60 FPS.</p>
+              <p class="project__desc">
+                Con mi <em>Pixelizador</em> exploro la visión artificial
+                para transformar vídeo en pixel art. Utilizo
+                <strong>YOLO11x-seg y DirectML</strong> para detectar
+                y segmentar personas en tiempo real, separándolas
+                del fondo sin necesidad de chroma key y alcanzando
+                aproximadamente 60 FPS.
+              </p>
             <ul class="project__tags">
-              <li>OpenCV</li><li>ONNX</li><li>AWS</li>
+              <li>OpenCV</li><li>ONNX</li><li>DirectML</li>
             </ul>
           </div>
         </article>
@@ -176,7 +188,15 @@
         <article class="project cut">
           <div class="project__body">
             <h3 class="project__title">Full Stack</h3>
-            <p class="project__desc">Webs en React con Redux Toolkit y APIs REST con NestJS y Express sobre PostgreSQL y MongoDB. Lo aprendo en el bootcamp Full Stack de The Bridge, en proyectos de equipo como Furniro.</p>
+              <p class="project__desc">
+                Desarrollo aplicaciones web de extremo a extremo:
+                interfaces con <strong>React y Redux Toolkit</strong>,
+                APIs con NestJS y Express, y persistencia de datos
+                con PostgreSQL y MongoDB. Actualmente estoy
+                profundizando en este ámbito mediante proyectos
+                colaborativos como <em>Furniro</em>, desarrollado
+                en The Bridge.
+              </p>
             <ul class="project__tags">
               <li>React</li><li>Redux Toolkit</li><li>NestJS</li><li>PostgreSQL</li>
             </ul>
@@ -191,7 +211,7 @@
   <div class="page-head">
         <h2 class="page-head__title" id="biografia-titulo">Biografía</h2>
         <p class="page-head__lead">
-          Programo gameplay en Unity y también hago APIs, bases de datos y visión por computador.
+          Un poco de mí, más allá del código.
         </p>
       </div>
 
@@ -203,16 +223,22 @@
 
         <div class="bio__text">
           <p>
-            Me gradué en Ingeniería Informática en la Universitat Politècnica de València y cursé una segunda titulación en LAB University of Applied Sciences (Finlandia), íntegramente en inglés.
+            Soy Marco, ingeniero informático por la Universitat Politècnica de València, especializado en Ingeniería de Computadores. Disfruto construyendo productos de principio a fin: desde videojuegos y aplicaciones web hasta APIs y herramientas de escritorio. Me importa tanto dar vida a una idea como conseguir que el resultado sea sólido, funcional y esté bien construido. Los videojuegos fueron lo que despertó mi interés por la programación; todo empezó cuando descubrí Mario Bros de pequeño.
           </p>
           <p>
-            Programo juegos en Unity y C#, y software en Python, C y TypeScript. Me preocupa que el código sea fácil de mantener y de probar. Lo organizo con programación orientada a objetos (POO) y principios SOLID, escribo las pruebas antes que el código (TDD), parto de una especificación escrita antes de programar (SDD) y automatizo la compilación, las pruebas y la publicación con integración y despliegue continuos (CI/CD).
+            En 2025 me trasladé a Lahti (Finlandia) para cursar una segunda titulación en ICT en LAB University of Applied Sciences. Fue, probablemente, una de las mejores experiencias de mi etapa universitaria. Allí trabajé en proyectos muy prácticos: desarrollé videojuegos, experimenté con modelado 3D y creé aplicaciones con React Native. También trabajé en equipos internacionales entre España y Finlandia, donde asumí responsabilidades como desarrollador principal, coordinando la integración del código y las decisiones técnicas.
           </p>
           <p>
-            En equipos internacionales entre España y Finlandia he sido desarrollador principal (lead developer), responsable de integrar el código del equipo (code integrator) y responsable técnico (tech owner), en el ciclo completo: planificación, implementación, pruebas, publicación y mantenimiento. En Hooking to Top dirigí a un equipo de siete personas hasta la entrega.
+            Cuando desarrollo software, me importa tanto que funcione como que pueda mantenerse y evolucionar. Trabajo a partir de especificaciones claras (SDD), utilizo pruebas para verificar el comportamiento esperado y aplico desarrollo guiado por pruebas (TDD). Automatizo la compilación, las pruebas y los procesos de entrega mediante integración y despliegue continuos (CI/CD). También utilizo herramientas de inteligencia artificial a diario, pero nunca doy por bueno un resultado sin revisarlo y entenderlo.
           </p>
           <p>
-            Ahora estoy en el bootcamp Full Stack Developer de The Bridge.
+            También disfruto compartiendo lo que aprendo. En Interactive, una asociación de la UPV, pasé de alumno a profesor voluntario de Unity. Recuerdo especialmente una clase en la que, para explicar la programación orientada a objetos, saqué una petaca y pregunté qué la definía y qué podíamos hacer con ella. Lo primero eran los atributos; lo segundo, los métodos. Aquel día conseguí que toda la clase entendiera el concepto.
+          </p>
+          <p>
+            Actualmente estoy profundizando en el desarrollo Full Stack en el bootcamp de The Bridge y busco incorporarme a un equipo donde aportar lo que he aprendido, asumir nuevos retos y seguir creciendo como desarrollador.
+          </p>
+          <p>
+            Fuera del código me pierdo en las buenas historias, ya sea en una película, un buen juego, digital o de mesa. Soy muy melómano, con el heavy metal a la cabeza, y entre semana suelo repartir el tiempo entre el gimnasio y salir a caminar y descubrir sitios nuevos.
           </p>
 
           <!-- Ficha de desarrollador (js/menu-juego.js). Datos del CV y de AGENTS.md; sin JavaScript
@@ -252,7 +278,7 @@
           <script type="application/json" id="datos-mapa">
             [
               { "lugar": "Alcoy", "desde": "2021", "texto": "Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV", "fechas": "2021-2026" },
-              { "lugar": "Alcoy", "desde": "2021-01", "texto": "Interactive UPV: alumno y, desde 2024, profesor de Unity (diseño 2D, POO y fundamentos)", "fechas": "2021-2025" },
+              { "lugar": "Alcoy", "desde": "2021-01", "texto": "Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)", "fechas": "2021-2025" },
               { "lugar": "Lahti", "desde": "2024-10", "texto": "TFG: Your Mask", "fechas": "oct 2024 - may 2025" },
               { "lugar": "Lahti", "desde": "2025", "texto": "Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés", "fechas": "2025" },
               { "lugar": "Lahti", "desde": "2025-01", "texto": "Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo", "fechas": "2025" },
@@ -266,7 +292,7 @@
                 <p class="mapa__lugar">Alcoy</p>
                 <ul class="mapa__hitos">
                   <li><span class="mapa__hito">Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV</span> <span class="mapa__fechas">2021-2026</span></li>
-                  <li><span class="mapa__hito">Interactive UPV: alumno y, desde 2024, profesor de Unity (diseño 2D, POO y fundamentos)</span> <span class="mapa__fechas">2021-2025</span></li>
+                  <li><span class="mapa__hito">Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)</span> <span class="mapa__fechas">2021-2025</span></li>
                 </ul>
               </li>
               <li class="mapa__nivel">
@@ -313,17 +339,22 @@
           </ol>
 
           <h2 class="bio__heading">Competencias digitales</h2>
+          <p class="bio__skills-lead">Más que una lista de lenguajes, me define cómo trabajo: escribo las pruebas antes que el código, reviso cada cambio, confío en la integración continua y pienso en la seguridad desde el principio. Estas son las herramientas con las que lo he hecho:</p>
           <div class="bio__skills">
-            <h3>Lenguajes</h3>
-            <ul class="project__tags"><li>C#</li><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li></ul>
-            <h3>Frameworks y motores</h3>
-            <ul class="project__tags"><li>Unity</li><li>Unity XR</li><li>.NET</li><li>React Native</li><li>Flutter</li><li>Node.js</li><li>Express</li><li>NestJS</li></ul>
+            <h3>Lenguajes en mis proyectos</h3>
+            <ul class="project__tags"><li>C#</li><li>C</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li></ul>
+            <h3>Lenguajes en la carrera</h3>
+            <ul class="project__tags"><li>C++</li><li>Java</li><li>Haskell</li></ul>
+            <h3>Frameworks y motores en mis proyectos</h3>
+            <ul class="project__tags"><li>Unity</li><li>Unity XR</li><li>React</li><li>Redux Toolkit</li><li>NestJS</li><li>Express</li><li>Node.js</li></ul>
+            <h3>Frameworks en la carrera</h3>
+            <ul class="project__tags"><li>.NET</li><li>React Native</li><li>Flutter</li></ul>
             <h3>Ingeniería del software</h3>
             <ul class="project__tags"><li>POO</li><li>SOLID</li><li>Arquitectura modular</li><li>Git</li><li>GitHub</li><li>GitLab</li><li>Testing</li><li>Documentación técnica</li><li>Metodologías ágiles</li></ul>
             <h3>Datos e IA</h3>
             <ul class="project__tags"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Computer Vision (OpenCV, ONNX)</li><li>TensorFlow</li><li>Machine Learning</li></ul>
             <h3>Sistemas y cloud</h3>
-            <ul class="project__tags"><li>Docker</li><li>AWS</li><li>Linux (uso local)</li></ul>
+            <ul class="project__tags"><li>Docker</li><li>AWS</li><li>Linux (mi sistema durante toda la carrera)</li></ul>
           </div>
 
           <h2 class="bio__heading">Idiomas y voluntariado</h2>
@@ -337,9 +368,8 @@
   <div class="page-head">
         <h2 class="page-head__title" id="portfolio-titulo">Portfolio</h2>
         <p class="page-head__lead">
-          Cinco juegos publicados en itch.io, una web en React con su propia API,
-          un reproductor de audio en C y visión por computador. Además, años de
-          trabajo en equipo, docencia y liderazgo de proyectos.
+          Cinco juegos publicados en itch.io, una tienda hecha entre trece personas, dos webs
+          en React con su propia API, un reproductor de audio en C y proyectos de múltiple índole. Empieza por donde quieras.
         </p>
       </div>
 
@@ -381,14 +411,14 @@
             </section>
             <section>
               <h4 class="caso__rotulo">--Resultado</h4>
-              <p>Juego completo y memoria de investigación, calificados con un 10. La memoria está publicada en abierto en Theseus, el repositorio de las universidades de ciencias aplicadas de Finlandia.</p>
+              <p>Prototipo completo y memoria de investigación, calificados con un 10. La memoria está publicada en abierto en Theseus, el repositorio de las universidades de ciencias aplicadas de Finlandia.</p>
             </section>
           </div>
 
           <p class="caso__enlaces">
             <a href="https://www.theseus.fi/handle/10024/892691" target="_blank" rel="noopener">Leer la memoria en Theseus <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
+          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
         <article class="caso" id="brloop" aria-labelledby="caso-brloop" data-ficha-stack="C, Python y PowerShell" data-ficha-equipo="En solitario" data-ficha-dato="180 pruebas">
@@ -412,11 +442,11 @@
           <div class="caso__informe">
             <section>
               <h4 class="caso__rotulo">--Problema</h4>
-              <p>Las canciones de los juegos de Wii y GameCube vienen en BRSTM, con un punto de bucle para sonar sin fin. Para escucharlas en el ordenador, lo habitual es convertirlas, y en la conversión el bucle se pierde.</p>
+              <p>Hice un pack de música para Retro Rewind, un mod de Mario Kart Wii, y quería escuchar esas canciones fuera de la consola. Estas canciones son BRSTM, archivos de audio con un punto de bucle para sonar sin fin, y para escucharlas en el ordenador hay que convertirlas y el bucle se pierde. Yendo a clase en metro, sin conexión, quise llevarlas en el móvil tal cual.</p>
             </section>
             <section>
               <h4 class="caso__rotulo">--Solución</h4>
-              <p>Un núcleo en C que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés que cambia de idioma al momento. La versión 1.1 añade un deslizamiento al cambiar de modo, dibujado con doble búfer para que no parpadee. Nada del fichero se da por bueno sin comprobarlo antes.</p>
+              <p>Antes del móvil, el primer paso: un núcleo en C, rápido y fácil de llevar a otras plataformas, que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés que cambia de idioma al momento. La versión 1.1 añade un deslizamiento al cambiar de modo, dibujado con doble búfer para que no parpadee. Nada del fichero se da por bueno sin comprobarlo antes.</p>
             </section>
             <section>
               <h4 class="caso__rotulo">--Resultado</h4>
@@ -444,8 +474,9 @@
           </figure>
           <p class="caso__enlaces">
             <a href="https://github.com/Marcobros1/brloop" target="_blank" rel="noopener">Ver el código en GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://gamebanana.com/mods/697619" target="_blank" rel="noopener">El pack de música en GameBanana <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
+          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
         <!-- Furniro: datos comprobados en GitHub el 11/12/2026 (docs/specs/furniro.md) -->
@@ -511,7 +542,7 @@
             <a href="https://furniro-shop-prod.netlify.app/" target="_blank" rel="noopener">Abrir la tienda <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/pulls?q=is%3Apr+author%3AMarcobros1" target="_blank" rel="noopener">Ver mis pull requests en GitHub <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Buscas a alguien para algo así? Escríbeme</a></p>
+          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
       </section>
 
@@ -594,7 +625,7 @@
 
       <div class="page-head page-head--section">
         <h2 class="page-head__title page-head__title--sm">Juegos</h2>
-        <p class="page-head__lead">Hechos con Unity y C#. Cinco están publicados en itch.io, y Your Mask es mi TFG.</p>
+        <p class="page-head__lead">Hechos con Unity y C#. Cinco están publicados en itch.io, Your Mask es mi TFG y Marco's Game Gallery es mi portfolio en 3D.</p>
       </div>
 
       <section class="projects" aria-label="Juegos">
@@ -621,8 +652,8 @@
           <div class="project__body">
             <h3 class="project__title">RANDOMAZER</h3>
             <p class="project__desc">
-              Aplicación 3D individual con generación procedimental: cada sesión crea
-              contenido único distinto. Estable a 60 FPS.
+              Juego 3D individual: escapa de un laberinto generado proceduralmente
+              que cambia en cada partida, con enemigos persiguiéndote. Estable a 60 FPS.
             </p>
             <ul class="project__tags"><li>Unity</li><li>C#</li><li>Procedural</li><li>60 FPS</li></ul>
             <a class="project__link" href="https://marcobros1.itch.io/randomazer" target="_blank" rel="noopener">Ver en itch.io ↗</a>
@@ -798,7 +829,7 @@
   <div class="page-head">
         <h2 class="page-head__title" id="contacto-titulo">Contacto</h2>
         <p class="page-head__lead">
-          ¿Tienes un proyecto, una idea o un contrato? Cuéntamelo y te responderé en cuanto pueda.
+          Si tienes un equipo, un proyecto o solo una pregunta, escríbeme. Leo todos los mensajes y contesto a todos.
         </p>
       </div>
 
@@ -838,7 +869,7 @@
         </form>
 
         <aside class="contact__info cut" aria-label="Datos y redes">
-          <h2>Directo</h2>
+          <h2>¿Prefieres el correo?</h2>
           <p class="contact__email">
             <a href="mailto:marcodemiguelparga@gmail.com">marcodemiguelparga@gmail.com</a>
             <button class="btn copiar-email" type="button" hidden>Copiar email</button>
@@ -866,7 +897,7 @@
                 </a>
               </li>
             </ul>
-          <p class="form__aviso"><small>Respondo en cuanto puedo.</small></p>
+          <p class="form__aviso"><small>Contesto siempre.</small></p>
           <img class="contact__avatar" src="assets/images/marco-habla.gif" alt="Retrato pixel art de Marco hablando" width="256" height="256" loading="lazy">
         </aside>
 
@@ -879,8 +910,8 @@
   <!-- Las frases son el contenido: se pueden editar aquí sin tocar js/cobalt.js -->
   <aside class="guia tono-fijo" data-pagina="inicio" aria-label="Mensaje de Marco">
     <ol class="guia__frases" hidden>
-      <li>Hola, soy Marco. Ingeniero informático por la UPV, con una segunda titulación cursada en Finlandia.</li>
-      <li>Hago juegos en Unity, y también APIs, bases de datos y herramientas de visión por computador.</li>
+      <li>¡Hola! Soy Marco, o una versión pixelada de él.</li>
+      <li>Hago juegos, webs y herramientas. Si algo te llama la atención, pregúntame.</li>
       <li>Si tienes poco tiempo, ve directo al Portfolio. Si no, empieza por mi biografía.</li>
     </ol>
     <ol class="guia__seccion" data-seccion="biografia" hidden>
@@ -889,7 +920,7 @@
     </ol>
     <ol class="guia__seccion" data-seccion="portfolio" hidden>
       <li>Aquí están mis juegos en Unity: cinco publicados en itch.io, más Your Mask, mi TFG.</li>
-      <li>También hay software fuera del motor: una web en React con su propia API, y BRLoop, un reproductor de audio en C.</li>
+      <li>También hay software fuera del motor: dos webs en React con su propia API y BRLoop, un reproductor de audio en C que nació en el metro.</li>
       <li>La lista de arriba lo resume todo. Las tarjetas de abajo tienen los detalles y los enlaces.</li>
     </ol>
     <div class="guia__caja" id="guia-caja" hidden>
@@ -919,7 +950,7 @@
           <div><dt>Hecho con</dt><dd>HTML, CSS y JavaScript, sin frameworks</dd></div>
           <div><dt>Sonido</dt><dd>Sintetizado en el navegador con Web Audio</dd></div>
         </dl>
-        <p class="creditos__fin">Gracias por jugar.</p>
+        <p class="creditos__fin">Gracias por ver.</p>
       </section>
       <p>&copy; 2026 Marco de Miguel Parga</p>
       <p>Looking cool, developer.</p>
