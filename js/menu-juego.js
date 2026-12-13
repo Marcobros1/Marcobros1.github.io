@@ -332,7 +332,7 @@
     titulo.textContent = "Ficha de desarrollador";
     const cara = document.createElement("img");
     cara.className = "jugador__cara";
-    cara.src = "assets/images/marco-cara.png?v=2";
+    cara.src = "assets/images/marco-cara.png?v=3";
     cara.alt = "";
     cara.width = 96;
     cara.height = 96;

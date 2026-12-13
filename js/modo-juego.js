@@ -34,9 +34,9 @@
      con cambiar estas rutas por los GIF o PNG de cada estado: el código ya
      cambia de imagen al correr, saltar o quedarse quieto */
   const SPRITE = {
-    quieto: "assets/images/marco-cara.png?v=2",
-    correr: "assets/images/marco-cara.png?v=2",
-    aire: "assets/images/marco-cara.png?v=2",
+    quieto: "assets/images/marco-cara.png?v=3",
+    correr: "assets/images/marco-cara.png?v=3",
+    aire: "assets/images/marco-cara.png?v=3",
   };
   // Caja de colisión, más estrecha que la imagen: la cara no llena el lienzo de 256 px
   const CAJA = { ancho: 40, alto: 52 };
