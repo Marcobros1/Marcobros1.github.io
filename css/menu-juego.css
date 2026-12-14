@@ -1,12 +1,3 @@
-/* ============================================
-   La web como menú de un juego (js/menu-juego.js).
-   Selección de nivel, fichas de estadísticas y cursor ▶ del índice.
-   Todo en la mono de la cabecera y con los colores de cada tono de sección:
-   el lenguaje del juego va en los rótulos, no en los párrafos.
-   ============================================ */
-
-/* ---------- Ficha de estadísticas de cada proyecto ---------- */
-/* Pares etiqueta y valor, como la ficha de un personaje. Sin barras: solo datos reales */
 .ficha {
   margin: var(--space-md) 0 0;
   padding: var(--space-xs) var(--space-sm);
@@ -45,8 +36,7 @@
   color: var(--color-accent);
 }
 
-/* ---------- Índice como menú de selección ---------- */
-/* El cursor ▶ ocupa siempre su hueco: al moverse no desplaza el nombre */
+/* The cursor always reserves its space, so moving it never shifts the name */
 .indice--menu .indice__nombre::before {
   content: "▶";
   display: inline-block;
@@ -64,18 +54,10 @@
   color: var(--color-accent);
 }
 
-/* ============================================
-   Ronda 2: selección de nivel, selección de proyecto,
-   ficha de jugador y créditos
-   ============================================ */
-
-/* ---------- Selección de nivel en la portada ---------- */
-/* Solo con JavaScript (seleccion-de-nivel): la lista ocupa el sitio de los dos botones */
 .seleccion-de-nivel .hero__actions {
   display: none;
 }
 
-/* ---------- Lista de niveles ---------- */
 .menu-principal[hidden] {
   display: none;
 }
@@ -103,7 +85,7 @@
   text-decoration: none;
 }
 
-/* El cursor ▶ reserva su hueco siempre: al moverse no empuja el texto */
+/* The cursor always reserves its space, so moving it never pushes the text */
 .menu-principal a::before {
   content: "▶";
   width: 1.2em;
@@ -121,7 +103,6 @@
   color: var(--color-accent);
 }
 
-/* ---------- Selección de proyecto ---------- */
 .seleccion {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -129,7 +110,6 @@
   align-items: start;
 }
 
-/* En la selección la lista es más compacta: el tipo va debajo del nombre */
 .seleccion .indice__fila {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--space-md);
@@ -151,7 +131,6 @@
   background: color-mix(in oklch, var(--color-accent) 10%, transparent);
 }
 
-/* El panel se queda a la vista mientras se recorre la lista */
 .seleccion__panel {
   position: sticky;
   top: calc(72px + var(--space-lg));
@@ -218,7 +197,6 @@
   color: var(--color-accent);
 }
 
-/* Aviso discreto de logro: aparece 3 s, una vez por sesión, anunciado a lectores de pantalla */
 .seleccion__aviso-logro {
   margin-top: var(--space-sm);
   padding: var(--space-xs) var(--space-sm);
@@ -230,7 +208,6 @@
   background: color-mix(in oklch, var(--color-accent) 8%, transparent);
 }
 
-/* En una columna el panel va arriba y deja de ser fijo */
 @media (max-width: 960px) {
   .seleccion {
     grid-template-columns: minmax(0, 1fr);
@@ -242,7 +219,6 @@
   }
 }
 
-/* ---------- Ficha de desarrollador ---------- */
 .jugador[hidden] {
   display: none;
 }
@@ -326,9 +302,7 @@
   margin-top: var(--space-2xs);
 }
 
-/* Inventario: cada lenguaje o herramienta es una casilla. Sin nivel ni número.
-   Las casillas crecen con su nombre y nunca lo parten: una rejilla de ancho fijo
-   cortaba "JavaScript" o "PostgreSQL" en dos líneas */
+/* Cells grow with their label and never wrap it: a fixed-width grid split "JavaScript" in two */
 .jugador__fila--inventario ul {
   display: flex;
   flex-wrap: wrap;
@@ -346,7 +320,6 @@
   white-space: nowrap;
 }
 
-/* Logros: ya conseguidos, son el palmarés. El ★ marca cada uno */
 .jugador__fila--logros li {
   position: relative;
   padding-left: 1.6em;
@@ -374,7 +347,6 @@
   }
 }
 
-/* ---------- Créditos finales ---------- */
 .creditos {
   margin-bottom: var(--space-xl);
   padding-bottom: var(--space-xl);
@@ -412,10 +384,6 @@
   color: var(--color-graphite-ink);
 }
 
-/* ============================================
-   Trayectoria en la Biografía: lugares numerados unidos por una línea.
-   Sustituye a las listas de Experiencia y Formación (10/12/2026)
-   ============================================ */
 .mapa__lista {
   margin: 0;
   padding: 0;
@@ -424,7 +392,6 @@
   margin-left: 0.75rem;
 }
 
-/* Cada lugar es la referencia de su punto: así cada número queda junto a su lugar */
 .mapa__nivel {
   position: relative;
   padding: 0 0 var(--space-lg) var(--space-xl);
@@ -495,9 +462,6 @@
   }
 }
 
-/* ============================================
-   Pausa con Escape
-   ============================================ */
 .pausa {
   position: fixed;
   inset: 0;
@@ -580,7 +544,6 @@
   color: var(--color-accent);
 }
 
-/* El compañero guiña al activar el código Konami */
 .guia__cara--guiño img {
   animation: guiño 0.4s steps(1, end) 2;
 }
@@ -590,9 +553,6 @@
   50% { opacity: 0.25; }
 }
 
-/* ============================================
-   Franja "Nivel completado"
-   ============================================ */
 .nivel-completado {
   position: fixed;
   top: 72px;
@@ -619,9 +579,6 @@
   font-weight: 600;
 }
 
-/* ============================================
-   Nivel completado: franja con la siguiente sección
-   ============================================ */
 .nivel-completado {
   position: fixed;
   top: 0;
@@ -650,11 +607,6 @@
 }
 
 
-/* ============================================
-   Últimamente en GitHub (js/actividad-github.js)
-   Un registro en la mono de la cabecera: cuándo a la izquierda, qué y dónde a la
-   derecha, separados por reglas finas como el índice que tiene debajo.
-   ============================================ */
 .actividad {
   margin: 0 0 var(--space-2xl);
 }
@@ -739,11 +691,7 @@
   color: var(--color-ink-2);
 }
 
-/* ============================================
-   Clips de gameplay en las tarjetas de Juegos (js/videos-tarjetas.js)
-   El clip va encima de la portada y aparece con un fundido; la portada no se
-   mueve, así la tarjeta no cambia de tamaño
-   ============================================ */
+/* The clip sits over the cover, which never moves, so the card keeps its size */
 .project__media--portada .project__clip {
   position: absolute;
   inset: 0;
@@ -765,8 +713,6 @@
   }
 }
 
-/* Enlaces dentro del texto de un caso de estudio (los compañeros de Furniro):
-   subrayado tenue como el de las certificaciones, en azul al pasar el ratón */
 .caso__informe p a {
   color: var(--color-ink);
   text-decoration: underline;

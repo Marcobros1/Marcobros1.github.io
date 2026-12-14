@@ -1,9 +1,3 @@
-/* ============================================
-   Botón "Copiar email" de Contacto.
-   El enlace mailto: no abre nada si quien visita no tiene un programa de correo
-   configurado (pasa mucho con el correo web de empresa): así se lo lleva copiado.
-   Spec: docs/specs/contactar.md.
-   ============================================ */
 (() => {
   "use strict";
 
@@ -14,8 +8,7 @@
   };
   const DURACION_AVISO_MS = 2500;
 
-  // Devuelve "copiado" o "a-mano". El portapapeles puede faltar (HTTP sin
-  // HTTPS, navegadores antiguos) o negarse por permisos: en los dos casos, a mano
+  // The clipboard can be missing (plain HTTP, old browsers) or denied by permissions: fall back to manual copy
   async function copiarEmail(email, portapapeles) {
     if (!portapapeles || typeof portapapeles.writeText !== "function") return "a-mano";
     try {
@@ -31,7 +24,6 @@
   }
   if (typeof document === "undefined") return;
 
-  // Deja el email seleccionado para que Ctrl+C lo copie
   function seleccionar(elemento) {
     const rango = document.createRange();
     rango.selectNodeContents(elemento);
@@ -43,7 +35,7 @@
   function iniciar() {
     const boton = document.querySelector(".copiar-email");
     const enlace = document.querySelector(".contact__info a[href^='mailto:']");
-    // El cambio de texto de un botón no siempre se anuncia: lo dice esta región
+    // A button's text change is not always announced, so this live region says it
     const estado = document.querySelector(".copiar-email__estado");
     if (!boton || !enlace) return;
     const email = enlace.getAttribute("href").replace("mailto:", "");

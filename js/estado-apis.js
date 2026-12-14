@@ -1,13 +1,3 @@
-/* ============================================
-   Estado de las APIs de Render, leído de estado.json.
-   Un workflow del repositorio público llama a la ruta de salud de cada API cada
-   10 minutos en horario laboral y guarda el resultado en estado.json (rama
-   estado-apis). La web no llama a las APIs: lee ese fichero, que sirve
-   raw.githubusercontent.com con CORS abierto. Así no hace falta tocar las APIs
-   y la lectura no depende de que el navegador deje leer su respuesta.
-   La etiqueta dice cuándo se comprobó por última vez. Fuera de horario el dato
-   se queda viejo y la etiqueta lo dice en neutro, sin el rojo de "caída".
-   ============================================ */
 (() => {
   "use strict";
 
@@ -15,7 +5,6 @@
   if (!etiquetas.length || !("fetch" in window)) return;
 
   const ESTADO = "https://raw.githubusercontent.com/Marcobros1/Marcobros1.github.io/estado-apis/estado.json";
-  // Pasado este tiempo sin una comprobación nueva, el dato ya no vale para decir "en línea"
   const CADUCA = 25 * 60 * 1000;
 
   function poner(etiqueta, estado, texto) {
@@ -30,7 +19,6 @@
     return `hace ${Math.round(minutos / 60)} h`;
   }
 
-  // "hoy a las 15:13", "ayer a las 15:13" o "el lunes a las 15:13", en la hora de quien lo lee
   function cuando(fecha) {
     const d = new Date(fecha);
     const hora = d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
@@ -47,7 +35,7 @@
       poner(etiqueta, "caida", "No se pudo comprobar la API");
       return;
     }
-    // Fuera del horario del workflow el dato es viejo, no malo: se dice en neutro, sin rojo
+    // Outside the workflow's hours the data is stale, not bad: shown in neutral, never red
     if (Date.now() - fecha > CADUCA) {
       const ultima = api.codigo === 200 ? "respondió bien" : "no respondió";
       poner(etiqueta, "antigua", `Última comprobación ${cuando(fecha)}: ${ultima}`);
@@ -61,7 +49,7 @@
     poner(etiqueta, "en-linea", `API en línea · comprobada ${hace(fecha)}${arranque}`);
   }
 
-  // Una sola petición para todas las tarjetas
+  // Read estado.json (raw.githubusercontent.com, open CORS) instead of calling the APIs
   fetch(ESTADO, { cache: "no-store" })
     .then((respuesta) => {
       if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);

@@ -1,25 +1,3 @@
-// ============================================
-// Modo juego: un nivel de scroll lateral por encima de la web.
-//
-// El botón "Modo juego" de la cabecera abre una capa a pantalla completa con un
-// nivel horizontal propio; Esc o "Salir" la cierran y devuelven al mismo
-// punto de la página, con el foco en el botón. La web no se toca por debajo.
-// - Los datos salen del DOM: el nombre del titular, las filas del índice
-//   (orden, tipo, dato, captura) y los enlaces reales de cada proyecto y de
-//   Contacto. No se duplica ningún texto.
-// - La lógica pura vive en js/modo-juego-fisica.js (física) y
-//   js/modo-juego-nivel.js (construcción, cámara, estaciones), con tests.
-//   Este fichero solo lee la página, crea los nodos, pinta y escucha el teclado.
-// - Un único requestAnimationFrame con dt real; se para al cerrar y con la
-//   pestaña oculta. Solo se mueve con transform.
-// - Nada se guarda: al recargar, la web vuelve al modo normal.
-//
-// Orden de lectura:
-//   1. abrir() y cerrar(), al final: qué se prepara y qué se deshace.
-//   2. fotograma(): lo que pasa 60 veces por segundo.
-//   3. Las funciones crear*(): los nodos de la capa, de fondo a frente.
-//   4. Las funciones pintar*(): mueven esos nodos con transform.
-// ============================================
 (() => {
   "use strict";
 
@@ -28,57 +6,36 @@
   const boton = document.querySelector(".jugar");
   if (!fisica || !nivelApi || !boton) return;
 
-  // ---------- Reglas ----------
-
-  /* Hoy es la cara en pixel art. Para un sprite con animación de caminar basta
-     con cambiar estas rutas por los GIF o PNG de cada estado: el código ya
-     cambia de imagen al correr, saltar o quedarse quieto */
   const SPRITE = {
     quieto: "assets/images/marco-cara.png?v=3",
     correr: "assets/images/marco-cara.png?v=3",
     aire: "assets/images/marco-cara.png?v=3",
   };
-  // Caja de colisión, más estrecha que la imagen: la cara no llena el lienzo de 256 px
+  // Collision box narrower than the image: the face does not fill the 256 px canvas
   const CAJA = { ancho: 40, alto: 52 };
   const IMAGEN = { lado: 56, x: -8, y: -4 };
-  // Lado del sprite reducido en la zona del Pixelizador
   const LADO_SPRITE_PIXEL = 16;
-  // Por debajo de esta velocidad horizontal (px/s) el personaje cuenta como quieto
   const VELOCIDAD_PARA_CORRER = 20;
 
-  // Alto del mundo que tiene que caber en pantalla (suelo más un margen por debajo)
   const ALTO_MUNDO = nivelApi.DISEÑO.suelo + 90;
-  // El mundo ocupa el 86 % del alto de la ventana, sin pasar de estos límites de escala
   const PANTALLA = { escalaMinima: 0.55, escalaMaxima: 1.15, altoOcupado: 0.86, margenInferior: 40, bajoElSuelo: 60 };
 
-  // Tope de 1/30 s: tras un parón, mejor ir lento un fotograma que atravesar el suelo
+  // Capped at 1/30 s: after a stall, one slow frame beats falling through the floor
   const DT_MAXIMO = 1 / 30;
-  // Caer más de esto por debajo del suelo es haber caído por un hueco
   const CAIDA_MORTAL = 300;
-  // Segundos que dura cada efecto
   const DURACION = { golpe: 0.5, aterrizaje: 0.12, rotuloDato: 2.4 };
-  // Solo un aterrizaje desde esta velocidad de caída (px/s) aplasta el sprite
   const CAIDA_QUE_APLASTA = 500;
-  // Soltar el gancho con el salto pulsado da este impulso extra hacia arriba (px/s)
   const IMPULSO_AL_SOLTAR = 250;
-  // Al perder contra el jefe se reaparece aquí, desde el principio de su tramo
   const REAPARICION_JEFE = 30;
 
-  // Velocidad (px/s) del cabezal que recorre el bucle de BRLoop
   const VELOCIDAD_CABEZAL = 160;
-  // Altura de la regla del bucle sobre el suelo
   const ALTURA_BUCLE = 200;
-  // Temblor del peldaño que va a caer: amplitud en px y frecuencia en rad/s
   const TEMBLOR = { amplitud: 2, frecuencia: 60 };
-  // Inclinación máxima, en grados, al correr a toda velocidad
   const GIRO_AL_CORRER = 8;
-  // Escala del sprite: se aplasta al aterrizar y se estira al subir
   const APLASTADO = { x: 1.18, y: 0.84 };
   const ESTIRADO = { x: 0.92, y: 1.08 };
 
-  // Factor de paralaje de cada capa de fondo: cuanto más cerca, más se mueve
   const PARALAJE = { lejos: 0.2, medio: 0.5, cerca: 0.75 };
-  // Ancho que se añade al fondo para que no se acabe en pantallas anchas
   const FONDO_EXTRA = 2400;
 
   const TECLAS = {
@@ -90,7 +47,6 @@
   };
   const CAMPOS_DE_TEXTO = ["INPUT", "TEXTAREA", "SELECT"];
 
-  // Plataformas de los escenarios: se pintan todas con la misma regla fina
   const PLATAFORMAS_CON_REGLA = ["laberinto", "flotante", "onda", "bloque", "repisa", "escalon", "cinta", "jefe"];
   const ROTULO_SECCION = {
     subida: "Subida ↑",
@@ -102,8 +58,6 @@
 
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
   const anuncio = document.getElementById("juego-anuncio");
-
-  // ---------- Estado de la partida ----------
 
   let activo = false;
   let nivel = null;
@@ -117,18 +71,15 @@
   let llegado = false;
   let jefe = null;
   let objetos = [];
-  // Segundos que quedan de cada efecto; 0 es que no está activo
   let aterrizaje = 0;
   let golpe = 0;
   let tiempoDato = 0;
 
-  // Gancho: estado del péndulo (null si no se cuelga) y clic pendiente del ratón
   let gancho = null;
   let ganchoAntes = false;
   let clic = null;
   const pulsadas = { izq: false, der: false, salto: false, bajar: false, gancho: false };
 
-  // Cámara y bucle
   let camara = 0;
   let escala = 1;
   let desplazamientoY = 0;
@@ -136,12 +87,10 @@
   let idFotograma = 0;
   let instanteAnterior = 0;
 
-  // La web de debajo, mientras se juega
   let scrollGuardado = 0;
   let inertes = [];
   let spritePixel = "";
 
-  // Nodos de la capa: se crean al abrir y se borran al cerrar
   let capa = null;
   let mundo = null;
   let fondos = [];
@@ -169,19 +118,15 @@
   let nodosEnemigo = [];
   const carteles = new Map();
 
-  // ---------- Datos, leídos de la propia página ----------
-
-  // Junta espacios y saltos de línea y quita las flechas de los enlaces.
-  //   "Rastro\n   ↗"  ->  "Rastro"
   function limpio(texto) {
-    const enUnaLinea = texto.replace(/\s+/g, " "); // \s+: cualquier tramo de espacios, tabuladores o saltos
+    const enUnaLinea = texto.replace(/\s+/g, " ");
     return enUnaLinea.replaceAll("↗", "").replaceAll("→", "").trim();
   }
 
   function leerProyectos() {
     return [...document.querySelectorAll(".indice__fila")].map((fila) => {
       const enlace = fila.querySelector(".indice__nombre");
-      const id = enlace.getAttribute("href").slice(1); // "#rastro" -> "rastro"
+      const id = enlace.getAttribute("href").slice(1);
       const ficha = document.getElementById(id);
       const descripcion = ficha && ficha.querySelector(".project__desc, .caso__resumen");
       return {
@@ -197,7 +142,6 @@
     });
   }
 
-  // Los casos de estudio se leen en la web; el resto abre su enlace principal
   function destinoDe(ficha, id) {
     if (!ficha) return null;
     if (ficha.classList.contains("caso")) return { interno: true, href: `#${id}`, verbo: "leer su caso de estudio en la web" };
@@ -221,14 +165,11 @@
     return limpio(titular ? titular.textContent : "Marco de Miguel Parga.").split(" ");
   }
 
-  // Líneas de código reales: las del fondo de la web si ya se han cargado
   function leerCodigo() {
     return [...document.querySelectorAll(".codigo-fondo__fila")]
       .map((fila) => fila.textContent.trim())
       .filter((linea) => linea.length > 8);
   }
-
-  // ---------- Ayudantes de nodos ----------
 
   function el(etiqueta, clase, texto) {
     const nodo = document.createElement(etiqueta);
@@ -237,12 +178,10 @@
     return nodo;
   }
 
-  // Coloca un nodo en coordenadas del mundo, solo con transform
   function situar(nodo, x, y) {
     nodo.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
 
-  // Crea un nodo, lo coloca en el mundo y lo devuelve
   function añadirAlMundo(etiqueta, clase, texto, x, y) {
     const nodo = el(etiqueta, clase, texto);
     situar(nodo, x, y);
@@ -250,14 +189,11 @@
     return nodo;
   }
 
-  // Una regla horizontal del ancho de la plataforma
   function añadirRegla(clase, plataforma) {
     const nodo = añadirAlMundo("div", clase, "", plataforma.x, plataforma.y);
     nodo.style.width = `${plataforma.ancho}px`;
     return nodo;
   }
-
-  // ---------- Construir la capa ----------
 
   function crearCapa() {
     capa = el("div", "nivel tono-fijo");
@@ -269,19 +205,15 @@
     document.body.append(capa);
   }
 
-  // De atrás a delante: fondos, fondo de píxeles, mundo y la capa de oscuridad
   function crearEscena() {
     const escena = el("div", "nivel-escena");
     escena.setAttribute("aria-hidden", "true");
     fondos = crearFondos(nivel.ancho);
     for (const fondo of fondos) escena.append(fondo.nodo);
-    // Zona del Pixelizador: el fondo se cambia por bloques de píxel grandes
     fondoPixel = el("div", "nivel-fondo-pixel");
     escena.append(fondoPixel);
     crearMundo();
     escena.append(mundo);
-    // Tramo oscuro: una capa negra con un agujero de luz que sigue al personaje.
-    // El agujero es un degradado radial fijo; solo se mueve con transform
     oscuridad = el("div", "nivel-oscuridad");
     luz = el("div", "nivel-oscuridad__luz");
     oscuridad.append(luz);
@@ -313,7 +245,6 @@
     return hud;
   }
 
-  // Enlaces reales de Contacto: aparecen al llegar al final
   function crearPanelContacto() {
     panelContacto = el("nav", "nivel-contacto");
     panelContacto.setAttribute("aria-label", "Contacto");
@@ -331,7 +262,6 @@
     return panelContacto;
   }
 
-  // El correo se abre en el programa de correo; las redes, en otra pestaña
   function crearEnlaceContacto({ href, texto }) {
     const enlace = el("a", "nivel-contacto__enlace", texto);
     enlace.href = href;
@@ -342,11 +272,6 @@
     return enlace;
   }
 
-  /* Tres capas de fondo con la identidad de la web:
-     - lejos: una rejilla de glifos como la del retrato ASCII,
-     - medio: líneas de código reales de los repositorios,
-     - cerca: las líneas de "=" de la navegación.
-     Cada una se mueve a una fracción de la cámara. Una capa vacía no se añade */
   function crearFondos(ancho) {
     return [
       { nodo: crearFondoGlifos(ancho), factor: PARALAJE.lejos },
@@ -355,13 +280,12 @@
     ].filter((fondo) => fondo.nodo.textContent);
   }
 
-  const GLIFOS = " .:-=+*#%"; // de más claro a más denso
+  const GLIFOS = " .:-=+*#%";
   const FILAS_DE_GLIFOS = 34;
   const ANCHO_GLIFO = 9;
 
   function crearFondoGlifos(ancho) {
     const nodo = el("div", "nivel-fondo nivel-fondo--glifos");
-    // Semilla fija: el fondo es siempre el mismo dibujo
     const aleatorio = nivelApi.azar(7);
     const columnas = Math.ceil((ancho * PARALAJE.lejos + FONDO_EXTRA) / ANCHO_GLIFO);
     const filas = [];
@@ -374,10 +298,8 @@
     return nodo;
   }
 
-  // Dos ondas suaves más un poco de ruido: se lee como un relieve lejano, no como estática
   function glifoEn(fila, columna, aleatorio) {
     const relieve = Math.sin(columna / 23 + fila / 5) + Math.sin(columna / 61 - fila / 9) + aleatorio() * 0.8;
-    // relieve va de -2 a 2,8: se lleva al rango de índices de GLIFOS
     const indice = Math.floor((relieve + 1.6) * 1.9);
     return GLIFOS[Math.max(0, Math.min(GLIFOS.length - 1, indice))];
   }
@@ -404,7 +326,6 @@
 
   const ANCHO_CARACTER_REGLA = 10;
 
-  // Una línea de "=" arriba y otra de "-" seis líneas más abajo
   function crearFondoReglas(ancho) {
     const nodo = el("div", "nivel-fondo nivel-fondo--reglas");
     const largo = Math.ceil((ancho * PARALAJE.cerca + FONDO_EXTRA) / ANCHO_CARACTER_REGLA);
@@ -412,7 +333,6 @@
     return nodo;
   }
 
-  // El orden importa: lo que se añade después se pinta encima
   function crearMundo() {
     mundo = el("div", "nivel-mundo");
     crearSuelo();
@@ -431,7 +351,6 @@
     crearJugador();
   }
 
-  // Una regla por tramo de suelo; donde hay un hueco, no hay regla
   function crearSuelo() {
     for (const plataforma of nivel.plataformas) {
       if (plataforma.tipo === "suelo") añadirRegla("nivel-suelo", plataforma);
@@ -446,17 +365,14 @@
       if (!nodo) continue;
       if (plataforma.movil) moviles.push({ plataforma, nodo });
       if (plataforma.cae) {
-        // Peldaño que cae: lleva una regla discontinua para que se distinga antes de pisarlo
         nodo.classList.add("nivel-peldaño--cae");
         caidas.push({ plataforma, nodo });
       }
     }
   }
 
-  // null para las plataformas que no se pintan aquí (suelo y carteles)
   function crearNodoPlataforma(plataforma, esUltimaPalabra) {
     if (plataforma.tipo === "intro") {
-      // La última palabra lleva el remate en cursiva y cobalto, como el titular de la web
       const clase = esUltimaPalabra ? "nivel-palabra nivel-palabra--remate" : "nivel-palabra";
       const palabra = añadirAlMundo("p", clase, plataforma.texto, plataforma.x, plataforma.y);
       palabra.style.width = `${plataforma.ancho}px`;
@@ -470,9 +386,7 @@
     return null;
   }
 
-  // Rótulos de los escenarios. Solo dicen lo que el proyecto es de verdad
   function crearRotulos() {
-    // Encima de la fila más alta del laberinto
     const alturaLaberinto = 4 * 105 + 120;
     for (const laberinto of nivel.laberintos) {
       añadirAlMundo("p", "nivel-rotulo", `Laberinto generado en esta partida · semilla ${laberinto.semilla}`, laberinto.inicio, nivel.suelo - alturaLaberinto);
@@ -493,19 +407,16 @@
     }
   }
 
-  // Las marcas loop_start y loop_end de BRLoop, la regla entre ellas y el cabezal
   function crearBucle(bucle) {
     const inicio = bucle.inicio - 20;
     añadirAlMundo("p", "nivel-rotulo nivel-rotulo--bucle", "loop_start", inicio, nivel.suelo - 230);
     añadirAlMundo("p", "nivel-rotulo nivel-rotulo--bucle", "loop_end", inicio + bucle.largo, nivel.suelo - 230);
     const regla = añadirAlMundo("div", "nivel-bucle", "", inicio, nivel.suelo - ALTURA_BUCLE);
     regla.style.width = `${bucle.largo * bucle.vueltas}px`;
-    // El cabezal recorre el bucle y, al llegar a loop_end, vuelve a loop_start
     const nodo = añadirAlMundo("div", "nivel-bucle__cabezal", "", inicio, nivel.suelo - ALTURA_BUCLE);
     cabezal = { nodo, inicio, largo: bucle.largo };
   }
 
-  // Un corchete de código que guarda un dato real, y el rótulo que lo muestra al cogerlo
   function crearColeccionables() {
     objetos = nivelApi.colocarColeccionables(nivel, nivelApi.DATOS);
     nodosObjeto = objetos.map((objeto) => añadirAlMundo("div", "nivel-objeto", "{ }", objeto.x, objeto.y));
@@ -522,7 +433,6 @@
     });
   }
 
-  // Captura como cartel, número, nombre y ficha corta. Devuelve el marco del cartel
   function crearEstacion(proyecto, indice, cartel) {
     const nodo = añadirAlMundo("section", "nivel-estacion", "", cartel.x, 0);
     const numero = `${dosCifras(indice + 1)} / ${dosCifras(proyectos.length)}`;
@@ -557,7 +467,6 @@
     return captura;
   }
 
-  // Contacto: la meta. Oculta hasta vencer al jefe
   function crearMeta() {
     metaFinal = añadirAlMundo("section", "nivel-meta", "", nivel.meta.x, 0);
     metaFinal.hidden = true;
@@ -568,18 +477,15 @@
     );
   }
 
-  // Puntos de enganche: un círculo de 24 px centrado en el ancla, se puede pulsar con el ratón
   function crearAnclas() {
     nodosAncla = nivel.anclas.map((ancla) => añadirAlMundo("div", "nivel-ancla", "o", ancla.x - 12, ancla.y - 12));
   }
 
-  // Jefe ASCII: el estado y las colisiones quedan en la lógica del nivel
   function crearJefe() {
     nodoJefe = añadirAlMundo("pre", "nivel-jefe", "╔═ BUG ═╗\n║  x_x  ║\n╚═══╦═══╝", nivel.jefe.x, nivel.jefe.y);
     vidaJefe = añadirAlMundo("p", "nivel-jefe__vida", "Escudo: gancho", nivel.jefe.x, nivel.jefe.y - 36);
   }
 
-  // Enemigos: valores que rompen programas, escritos en mono. Se colocan al pintar
   function crearEnemigos() {
     nodosEnemigo = nivel.enemigos.map((enemigo) => {
       const nodo = el("p", "nivel-enemigo", enemigo.texto);
@@ -597,15 +503,12 @@
     imagen.height = IMAGEN.lado;
     imagen.src = SPRITE.quieto;
     imagen.dataset.estado = "quieto";
-    // La máscara de Your Mask: caracteres sobre la cara, solo en su estación
     mascara = el("pre", "juego-jugador__mascara", "/‾‾‾‾‾\\\n| ◉ ◉ |\n \\___/");
     mascara.hidden = true;
     jugador.append(imagen, mascara);
     mundo.append(jugador);
   }
 
-  /* Versión pixelada de la cara para la zona del Pixelizador: se reduce a
-     16 x 16 en un canvas y se muestra con image-rendering: pixelated */
   function prepararSpritePixel() {
     const original = new Image();
     original.onload = () => {
@@ -619,9 +522,6 @@
     original.src = SPRITE.quieto;
   }
 
-  // ---------- Medidas de pantalla ----------
-
-  // El mundo se escala para que el nivel entero quepa en alto, y el suelo quede abajo
   function medir() {
     const alto = window.innerHeight;
     const escalaQueCabe = (alto * PANTALLA.altoOcupado) / ALTO_MUNDO;
@@ -630,12 +530,10 @@
     vista = window.innerWidth / escala;
   }
 
-  // ---------- Bucle ----------
-
   function fotograma(ahora) {
     idFotograma = 0;
     if (!activo || document.hidden) return;
-    const dt = Math.min((ahora - instanteAnterior) / 1000, DT_MAXIMO); // segundos desde el fotograma anterior
+    const dt = Math.min((ahora - instanteAnterior) / 1000, DT_MAXIMO);
     instanteAnterior = ahora;
     reloj += dt;
 
@@ -643,7 +541,7 @@
     const antes = moverMundo(entrada, dt);
     comprobarPeligros();
     golpe = Math.max(0, golpe - dt);
-    // Después de comprobarPeligros a propósito: reaparecer tras caer también cuenta como aterrizar
+    // After comprobarPeligros on purpose: respawning after a fall also counts as landing
     const acabaDeAterrizar = cuerpo.enSuelo && !antes.enSuelo;
     if (acabaDeAterrizar && antes.vy > CAIDA_QUE_APLASTA) aterrizaje = DURACION.aterrizaje;
     aterrizaje = Math.max(0, aterrizaje - dt);
@@ -666,8 +564,6 @@
     return { eje: derecha - izquierda, salto: pulsadas.salto, bajar: pulsadas.bajar };
   }
 
-  // Plataformas, personaje y plataformas que caen, en ese orden.
-  // Devuelve el cuerpo antes de moverse, para detectar el aterrizaje
   function moverMundo(entrada, dt) {
     cuerpo = nivelApi.moverPlataformas(nivel, reloj, cuerpo);
     const antes = cuerpo;
@@ -676,8 +572,6 @@
     return antes;
   }
 
-  // Caer por un hueco o tocar un enemigo devuelve al último punto de control.
-  // Los datos recogidos se conservan
   function comprobarPeligros() {
     if (cuerpo.y > nivel.suelo + CAIDA_MORTAL) {
       perder("Has caído");
@@ -709,11 +603,6 @@
     idFotograma = 0;
   }
 
-  // ---------- Gancho ----------
-
-  /* Pulsar J o Mayús (o hacer clic sobre un punto de enganche) lanza el gancho;
-     mientras se mantiene, se cuelga; al soltar, se sale con la velocidad que
-     se llevaba. Arriba y abajo recogen y sueltan cuerda */
   function moverCuerpo(entrada, dt) {
     const ganchoPulsado = pulsadas.gancho && !ganchoAntes;
     ganchoAntes = pulsadas.gancho;
@@ -731,7 +620,6 @@
     const ancla = fisica.buscarAncla(cuerpo, nivel.anclas, mirando, clic);
     if (ancla) {
       gancho = fisica.engancharse(cuerpo, ancla);
-      // Con el ratón no hay tecla que mantener: se cuelga hasta volver a hacer clic o saltar
       gancho.conRaton = Boolean(clic);
     }
     clic = null;
@@ -747,17 +635,13 @@
     gancho = null;
     clic = null;
     cuerpo = fisica.soltarGancho(cuerpo);
-    // Soltar con el salto pulsado da un pequeño impulso extra hacia arriba
     if (pulsadas.salto) cuerpo = { ...cuerpo, vy: Math.min(cuerpo.vy, 0) - IMPULSO_AL_SOLTAR, saltoAntes: true };
   }
 
-  // Clic con el ratón: se traduce a coordenadas del mundo y engancha en el punto más cercano
   function alClic(evento) {
     if (evento.button !== 0 || evento.target.closest("button, a, nav")) return;
     clic = { x: evento.clientX / escala + camara, y: (evento.clientY - desplazamientoY) / escala };
   }
-
-  // ---------- Perder y jefe ----------
 
   function perder(motivo) {
     const enTramoDelJefe = cuerpo.x >= nivel.jefe.inicio && cuerpo.x < nivel.jefe.fin;
@@ -790,7 +674,6 @@
     if (!ataque) return;
     const vidaAntes = jefe.vida;
     jefe = nivelApi.golpearJefe(jefe, ataque);
-    // golpearJefe devuelve el mismo jefe si el ataque no es el que toca
     if (jefe.vida === vidaAntes) return;
     actualizarJefe();
     if (jefe.vencido) anuncio.textContent = "Bug final resuelto. Contacto queda abierto.";
@@ -805,14 +688,11 @@
     return solapaEnX && solapaEnY;
   }
 
-  // Colgado del gancho es un ataque de gancho; subiendo con el salto pulsado, de salto
   function ataqueActual() {
     if (gancho) return "gancho";
     if (pulsadas.salto && cuerpo.vy < 0) return "salto";
     return null;
   }
-
-  // ---------- Coleccionables, estaciones y llegada ----------
 
   function recogerObjetos(dt) {
     const resultado = nivelApi.recoger(objetos, cuerpo);
@@ -838,7 +718,6 @@
   function actualizarSeccion(nueva) {
     if (nueva === seccion) return;
     seccion = nueva;
-    // Con movimiento reducido el tramo oscuro se queda claro
     capa.classList.toggle("nivel--oscuro", seccion === "oscuro" && !reducido.matches);
     if (seccion && !estacion) progreso.textContent = NOMBRE_SECCION[seccion];
   }
@@ -849,7 +728,7 @@
     capa.classList.toggle("nivel--pixel", escenario === "pixel");
     mascara.hidden = escenario !== "mascara";
     imagen.classList.toggle("is-pixel", escenario === "pixel" && Boolean(spritePixel));
-    // Vaciar el estado obliga a pintarSprite() a elegir otra vez la imagen
+    // Clearing the state forces pintarSprite() to pick the image again
     imagen.dataset.estado = "";
   }
 
@@ -889,8 +768,6 @@
     anuncio.textContent = "Has llegado al final del nivel. Los enlaces de contacto están disponibles; pulsa Tab para llegar a ellos.";
   }
 
-  // ---------- Pintar ----------
-
   function pintar() {
     pintarCamara();
     pintarSprite();
@@ -908,7 +785,6 @@
     pintarGesto();
   }
 
-  // El mundo entero se desplaza y escala; cada fondo, a su fracción de la cámara
   function pintarCamara() {
     mundo.style.transform = `translate3d(${-camara * escala}px, ${desplazamientoY}px, 0) scale(${escala})`;
     for (const fondo of fondos) {
@@ -916,7 +792,7 @@
     }
   }
 
-  // Solo cambia el src cuando cambia el estado, para no recargar la imagen cada fotograma
+  // Only change src when the state changes, so the image is not reloaded every frame
   function pintarSprite() {
     const estado = estadoDelSprite();
     if (imagen.dataset.estado === estado) return;
@@ -932,7 +808,6 @@
 
   function pintarCaidas() {
     for (const { plataforma, nodo } of caidas) {
-      // Al temblar, un desplazamiento de 2 px; con movimiento reducido, solo el cambio de color
       const tiembla = plataforma.cae.estado === "temblando" && !reducido.matches;
       const temblor = tiembla ? Math.sin(reloj * TEMBLOR.frecuencia) * TEMBLOR.amplitud : 0;
       situar(nodo, plataforma.x + temblor, plataforma.y);
@@ -947,14 +822,13 @@
     });
   }
 
-  // La luz va en coordenadas de pantalla: la capa de oscuridad no se mueve con el mundo
+  // The light is in screen coordinates: the darkness layer does not move with the world
   function pintarLuz() {
     const luzX = (cuerpo.x + cuerpo.ancho / 2 - camara) * escala;
     const luzY = (cuerpo.y + cuerpo.alto / 2) * escala + desplazamientoY;
     luz.style.transform = `translate3d(${luzX}px, ${luzY}px, 0)`;
   }
 
-  // La cuerda es una línea de 2 px girada desde el ancla hasta el centro del personaje
   function pintarGancho() {
     const alAlcance = fisica.buscarAncla(cuerpo, nivel.anclas, mirando);
     nodosAncla.forEach((nodo, i) => nodo.classList.toggle("is-alcance", !gancho && nivel.anclas[i] === alAlcance));
@@ -970,7 +844,6 @@
     cuerda.style.transform = `translate3d(${gancho.ancla.x}px, ${gancho.ancla.y}px, 0) rotate(${giro}rad)`;
   }
 
-  // Un poco de vida sin sprite de cuerpo: se inclina al correr y se aplasta al caer
   function pintarGesto() {
     let escalaX = 1;
     let escalaY = 1;
@@ -985,11 +858,8 @@
         escalaY = ESTIRADO.y;
       }
     }
-    // Multiplicar por mirando voltea el sprite al ir a la izquierda
     imagen.style.transform = `rotate(${giro}deg) scale(${escalaX * mirando}, ${escalaY})`;
   }
-
-  // ---------- Abrir el proyecto de la estación ----------
 
   function abrirEstacion() {
     const proyecto = proyectoDe(estacion);
@@ -998,7 +868,6 @@
       window.open(proyecto.destino.href, "_blank", "noopener");
       return;
     }
-    // Caso de estudio: se cierra el nivel y la web va hasta él
     cerrar();
     const objetivo = document.querySelector(proyecto.destino.href);
     if (!objetivo) return;
@@ -1009,8 +878,6 @@
       titulo.focus({ preventScroll: true });
     }
   }
-
-  // ---------- Teclado ----------
 
   function enCampo(evento) {
     const destino = evento.target;
@@ -1037,12 +904,12 @@
     }
     const accion = TECLAS[evento.code];
     if (!accion) return;
-    // Sin esto las flechas y el espacio harían scroll, y el espacio pulsaría el botón enfocado
+    // Without this, arrows and space would scroll the page and space would press the focused button
     evento.preventDefault();
     pulsadas[accion] = true;
   }
 
-  // Tab lleva a Contacto sin jugar: el nivel no puede ser un muro para quien usa el teclado
+  // Tab goes to Contacto without playing: the level must not trap keyboard users
   function saltarAlFinal() {
     if (!jefe.vencido) {
       jefe = { vida: 0, siguiente: null, vencido: true };
@@ -1060,7 +927,7 @@
     pulsadas[accion] = false;
   }
 
-  // Si la ventana pierde el foco, ninguna tecla debe quedarse pulsada
+  // If the window loses focus, no key may stay pressed
   function soltarTodo() {
     for (const accion of Object.keys(pulsadas)) pulsadas[accion] = false;
   }
@@ -1074,7 +941,6 @@
     }
   }
 
-  // La rueda sobre la capa no debe mover la web de debajo
   function bloquearRueda(evento) {
     evento.preventDefault();
   }
@@ -1083,9 +949,6 @@
     medir();
   }
 
-  // ---------- Abrir y cerrar ----------
-
-  // Coloca al personaje de pie sobre el suelo en x
   function aparecer(x = 70) {
     gancho = null;
     cuerpo = fisica.crearCuerpo({ x, y: nivel.suelo - CAJA.alto, ...CAJA });
@@ -1117,7 +980,6 @@
 
   function empezarPartida() {
     proyectos = leerProyectos();
-    // Semilla nueva en cada partida: el laberinto de RANDOMAZER nunca se repite
     const semilla = Math.floor(Math.random() * 1e9) + 1;
     nivel = nivelApi.construirNivel(proyectos, leerPalabras(), { semilla });
     reloj = 0;
@@ -1134,7 +996,7 @@
     mirando = 1;
   }
 
-  // La web de debajo queda fuera del foco y de los lectores de pantalla
+  // The page underneath leaves the focus order and the accessibility tree
   function bloquearWeb() {
     inertes = [...document.body.children].filter((nodo) => nodo !== capa && nodo !== anuncio && !nodo.inert);
     for (const nodo of inertes) nodo.inert = true;
@@ -1148,12 +1010,11 @@
     window.addEventListener("blur", soltarTodo);
     window.addEventListener("resize", alRedimensionar);
     document.addEventListener("visibilitychange", alCambiarVisibilidad);
-    // passive: false, o el navegador ignora el preventDefault de la rueda
+    // passive: false, or the browser ignores preventDefault on wheel
     capa.addEventListener("wheel", bloquearRueda, { passive: false });
     capa.addEventListener("pointerdown", alClic);
   }
 
-  // Deshace todo lo que hizo abrir(): sin nodos, sin clases y sin escuchas sueltas
   function cerrar() {
     if (!activo) return;
     activo = false;
@@ -1166,7 +1027,6 @@
     anuncio.textContent = "Modo juego cerrado.";
   }
 
-  // Las escuchas de la capa se van con ella al borrarla
   function dejarDeEscuchar() {
     window.removeEventListener("keydown", alPulsar);
     window.removeEventListener("keyup", alSoltar);
@@ -1175,7 +1035,6 @@
     document.removeEventListener("visibilitychange", alCambiarVisibilidad);
   }
 
-  // Suelta las referencias a los nodos y al nivel para que se puedan liberar
   function olvidarPartida() {
     gancho = clic = null;
     nivel = cuerpo = estacion = escenario = seccion = jefe = null;
@@ -1206,7 +1065,7 @@
     else abrir();
   });
 
-  // Solo para las pruebas automáticas (?depurar-juego): colocar al personaje y leer el estado
+  // Test hook only (?depurar-juego): place the player and read the state
   if (new URLSearchParams(location.search).has("depurar-juego")) {
     window.__juego = {
       ir(x, y) {
@@ -1216,6 +1075,5 @@
     };
   }
 
-  // El botón empieza oculto en el HTML: sin JavaScript no hay un control que no hace nada
   boton.hidden = false;
 })();

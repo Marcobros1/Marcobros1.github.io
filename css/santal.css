@@ -1,20 +1,8 @@
-/* ============================================
-   Santal: escenas de scroll.
-   Cada .escena es un contenedor alto; su .escena__capa es sticky y
-   ocupa una pantalla, así que se queda quieta mientras dura la escena.
-   js/santal.js publica --p (0 a 1) en la escena; aquí solo se usan
-   transform y opacity, que no cambian la maquetación ni empujan nada.
-   Sin la clase santal-escenas (sin JS o con movimiento reducido)
-   todo queda en su estado normal.
-   ============================================ */
-
-/* ---------- Estructura común (solo escritorio: en móvil no hay escenas fijas) ---------- */
 @media (min-width: 961px) {
   .santal-escenas .escena {
     position: relative;
   }
 
-  /* La capa se pega bajo la cabecera de navegación (72 px) y ocupa el resto de la pantalla */
   .santal-escenas .escena__capa {
     position: sticky;
     top: 72px;
@@ -23,8 +11,6 @@
   }
 }
 
-/* ---------- Escena del hero ---------- */
-/* Dura dos pantallas: una en la que se ve el hero y otra en la que se aleja */
 @media (min-width: 961px) {
   .santal-escenas .escena--hero {
     height: 200vh;
@@ -36,13 +22,12 @@
     align-items: center;
   }
 
-  /* La perspectiva va en el padre directo del titular: solo afecta a sus hijos inmediatos */
+  /* perspective only affects direct children, so it goes on the headline's parent */
   .santal-escenas .escena--hero .hero > .container {
     width: 100%;
     perspective: 1200px;
   }
 
-  /* El titular retrocede en profundidad y se desvanece en la segunda mitad del recorrido */
   .santal-escenas .escena--hero .hero__texto {
     transform-origin: 30% 50%;
     transform:
@@ -52,18 +37,14 @@
     will-change: transform, opacity;
   }
 
-  /* El campo y el retrato se van con el titular: antes seguían enteros sobre el hero ya vacío */
   .santal-escenas .escena--hero .campo,
   .santal-escenas .escena--hero .retrato-ascii {
     opacity: calc(1 - max(0, var(--p, 0) - 0.35) * 1.8);
   }
 }
 
-/* ---------- Capítulo: tarjetas que entran escalonadas al bajar ---------- */
-/* --p va de 0 (el capítulo asoma por abajo) a 1 (sale por arriba) */
 @media (min-width: 961px) {
-  /* Las tarjetas entran escalonadas en el primer tercio del recorrido.
-     Sin transición: la entrada de cobalt.js (600 ms) haría que siguieran al scroll con retraso */
+  /* No transition: the 600 ms entrance from cobalt.js would make the cards lag behind the scroll */
   .santal-escenas .capitulo .project {
     --entrada: clamp(0, (var(--p, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
     opacity: var(--entrada);
@@ -77,20 +58,10 @@
 }
 
 
-/* ---------- Página larga: enlace de la sección visible ---------- */
-/* js/santal.js marca la sección activa con aria-current="true" (no es otra página, es una parte de esta).
-   Mismo aspecto que el enlace de página actual de cobalt.css */
 .nav__link[aria-current="true"] {
   color: var(--color-ink);
   border-bottom-color: var(--color-accent);
 }
-
-/* ---------- Página larga: se oscurece por secciones ---------- */
-/* Cuatro tonos: Inicio (papel), Biografía (azul claro), Portfolio (azul oscuro), Contacto (azul noche).
-   El tono es de toda la pantalla: cuando una sección pasa bajo la cabecera, js/santal.js marca
-   body[data-tono] y se sustituyen las variables de color de Cobalt en :root, así todo lo que pinta
-   Cobalt (tarjetas, etiquetas, botones, formulario) sigue el tono sin tocar cobalt.css.
-   Contraste comprobado en cada tono: texto 4,5:1 como mínimo y bordes de campo 3:1. */
 
 .tono--inicio {
   --santal-fondo: oklch(98.6% 0.005 250);
@@ -151,16 +122,13 @@
   --santal-campo: oklch(52% 0.04 258);
 }
 
-/* Las sombras de tecla de Cobalt se calculan en :root con los colores de papel: se repiten
-   aquí para que lean el tono actual, y con una sombra que también funciona en oscuro */
+/* Cobalt computes key shadows in :root from paper colours, so they are redeclared to read the current tone */
 :root:has(body[data-tono]) {
   --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.12);
   --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
 }
 
-/* Fundido entre tonos: el tono es de toda la pantalla, no de cada sección. js/santal.js cambia
-   body[data-tono] al cruzar a otra sección y los colores pasan al nuevo en 500 ms. Registrar las
-   variables como <color> es lo que permite animarlas; sin registrar, cambiarían de golpe */
+/* Registering the variables as <color> is what lets them animate; unregistered, they would switch instantly */
 @property --color-paper { syntax: "<color>"; inherits: true; initial-value: oklch(98.6% 0.005 250); }
 @property --color-paper-2 { syntax: "<color>"; inherits: true; initial-value: oklch(96.2% 0.008 252); }
 @property --color-ink { syntax: "<color>"; inherits: true; initial-value: oklch(21% 0.028 262); }
@@ -193,7 +161,6 @@
   }
 }
 
-/* El fondo lo pinta el <html> con el tono actual, así no hay franjas fijas en la página */
 html {
   background: var(--color-paper);
 }
@@ -205,25 +172,18 @@ html {
   padding-top: var(--section-gap-s);
 }
 
-/* Código de fondo: Cobalt lo pinta con la tinta de papel al 7 %. Sobre los tonos oscuros esa tinta
-   casi no se distingue del fondo, así que sigue el tono de la sección bajo la cabecera
-   (body[data-tono]): tinta oscura sobre los claros y tinta clara sobre los oscuros */
 body[data-tono="portfolio"] .codigo-fondo__fila,
 body[data-tono="contacto"] .codigo-fondo__fila {
   color: oklch(96% 0.01 250);
   opacity: 0.09;
 }
 
-/* Campos del formulario: --color-rule-2 no llega a 3:1 en todos los tonos */
+/* --color-rule-2 does not reach 3:1 on every tone */
 .tono--contacto .form__input,
 .tono--contacto .form__textarea {
   border-color: var(--santal-campo);
 }
 
-/* El halo de lectura de Cobalt usa el color de papel: con las variables de la sección ya sigue su tono */
-
-/* ---------- Elementos fijos: siguen el tono de la sección que pasa bajo la cabecera ---------- */
-/* Leen las mismas variables de :root, así que se funden a la vez que el resto */
 .tono-fijo.site-header {
   background: var(--color-paper);
   border-bottom-color: var(--color-rule);
@@ -239,7 +199,6 @@ body[data-tono="contacto"] .codigo-fondo__fila {
   color: var(--color-ink);
 }
 
-/* El pie sigue al azul noche de Contacto en vez del grafito fijo de Cobalt */
 .site-footer.tono--pie {
   --color-paper: #070b16;
   background: #070b16;
@@ -250,9 +209,7 @@ body[data-tono="contacto"] .codigo-fondo__fila {
   color: oklch(72% 0.03 256);
 }
 
-/* El lienzo de detrás sigue al tono de la sección bajo la cabecera, así el rebote del scroll al
-   final no enseña papel claro. Se pinta en el <html> y el <body> queda transparente: si el <body>
-   tuviera fondo propio, taparía el código de fondo (js/codigo-fondo.js), que va con z-index: -1 */
+/* The <body> stays transparent: its own background would cover the background code at z-index: -1 */
 html:has(.site-footer.tono--pie) {
   background: var(--color-paper);
 }
@@ -261,9 +218,7 @@ html:has(.site-footer.tono--pie) body {
   background: transparent;
 }
 
-/* ---------- Formulario de contacto (js/contacto.js) ---------- */
-/* Cobalt muestra los errores con :user-invalid, que no se aplica con novalidate.
-   js/contacto.js marca los campos con aria-invalid: se muestran igual */
+/* :user-invalid does not apply with novalidate, so js/contacto.js sets aria-invalid instead */
 .form__field:has([aria-invalid="true"]) .form__error,
 .form__row:has(> [aria-invalid="true"]) .form__error {
   display: block;
@@ -278,7 +233,6 @@ html:has(.site-footer.tono--pie) body {
   color: var(--color-error);
 }
 
-/* Trampa para bots: fuera de la vista y de la tabulación, sin estilos en línea */
 .form__trampa {
   position: absolute;
   left: -9999px;

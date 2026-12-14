@@ -1,19 +1,7 @@
-/* ============================================
-   La web como menú de un juego.
-   - Selección de nivel en la portada, con CONTINUAR al último proyecto visto.
-   - Portfolio como selección de proyecto: lista, captura grande y ficha.
-   - Fichas de estadísticas en las tarjetas, construidas desde sus data-ficha-*.
-   - Ficha de desarrollador en Biografía, desde el JSON de #datos-jugador.
-   - Sonido sintetizado con Web Audio, apagado hasta que se activa en la pausa (Escape).
-   Las funciones puras se exportan para los tests (tests/menu-juego*.test.mjs).
-   ============================================ */
 (() => {
   "use strict";
 
-  // ---------- Lógica pura ----------
-
-  // Siguiente índice visible en la dirección dada (1 abajo, -1 arriba).
-  // Con actual -1 empieza por el primero (o el último, si sube). Sin visibles, -1
+  // Starting at -1 picks the first (or the last when going up). Returns -1 when nothing is visible
   function moverCursor(actual, direccion, visibles, opciones) {
     const ciclico = !opciones || opciones.ciclico !== false;
     const total = visibles.length;
@@ -31,7 +19,6 @@
     return actual;
   }
 
-  // Campos de la ficha en orden fijo. Lo que no tenga un valor real no aparece
   const CAMPOS = [
     ["motor", "Motor"],
     ["stack", "Stack"],
@@ -50,7 +37,6 @@
     return ficha;
   }
 
-  // Lo que muestra el panel de la selección para el proyecto i (índice ajustado a la lista)
   function vistaSeleccion(proyectos, i) {
     if (!proyectos || !proyectos.length) return null;
     const indice = Math.min(Math.max(i, 0), proyectos.length - 1);
@@ -68,16 +54,13 @@
     };
   }
 
-  // The panel only plays a project's video once the person picks it. On page load it
-  // shows the still image: the Your Mask video weighs 27 MB and playing it there made
-  // every visit download it (caught by the browser tests on 10/12/2026)
+  // Play a project's video only once the person picks it: the 27 MB Your Mask video would download on every visit
   function debeReproducirVideo(vista, { eligioLaPersona, movimientoReducido }) {
     if (!vista.video) return false;
     if (movimientoReducido) return false;
     return eligioLaPersona;
   }
 
-  // Atributos de la ficha de desarrollador en orden fijo. Cada uno es una lista de valores
   const ATRIBUTOS = [
     ["perfil", "Perfil"],
     ["estudios", "Estudios"],
@@ -100,8 +83,7 @@
     return ficha;
   }
 
-  // Escape solo abre la pausa cuando no tiene otra tarea: cerrar la caja del
-  // compañero, salir de un campo o de la pantalla completa van antes
+  // Escape opens the pause only when it has nothing else to do: closing the bubble, a field or fullscreen come first
   function decidirEscape(estado) {
     const e = estado || {};
     if (e.cajaAbierta || e.enCampo || e.pantallaCompleta) return "ninguna";
@@ -110,8 +92,7 @@
 
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
-  // Avanza el código Konami con una tecla. Una tecla equivocada no tira todo el
-  // avance: se queda con el prefijo más largo que siga valiendo (↑↑↑ sigue en ↑↑)
+  // A wrong key does not reset the sequence: keep the longest prefix that still matches
   function avanzarKonami(progreso, tecla) {
     const t = typeof tecla === "string" && tecla.length === 1 ? tecla.toLowerCase() : tecla;
     const tecleado = [...KONAMI.slice(0, progreso), t];
@@ -125,8 +106,6 @@
     return { progreso: 0, completo: false };
   }
 
-  // Partida guardada: una sola clave con el id del último proyecto visto. Si el
-  // almacenamiento falla (modo privado, cuota), la web sigue igual
   const CLAVE_PARTIDA = "menu-juego-partida";
 
   function leerPartida(almacen, idsValidos) {
@@ -148,7 +127,6 @@
     }
   }
 
-  // Los logros nombran su proyecto entre paréntesis: "Nota 10 en el TFG (Your Mask)"
   const normalizar = (texto) => texto.replace(/[\u2018\u2019]/g, "'").trim().toLowerCase();
 
   function logroDeProyecto(logros, titulo) {
@@ -160,14 +138,12 @@
     return null;
   }
 
-  // El aviso de un logro sale una vez por sesión: vistos guarda los proyectos ya avisados
   function siguienteAvisoLogro(vistos, id, logro) {
     const lista = Array.isArray(vistos) ? vistos : [];
     if (!logro || lista.includes(id)) return { mostrar: false, vistos: lista };
     return { mostrar: true, vistos: [...lista, id] };
   }
 
-  // Mapa del mundo: un nivel por lugar, en el orden en que se llegó a cada uno
   function construirMapa(hitos) {
     if (!Array.isArray(hitos)) return [];
     const lugares = new Map();
@@ -184,8 +160,6 @@
       .map((n, i) => ({ nivel: i + 1, lugar: n.lugar, hitos: n.hitos.map(({ texto, fechas }) => ({ texto, fechas })) }));
   }
 
-  // Nivel completado: devuelve el nivel actual y la sección siguiente, o null si
-  // no hay siguiente sección, no se encuentra la sección o no hay secciones
   function nivelCompletado(id, secciones) {
     if (!Array.isArray(secciones) || secciones.length === 0) return null;
     const seccion = secciones.find((s) => s.id === id);
@@ -197,8 +171,6 @@
     };
   }
 
-  // La frase del compañero es la primera frase del texto de la tarjeta, recortada por
-  // una palabra entera si no cabe en el bocadillo
   function fraseDeProyecto(texto, maximo) {
     if (!texto) return "";
     const limpio = texto.replace(/\s+/g, " ").trim();
@@ -220,8 +192,7 @@
   }
   if (typeof document === "undefined") return;
 
-  // ---------- Sonido (Web Audio, sin ficheros) ----------
-  // El contexto se crea al activar el botón, que ya es un gesto del usuario
+  // The AudioContext is created on the button click, which is already a user gesture
   let audio = null;
   let sonidoActivo = false;
 
@@ -251,13 +222,8 @@
     if (sonidoActivo && audio) sonidos[nombre]();
   }
 
-  // ---------- Selección de nivel en la portada ----------
-  // Con JavaScript, la lista de niveles sustituye a los dos botones de la portada y se
-  // recorre con las flechas y el cursor ▶. Sin JavaScript se ven los botones de siempre
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Opción CONTINUAR: último proyecto visto, guardado en una sola clave de localStorage.
-  // The project's name comes from the project index: the menu only links to sections
   function crearContinuar() {
     const nombresIndice = [...document.querySelectorAll(".indice__nombre")];
     const idsIndice = nombresIndice.map((a) => a.getAttribute("href").slice(1));
@@ -297,7 +263,6 @@
     document.documentElement.classList.add("seleccion-de-nivel");
     menu.hidden = false;
 
-    // Flechas arriba y abajo con el cursor ▶; Enter sigue el enlace
     menu.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -313,7 +278,6 @@
     });
   }
 
-  // ---------- Ficha de desarrollador ----------
   function iniciarJugador() {
     const hueco = document.getElementById("ficha-jugador");
     const fuente = document.getElementById("datos-jugador");
@@ -349,7 +313,6 @@
     lista.className = "jugador__atributos";
     for (const [etiqueta, valores] of ficha) {
       const fila = document.createElement("div");
-      // Lenguajes y herramientas son el inventario: casillas en rejilla
       const inventario = etiqueta === "Lenguajes" || etiqueta === "Herramientas";
       fila.className = `jugador__fila jugador__fila--${etiqueta === "Logros" ? "logros" : inventario ? "inventario" : "lista"}`;
       const dt = document.createElement("dt");
@@ -369,7 +332,6 @@
     hueco.hidden = false;
   }
 
-  // ---------- Fichas de estadísticas ----------
   function iniciarFichas() {
     for (const tarjeta of document.querySelectorAll(".project[data-ficha-dato], .project[data-ficha-motor], .project[data-ficha-stack]")) {
       const filas = construirFicha({
@@ -398,10 +360,6 @@
     }
   }
 
-  // ---------- Portfolio: pantalla de selección de proyecto ----------
-  // La lista a un lado y, al otro, la captura grande y la ficha del proyecto marcado.
-  // Las flechas, el ratón, el foco y el toque cambian la selección; Enter o el clic abren
-  // el proyecto. La ficha sale de los data-ficha-* del propio proyecto.
   function leerProyectos(filas) {
     return filas.map((fila) => {
       const enlace = fila.querySelector(".indice__nombre");
@@ -436,7 +394,6 @@
     const filas = [...lista.querySelectorAll(".indice__fila")];
     const enlaces = filas.map((fila) => fila.querySelector(".indice__nombre"));
     const proyectos = leerProyectos(filas);
-    // Logros del jugador (de #datos-jugador): para el aviso al llegar a un proyecto
     let logros = [];
     try {
       const fuente = document.getElementById("datos-jugador");
@@ -456,8 +413,7 @@
 
     let actual = -1;
 
-    // Panel: captura (o vídeo) y ficha. Repite lo que ya está en la página, así que
-    // solo el nombre del proyecto se anuncia, en una región viva
+    // Only the project name is announced, in a live region: the rest repeats what is on the page
     const panel = crear("div", "seleccion__panel");
     const medio = crear("div", "seleccion__medio");
     const img = crear("img");
@@ -526,15 +482,10 @@
       filas[actual].classList.add("is-seleccionada");
       pintar(v, eligioLaPersona);
       if (conSonido) sonar("cursor");
-      // Partida guardada: recuerda el último proyecto visto, en una sola clave. The
-      // automatic first selection on page load is not a visit: it would offer
-      // CONTINUAR to everyone on their second visit
+      // The automatic first selection is not a visit: saving it would offer CONTINUAR to everyone on their second visit
       if (eligioLaPersona) guardarPartida(localStorage, proyectos[actual].id);
-      // El compañero comenta el proyecto elegido (frase del texto de la tarjeta).
-      // js/cobalt.js recibe guia:decir y abre la caja si no está protegiendo el panel.
       const frase = fraseDeProyecto(v.desc);
       if (frase) document.dispatchEvent(new CustomEvent("guia:decir", { detail: { texto: frase } }));
-      // Aviso de logro la primera vez que se llega a un proyecto con logro, una vez por sesión
       const logro = logroDeProyecto(logros, v.titulo);
       const estadoAviso = siguienteAvisoLogro(vistosLogros, v.id, logro);
       vistosLogros.length = 0;
@@ -565,8 +516,7 @@
       });
     });
 
-    // En táctil con dos columnas, el primer toque elige y el segundo abre. En una sola
-    // columna (móvil) el panel queda arriba, así que el toque abre directamente
+    // Two-column touch layout: the first tap selects, the second opens. In one column the panel is above, so a tap opens
     const unaColumna = window.matchMedia("(max-width: 960px)");
     enlaces.forEach((enlace, i) => {
       enlace.addEventListener("click", (e) => {
@@ -583,10 +533,7 @@
     seleccionar(0, false, false);
   }
 
-  // ---------- El compañero no tapa la selección ni la ficha ----------
-  // Mientras el panel de la selección o la ficha de jugador ocupan buena parte de la
-  // pantalla, js/cobalt.js no abre la caja sola y cierra la que hubiera abierta. Se
-  // eligió esto y no moverla: en una pantalla de 390 px no hay otro sitio libre
+  // While the panel or the player card fills the screen the bubble stays closed: on 390 px there is nowhere else to put it
   function iniciarProteccion() {
     const zonas = [document.querySelector(".seleccion__panel"), document.getElementById("ficha-jugador")]
       .filter((z) => z && !z.hidden);
@@ -606,8 +553,6 @@
     zonas.forEach((z) => observador.observe(z));
   }
 
-  // Nivel completado: al terminar de leer una sección, muestra una franja con el
-  // nivel y el enlace a la siguiente. Sin JavaScript no hay franja: no estorba.
   function iniciarNivelCompletado() {
     const secciones = [...document.querySelectorAll(".seccion[data-siguiente]")];
     if (!secciones.length) return;
@@ -658,12 +603,10 @@
     iniciarNivelCompletado();
   }
 
-  // Código Konami: ↑↑↓↓←→←→BA. No bloquea el scroll ni las flechas de la selección.
   function iniciarKonami() {
     let progreso = 0;
     document.addEventListener("keydown", (e) => {
       const activo = document.activeElement;
-      // Sin foco en campo, selección ni menú: las flechas siguen su uso normal
       if (activo && activo !== document.body && activo !== document.documentElement) return;
       const resultado = avanzarKonami(progreso, e.key);
       progreso = resultado.progreso;
@@ -686,8 +629,6 @@
     return elemento && (elemento.tagName === "INPUT" || elemento.tagName === "TEXTAREA" || elemento.tagName === "SELECT");
   }
 
-  // Pausa con Escape: solo se abre cuando Escape no tiene otra tarea
-  // (cerrar la caja del compañero, salir de un campo o de pantalla completa van primero).
   function iniciarPausa() {
     const pausa = document.createElement("div");
     pausa.id = "pausa";
@@ -758,9 +699,6 @@
     });
   }
 
-  // Mapa del mundo: niveles unidos por una línea, desde los datos de AGENTS.md.
-  // Sin JavaScript el HTML ya es una lista de lugares y hitos; con JavaScript se
-  // numera cada nivel y se añade el punto sobre la línea.
   function iniciarMapa() {
     const fuente = document.getElementById("datos-mapa");
     const contenedor = document.getElementById("mapa");

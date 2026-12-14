@@ -1,12 +1,3 @@
-/* Hallmark · shape: Cobalt, sitio de cuatro páginas · genre: modern-minimal · theme: cobalt (dealt 2/3) · job: hire · idea: "Software que se puede mantener, con el código a la vista" · vibe: "técnico, preciso, sin adornos"
- * paper: oklch(98.6% 0.005 250) · accent: oklch(52% 0.19 258) · display: Familjen Grotesk · body: IBM Plex Sans · hero: titular, frase y dos teclas, con la tarjeta de presentación al lado · nav: marca a la izquierda, cuatro enlaces · footer: copyright en grafito · imagery: fotos y emblemas reales de los proyectos · signature: campo de puntos de fondo y paneles con dos esquinas cortadas
- * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: pendiente de render en móvil */
-
-/* ============================================
-   Base
-   ============================================ */
-
 html {
   scroll-padding-top: 96px;
   overflow-x: clip;
@@ -52,10 +43,6 @@ body {
   top: var(--space-md);
 }
 
-/* ============================================
-   Cabecera y navegación
-   ============================================ */
-
 .site-header {
   position: sticky;
   top: 0;
@@ -86,9 +73,7 @@ body {
   min-height: 44px;
 }
 
-/* Se muestra a 34 px desde un original de 256: al reducir tanto, el modo
-   pixelado descarta píxeles y borra las líneas finas de los ojos. Aquí se deja
-   el suavizado del navegador, que promedia y los conserva */
+/* Shown at 34 px from a 256 px source: pixelated rendering drops the thin eye lines, smoothing keeps them */
 .brand__mark {
   width: 34px;
   height: 34px;
@@ -128,10 +113,6 @@ body {
   border-bottom-color: var(--color-accent);
 }
 
-/* ============================================
-   Teclas y paneles (componentes de Cobalt)
-   ============================================ */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -161,7 +142,6 @@ body {
   box-shadow: var(--shadow-key-press);
 }
 
-/* Secundaria: tecla sin relieve, pero opaca, para que el campo ASCII no se vea a través */
 .btn--quiet {
   background: var(--color-paper);
   border-color: var(--color-rule-2);
@@ -196,17 +176,12 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ============================================
-   Portada: hero
-   ============================================ */
-
 .hero {
   position: relative;
   padding-block: var(--space-3xl) var(--section-gap-s);
   overflow: hidden;
 }
 
-/* Campo de puntos detrás del texto: la rejilla de celda de Cobalt, sin script */
 .hero::before {
   content: "";
   position: absolute;
@@ -251,23 +226,16 @@ textarea:focus-visible {
   margin-top: var(--space-xl);
 }
 
-/* Hueco donde el acompañante se coloca en grande mientras el hero está a la
-   vista. Solo reserva el sitio: el retrato es el mismo elemento fijo de
-   .guia, que js/cobalt.js mueve encima de este hueco */
+/* Placeholder only: js/cobalt.js moves the fixed .guia portrait over this gap */
 .hero__escenario {
   justify-self: center;
   width: min(100%, 300px);
   aspect-ratio: 1;
 }
 
-/* Sin JavaScript no hay acompañante, así que el hueco no ocupa sitio */
 html:not(.js) .hero__escenario {
   display: none;
 }
-
-/* ============================================
-   Páginas interiores: cabecera de página y secciones
-   ============================================ */
 
 .page {
   padding-block: var(--space-3xl) var(--section-gap-s);
@@ -313,10 +281,6 @@ html:not(.js) .hero__escenario {
   margin: 0;
 }
 
-/* ============================================
-   Lista de proyectos (tarjetas cortadas)
-   ============================================ */
-
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -356,7 +320,6 @@ html:not(.js) .hero__escenario {
   height: auto;
 }
 
-/* Con portada real, la imagen llena el marco de borde a borde a 16:9 */
 .project__media--portada {
   min-height: 0;
   padding: 0;
@@ -384,7 +347,6 @@ html:not(.js) .hero__escenario {
   transform: scale(1.03);
 }
 
-/* Sprite del Pixelizador: entero y nítido sobre una rejilla de píxel, no recortado como una captura */
 .project__media--sprite {
   background-color: var(--color-graphite);
   background-image:
@@ -472,7 +434,6 @@ html:not(.js) .hero__escenario {
   text-decoration-color: var(--color-accent);
 }
 
-/* Varios enlaces seguidos: solo el primero empuja hacia el fondo de la tarjeta */
 .project__link + .project__link {
   margin-top: calc(-1 * var(--space-sm));
 }
@@ -482,10 +443,6 @@ html:not(.js) .hero__escenario {
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
-
-/* ============================================
-   Biografía: foto, texto y listas de trayectoria
-   ============================================ */
 
 .bio {
   display: grid;
@@ -567,8 +524,7 @@ html:not(.js) .hero__escenario {
   color: var(--color-ink);
 }
 
-/* Certificaciones: el título es el enlace a la credencial verificable */
-/* El relleno vertical da 44 px de zona táctil sin mover el texto */
+/* Vertical padding gives a 44 px tap target without moving the text */
 .cert__enlace {
   display: inline-block;
   padding-block: var(--space-sm);
@@ -606,10 +562,6 @@ html:not(.js) .hero__escenario {
 .bio__skills h3:first-child {
   margin-top: 0;
 }
-
-/* ============================================
-   Contacto
-   ============================================ */
 
 .contact {
   display: grid;
@@ -681,7 +633,6 @@ html:not(.js) .hero__escenario {
   justify-self: start;
 }
 
-/* El aviso de cada campo solo aparece cuando el usuario ya lo ha tocado y es inválido */
 .form__error {
   display: none;
   margin: 0;
@@ -703,7 +654,6 @@ html:not(.js) .hero__escenario {
   padding: var(--space-xl);
 }
 
-/* Texto y botones a la izquierda, retrato a la derecha a lo alto de la tarjeta */
 .contact__info {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -740,8 +690,6 @@ html:not(.js) .hero__escenario {
   color: var(--color-ink);
 }
 
-/* Redes: teclas cuadradas que flotan desfasadas y saltan al pasar el ratón,
-   las mismas dos animaciones que tenía el tema Persona */
 .social {
   display: flex;
   flex-wrap: wrap;
@@ -814,10 +762,6 @@ html:not(.js) .hero__escenario {
   }
 }
 
-/* ============================================
-   Pie de página en grafito: la única banda oscura
-   ============================================ */
-
 .site-footer {
   background: var(--color-graphite);
   color: var(--color-graphite-ink);
@@ -833,10 +777,6 @@ html:not(.js) .hero__escenario {
   color: var(--color-graphite-muted);
 }
 
-/* ============================================
-   Animaciones (js/cobalt.js)
-   ============================================ */
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -849,8 +789,7 @@ html:not(.js) .hero__escenario {
   border: 0;
 }
 
-/* Titular que se descifra: la copia invisible fija el tamaño y el revuelto va
-   superpuesto, recortado a esa misma caja, para no mover nada de la página */
+/* The invisible copy fixes the size; the scramble sits on top, clipped to it, so the page never shifts */
 .descifrar {
   position: relative;
 }
@@ -865,7 +804,6 @@ html:not(.js) .hero__escenario {
   overflow: hidden;
 }
 
-/* Campo ASCII: sustituye a la rejilla de puntos cuando hay JavaScript */
 .campo {
   position: absolute;
   inset: 0;
@@ -878,7 +816,6 @@ html:not(.js) .hero__escenario {
   display: none;
 }
 
-/* Índice de proyectos: lista con año y tipo, vista previa con ratón */
 .indice {
   margin: 0;
   padding: 0;
@@ -957,7 +894,6 @@ html:not(.js) .hero__escenario {
   image-rendering: pixelated;
 }
 
-/* La captura en caracteres que se disuelve encima de la imagen (js/cobalt.js) */
 .indice__velo {
   position: absolute;
   inset: 0;
@@ -965,7 +901,6 @@ html:not(.js) .hero__escenario {
   height: 100%;
 }
 
-/* Entradas al hacer scroll: solo lo que empieza fuera de pantalla */
 .js .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -978,8 +913,6 @@ html:not(.js) .hero__escenario {
   transition-delay: calc(var(--i, 0) * 50ms);
 }
 
-/* Acompañante: la cara en la esquina y una caja de diálogo que se abre sobre ella.
-   Sin JavaScript no aparece: solo se muestra cuando el script le pone is-lista */
 .guia {
   display: none;
 }
@@ -1023,7 +956,6 @@ html:not(.js) .hero__escenario {
   display: none;
 }
 
-/* Pico del bocadillo, apuntando a la cara */
 .guia__caja::after {
   content: "";
   position: absolute;
@@ -1129,10 +1061,7 @@ html:not(.js) .hero__escenario {
   border-color: var(--color-accent-edge);
 }
 
-/* En el escenario del hero: el retrato en grande sobre .hero__escenario, con el
-   bocadillo debajo. Va en posición absoluta, así se desplaza con la página, y
-   js/cobalt.js le da la posición y el tamaño del hueco (--esc-x, --esc-y, --esc-w).
-   Al salir el hero de la vista, el script lo devuelve a la esquina con un salto */
+/* Absolute, so it scrolls with the page; js/cobalt.js sets --esc-x, --esc-y and --esc-w from the gap */
 .guia.is-lista.en-escenario {
   position: absolute;
   left: var(--esc-x);
@@ -1154,15 +1083,13 @@ html:not(.js) .hero__escenario {
   border-bottom-width: 4px;
 }
 
-/* El bocadillo puede ser más ancho que el retrato: se centra bajo él y, en
-   móvil, su ancho lo limita --esc-caja, que el script calcula sin la barra de scroll */
+/* --esc-caja is computed without the scrollbar, so the bubble never overflows on mobile */
 .guia.en-escenario .guia__caja {
   flex-shrink: 0;
   width: var(--esc-caja, 380px);
   translate: var(--esc-desvio, 0px) 0;
 }
 
-/* El pico del bocadillo apunta hacia arriba, al retrato */
 .guia.en-escenario .guia__caja::after {
   right: auto;
   bottom: auto;
@@ -1178,7 +1105,6 @@ html:not(.js) .hero__escenario {
   }
 }
 
-/* Transiciones entre páginas: la cabecera y el pie se quedan, el contenido se cruza */
 @view-transition {
   navigation: auto;
 }
@@ -1212,10 +1138,6 @@ html:not(.js) .hero__escenario {
     transform: translateY(16px);
   }
 }
-
-/* ============================================
-   Ajustes de tamaño
-   ============================================ */
 
 @media (max-width: 960px) {
   .hero .container,
@@ -1255,8 +1177,6 @@ html:not(.js) .hero__escenario {
   .guia__acciones {
     margin-top: var(--space-xs);
   }
-  /* En móvil el retrato va encima del texto: al lado dejaba una columna tan
-     estrecha que partía el email y apilaba los iconos de redes */
   .contact__info {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1294,7 +1214,7 @@ html:not(.js) .hero__escenario {
     grid-row: 2;
     font-size: var(--text-sm);
   }
-  /* Sin columna fija, el dato ocupaba la 1 y empujaba el nombre a la derecha */
+  /* Without an explicit column, auto-placement put the value in column 1 and pushed the name right */
   .indice__nombre {
     grid-column: 1;
     grid-row: 1;
@@ -1342,8 +1262,6 @@ html:not(.js) .hero__escenario {
   }
 }
 
-/* Halo de lectura: el texto lleva un resplandor del color de la página. El código
-   de fondo se desvanece alrededor de cada letra en vez de cortarse en un borde */
 .hero h1,
 .hero__sub,
 .page-head__title,
@@ -1363,11 +1281,6 @@ html:not(.js) .hero__escenario {
   text-shadow: 0 0 3px var(--color-paper), 0 0 8px var(--color-paper);
 }
 
-/* ============================================================
-   Código de fondo (js/codigo-fondo.js)
-   Líneas de código real que cruzan la página, detrás de todo y muy tenues.
-   Ni clics ni selección: es decoración, no contenido.
-   ============================================================ */
 .codigo-fondo {
   position: fixed;
   inset: 0;
@@ -1391,10 +1304,6 @@ html:not(.js) .hero__escenario {
   will-change: transform;
 }
 
-/* ============================================================
-   Código en vivo (pages/portfolio.html + js/codigo-en-vivo.js)
-   Ventana de terminal con fragmentos leídos de los repos públicos.
-   ============================================================ */
 .codigo {
   margin: 0;
 }
@@ -1488,7 +1397,6 @@ html:not(.js) .hero__escenario {
   }
 }
 
-/* Email directo con su botón de copiar al lado; en pantallas estrechas el botón baja */
 .contact__email {
   display: flex;
   flex-wrap: wrap;

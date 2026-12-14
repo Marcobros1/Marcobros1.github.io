@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#070b16">
   <link rel="canonical" href="https://marcobros1.github.io/">
 
-  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, Slack, X) -->
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://marcobros1.github.io/">
@@ -23,7 +22,6 @@
   <meta property="profile:last_name" content="de Miguel Parga">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Datos para buscadores: quién es y dónde están sus perfiles -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,33 +48,32 @@
   <link rel="icon" href="assets/images/favicon.ico?v=4" sizes="any">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=4">
   <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/fuentes-editorial.css?v=3">
-  <link rel="stylesheet" href="css/tokens.css?v=23">
-  <link rel="stylesheet" href="css/cobalt.css?v=38">
-  <link rel="stylesheet" href="css/santal.css?v=19">
-  <link rel="stylesheet" href="css/tipografia.css?v=19">
-  <link rel="stylesheet" href="css/modo-juego.css?v=13">
-  <link rel="stylesheet" href="css/menu-juego.css?v=14">
-  <script src="js/cobalt.js?v=37" defer></script>
-  <script src="js/codigo-fondo.js?v=4" defer></script>
-  <script src="js/codigo-en-vivo.js?v=5" defer></script>
-  <script src="js/contacto.js?v=1" defer></script>
-  <script src="js/copiar-email.js?v=1" defer></script>
-  <script src="js/retrato-ascii.js?v=8" defer></script>
-  <script src="js/estado-apis.js?v=4" defer></script>
-  <script src="js/santal.js?v=11" defer></script>
-  <script src="js/modo-juego-fisica.js?v=6" defer></script>
-  <script src="js/modo-juego-nivel.js?v=10" defer></script>
-  <script src="js/modo-juego.js?v=14" defer></script>
-  <script src="js/menu-juego.js?v=11" defer></script>
-  <script src="js/actividad-github.js?v=1" defer></script>
-  <script src="js/videos-tarjetas.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
+  <link rel="stylesheet" href="css/tokens.css?v=24">
+  <link rel="stylesheet" href="css/cobalt.css?v=39">
+  <link rel="stylesheet" href="css/santal.css?v=20">
+  <link rel="stylesheet" href="css/tipografia.css?v=20">
+  <link rel="stylesheet" href="css/modo-juego.css?v=14">
+  <link rel="stylesheet" href="css/menu-juego.css?v=15">
+  <script src="js/cobalt.js?v=38" defer></script>
+  <script src="js/codigo-fondo.js?v=5" defer></script>
+  <script src="js/codigo-en-vivo.js?v=6" defer></script>
+  <script src="js/contacto.js?v=2" defer></script>
+  <script src="js/copiar-email.js?v=2" defer></script>
+  <script src="js/retrato-ascii.js?v=9" defer></script>
+  <script src="js/estado-apis.js?v=5" defer></script>
+  <script src="js/santal.js?v=12" defer></script>
+  <script src="js/modo-juego-fisica.js?v=7" defer></script>
+  <script src="js/modo-juego-nivel.js?v=11" defer></script>
+  <script src="js/modo-juego.js?v=15" defer></script>
+  <script src="js/menu-juego.js?v=12" defer></script>
+  <script src="js/actividad-github.js?v=2" defer></script>
+  <script src="js/videos-tarjetas.js?v=3" defer></script>
 </head>
 <body>
 
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <!-- ============ CABECERA + NAVEGACIÓN ============ -->
   <header class="site-header tono-fijo">
     <div class="site-header__inner container">
       <a class="brand" href="#main">
@@ -84,7 +81,6 @@
         <span>MARCO<span class="brand__accent">.</span></span>
       </a>
 
-      <!-- Anclas de la propia página: js/santal.js marca con aria-current la sección visible -->
       <nav class="nav" aria-label="Navegación principal">
         <ul class="nav__list">
           <li><a class="nav__link" href="#main" aria-current="true">Inicio</a></li>
@@ -94,18 +90,15 @@
         </ul>
       </nav>
 
-      <!-- Modo juego (js/modo-juego.js): oculto hasta que el script lo enciende, así sin JavaScript no hay botón muerto -->
+      <!-- Hidden until the script enables it, so without JavaScript there is no dead button -->
       <button class="jugar" type="button" aria-pressed="false" aria-describedby="juego-ayuda" hidden><span aria-hidden="true">▶</span>Modo juego</button>
       <p class="sr-only" id="juego-ayuda">Convierte la página en un nivel de plataformas que se juega con el teclado.</p>
     </div>
   </header>
   <p class="sr-only" id="juego-anuncio" aria-live="polite"></p>
 
-  <!-- ============ CONTENIDO PRINCIPAL ============ -->
   <main id="main">
 
-    <!-- Portada: escena de scroll (js/santal.js publica --p de 0 a 1).
-         El contenedor es alto y la capa de dentro se queda quieta mientras dura -->
     <div class="escena escena--hero" data-escena>
       <section class="hero escena__capa" aria-labelledby="hero-title">
         <div class="container">
@@ -118,8 +111,6 @@
               <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
               <a class="btn btn--quiet" href="#biografia">Conóceme</a>
             </div>
-            <!-- Selección de nivel (js/menu-juego.js): con JavaScript sustituye a los dos botones.
-                 Mismos nombres y orden que la cabecera. Sin JavaScript se queda oculta y se ven los botones de siempre -->
             <nav class="menu-principal" aria-label="Selección de nivel" hidden>
               <ul>
                 <li><a href="#biografia">Biografía</a></li>
@@ -129,14 +120,12 @@
             </nav>
           </div>
 
-          <!-- Retrato en caracteres (js/retrato-ascii.js), generado a partir de la foto avatar.jpg.
-               Es decorativo: el compañero de la esquina es el retrato con texto alternativo -->
+          <!-- Decorative: the corner companion is the portrait with alt text -->
           <div class="retrato-ascii" aria-hidden="true"></div>
         </div>
       </section>
     </div>
 
-    <!-- Resumen: lo que hago. Las tarjetas entran escalonadas al bajar (data-escena="paso") -->
     <section class="page container capitulo" data-escena="paso" aria-labelledby="resumen-title">
       <div class="page-head">
         <h2 class="page-head__title" id="resumen-title">Lo que hago</h2>
@@ -206,7 +195,6 @@
     </section>
 
 
-    <!-- ============ BIOGRAFÍA ============ -->
     <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo" data-nivel="1" data-siguiente="portfolio" data-titulo-siguiente="Portfolio">
   <div class="page-head">
         <h2 class="page-head__title" id="biografia-titulo">Biografía</h2>
@@ -241,8 +229,6 @@
             Fuera del código me pierdo en las buenas historias, ya sea en una película, un buen juego, digital o de mesa. Soy muy melómano, con el heavy metal a la cabeza, y entre semana suelo repartir el tiempo entre el gimnasio y salir a caminar y descubrir sitios nuevos.
           </p>
 
-          <!-- Ficha de desarrollador (js/menu-juego.js). Datos del CV y de AGENTS.md; sin JavaScript
-               no se pinta y la biografía de debajo ya lo cuenta todo -->
           <section class="jugador" id="ficha-jugador" aria-label="Ficha de desarrollador" hidden></section>
           <script type="application/json" id="datos-jugador">
             {
@@ -271,9 +257,6 @@
             }
           </script>
 
-          <!-- Trayectoria (js/menu-juego.js numera cada lugar). Sustituye a las listas de
-               Experiencia y Formación: datos de "Educación" y "Experiencia" en AGENTS.md.
-               Sin JavaScript se lee como una lista de lugares y sus hitos -->
           <h2 class="bio__heading" id="trayectoria-titulo">Trayectoria</h2>
           <script type="application/json" id="datos-mapa">
             [
@@ -363,7 +346,6 @@
       </section>
     </section>
 
-    <!-- ============ PORTFOLIO ============ -->
     <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" data-siguiente="contacto" data-titulo-siguiente="Contacto" aria-labelledby="portfolio-titulo">
   <div class="page-head">
         <h2 class="page-head__title" id="portfolio-titulo">Portfolio</h2>
@@ -373,9 +355,6 @@
         </p>
       </div>
 
-      <!-- ============ CASOS DE ESTUDIO ============ -->
-      <!-- Dos proyectos contados a fondo. Datos de AGENTS.md, del repositorio público de
-           BRLoop (releases, tests/README.md) y de la ficha del TFG en Theseus -->
       <section class="casos" aria-labelledby="casos-titulo">
         <h2 class="sr-only" id="casos-titulo">Casos de estudio</h2>
 
@@ -479,7 +458,6 @@
           <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
-        <!-- Furniro: datos comprobados en GitHub el 11/12/2026 (docs/specs/furniro.md) -->
         <article class="caso" id="furniro" aria-labelledby="caso-furniro" data-ficha-stack="React, Redux Toolkit, NestJS" data-ficha-equipo="13 personas" data-ficha-rol="Responsable del carril del carrito" data-ficha-dato="Más revisiones del proyecto">
           <header class="caso__cabeza">
             <h3 class="caso__titulo" id="caso-furniro">Furniro</h3>
@@ -546,8 +524,6 @@
         </article>
       </section>
 
-      <!-- Últimamente en GitHub (js/actividad-github.js, docs/specs/actividad-github.md).
-           Sin JavaScript se queda oculto -->
       <section class="actividad" data-actividad aria-labelledby="actividad-titulo" hidden>
         <div class="actividad__cabeza">
           <h2 class="actividad__titulo" id="actividad-titulo">Últimamente en GitHub</h2>
@@ -556,7 +532,6 @@
         <ul class="actividad__lista"></ul>
       </section>
 
-      <!-- Índice: todos los proyectos de un vistazo, con su tipo y dónde verlo -->
       <section aria-labelledby="indice-title">
         <h2 class="sr-only" id="indice-title">Índice de proyectos</h2>
         <ul class="indice" data-seleccion>
@@ -745,14 +720,12 @@
             <a class="project__link" href="https://rastro-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/rastro-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-rastro" target="_blank" rel="noopener">Código de la API ↗</a>
-            <!-- Estado en directo de la API (js/estado-apis.js). Sin JavaScript se queda oculto -->
             <p class="estado-api" data-api="api-rastro" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
 
         <article class="project cut" id="pixelizador" data-ficha-stack="Python, OpenCV, ONNX" data-ficha-dato="~60 FPS en RX 6800M">
-          <!-- Fotogramas reales de frames_output/ del repositorio: la persona recortada sin chroma key y pixelada -->
           <div class="project__media project__media--portada project__media--sprite">
             <picture>
               <source srcset="assets/images/software/pixelizador-quieto.webp?v=1" media="(prefers-reduced-motion: reduce)">
@@ -785,7 +758,6 @@
             <a class="project__link" href="https://fitval-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/fitval-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Código de la API ↗</a>
-            <!-- Estado en directo de la API que usa la web (js/estado-apis.js) -->
             <p class="estado-api" data-api="api-fitval" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
@@ -805,7 +777,6 @@
 
       </section>
 
-      <!-- ============ CÓDIGO EN VIVO ============ -->
       <div class="page-head page-head--section">
         <h2 class="page-head__title page-head__title--sm">Código real</h2>
         <p class="page-head__lead">Fragmentos leídos en directo de los repositorios públicos, sin comentarios. Cambian cuando cambia el repo.</p>
@@ -824,7 +795,6 @@
       </section>
     </section>
 
-    <!-- ============ CONTACTO ============ -->
     <section class="seccion page container tono--contacto" id="contacto" data-seccion="contacto" aria-labelledby="contacto-titulo">
   <div class="page-head">
         <h2 class="page-head__title" id="contacto-titulo">Contacto</h2>
@@ -860,7 +830,7 @@
             <p class="form__error" id="error-mensaje">Cuéntame tu mensaje.</p>
           </div>
 
-          <!-- Trampa para bots: invisible y fuera de la tabulación. -->
+          <!-- Honeypot: hidden from view, from the tab order and from screen readers -->
           <input class="form__trampa" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p class="form__aviso" role="status" aria-live="polite"></p>
@@ -906,8 +876,6 @@
 
   </main>
 
-  <!-- ============ ACOMPAÑANTE ============ -->
-  <!-- Las frases son el contenido: se pueden editar aquí sin tocar js/cobalt.js -->
   <aside class="guia tono-fijo" data-pagina="inicio" aria-label="Mensaje de Marco">
     <ol class="guia__frases" hidden>
       <li>¡Hola! Soy Marco, o una versión pixelada de él.</li>
@@ -938,10 +906,8 @@
   </aside>
 
 
-  <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="site-footer tono--pie">
     <div class="site-footer__inner container">
-      <!-- Créditos finales, como al terminar un juego. Solo datos de la propia web -->
       <section class="creditos" aria-label="Créditos">
         <p class="creditos__rotulo">Créditos</p>
         <dl class="creditos__lista">

@@ -1,34 +1,20 @@
-/* ============================================
-   Editorial: sistema tipográfico de la portada.
-   Tres familias, cada una con un papel:
-   - Instrument Serif para los titulares, grandes y con contraste.
-   - Geist Mono para todo lo corto: metadatos, etiquetas, navegación, botones.
-   - Instrument Sans solo para párrafos largos: la mono cansa en texto corrido.
-   El choque entre la serif editorial y la mono técnica es la voz de la web.
-   Sustituye las familias de Cobalt sin tocar cobalt.css.
-   ============================================ */
-
 :root {
   --font-titular: "Instrument Serif", "Times New Roman", serif;
   --font-texto: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-lectura: "Instrument Sans", system-ui, sans-serif;
 
-  /* Cobalt reparte su tipografía en tres variables: se redirigen todas a las dos nuevas */
   --font-display: var(--font-titular);
   --font-body: var(--font-texto);
   --font-outlier: var(--font-texto);
 
-  /* La serif es fina: se usa siempre a 400 y gana peso con el tamaño, no con la negrita */
   --display-weight: 400;
   --tracking-display: -0.02em;
 
-  /* Escala de titulares: más grande que la de Cobalt, la serif lo pide */
   --text-display: clamp(3.5rem, 7vw + 1rem, 8.5rem);
   --text-display-s: clamp(3rem, 5.5vw + 1rem, 7rem);
   --text-section: clamp(2.5rem, 3vw + 1rem, 4.5rem);
   --text-title: clamp(1.75rem, 1.2vw + 1.1rem, 2.5rem);
 
-  /* La mono es ancha: el texto corrido va algo más pequeño y con más interlineado */
   --text-md: 0.9375rem;
   --text-lead: clamp(1rem, 0.3vw + 0.92rem, 1.1875rem);
 }
@@ -40,7 +26,6 @@ body {
   font-feature-settings: "ss01", "ss02";
 }
 
-/* ---------- Titulares en serif ---------- */
 h1,
 h2,
 .page-head__title,
@@ -53,13 +38,11 @@ h2,
   line-height: 0.95;
 }
 
-/* La palabra de remate del titular, en cursiva cobalto */
 .titular-remate {
   font-style: italic;
   color: var(--color-accent);
 }
 
-/* Los subtítulos de tarjeta y de línea de tiempo son de lectura: mono a peso medio */
 h3,
 .timeline__item h3,
 .indice__nombre {
@@ -69,7 +52,6 @@ h3,
   line-height: 1.35;
 }
 
-/* Los nombres de proyecto sí son titulares: serif */
 .project__title,
 .indice__nombre {
   font-family: var(--font-titular);
@@ -79,7 +61,6 @@ h3,
   line-height: 1;
 }
 
-/* ---------- Texto corrido: Instrument Sans ---------- */
 .hero__sub,
 .page-head__lead,
 .bio__text p,
@@ -106,7 +87,6 @@ h3,
   max-width: 62ch;
 }
 
-/* ---------- Metadatos y etiquetas: mono pequeña en mayúsculas ---------- */
 .timeline__year,
 .indice__tipo,
 .indice__dato,
@@ -122,7 +102,6 @@ h3,
   text-transform: uppercase;
 }
 
-/* ---------- Navegación y botones: mono, sin aspecto de tecla ---------- */
 .brand,
 .nav__link {
   font-family: var(--font-texto);
@@ -144,11 +123,6 @@ h3,
   text-transform: uppercase;
 }
 
-/* ============================================
-   Retrato ASCII del hero (js/retrato-ascii.js)
-   Ocupa el sitio que tenía el retrato del compañero. Dos tintas, tomadas de
-   los tokens: la piel en cobalto claro y lo oscuro (pelo, cejas, ojos) en tinta.
-   ============================================ */
 .retrato-ascii {
   --retrato-piel: oklch(62% 0.12 256);
   --retrato-oscuro: var(--color-ink);
@@ -158,7 +132,6 @@ h3,
   display: grid;
   place-items: center;
   cursor: crosshair;
-  /* Aparece cuando el lienzo ya tiene el primer dibujo, sin parpadeo */
   opacity: 0;
   transition: opacity 600ms var(--ease-out);
 }
@@ -171,7 +144,6 @@ h3,
   display: block;
 }
 
-/* Sin JavaScript no hay retrato: el hueco no ocupa sitio */
 html:not(.js) .retrato-ascii {
   display: none;
 }
@@ -189,12 +161,7 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* ============================================
-   Cabecera de caracteres (estilo terminal)
-   Los enlaces se unen con una línea de "=" que rellena el hueco entre ellos.
-   La línea va en un pseudoelemento: los lectores de pantalla no la leen.
-   El enlace activo se marca con corchetes, no con subrayado.
-   ============================================ */
+/* The = line is a pseudo-element, so screen readers do not read it */
 @media (min-width: 761px) {
   .site-header__inner {
     flex-wrap: nowrap;
@@ -205,7 +172,6 @@ html:not(.js) .retrato-ascii {
     flex-shrink: 0;
   }
 
-  /* La navegación ocupa todo el ancho que queda y reparte la línea entre los enlaces */
   .site-header .nav {
     flex: 1;
     min-width: 0;
@@ -223,7 +189,6 @@ html:not(.js) .retrato-ascii {
     align-items: center;
   }
 
-  /* Cada enlace va precedido por una línea de "=" que llena su hueco */
   .site-header .nav__list li::before {
     content: "==================================================================================";
     flex: 1;
@@ -238,9 +203,7 @@ html:not(.js) .retrato-ascii {
     pointer-events: none;
   }
 
-  /* Barra de progreso: cada tramo se tiñe de cobalto según se avanza hacia su sección
-     (--relleno, de 0 a 1, lo pone js/santal.js). El color va en el fondo recortado
-     al texto, así que solo se colorean los "=" */
+  /* The colour is a background clipped to the text, so only the "=" glyphs are tinted */
   .js .site-header .nav__list li::before {
     background: linear-gradient(
       to right,
@@ -264,7 +227,6 @@ html:not(.js) .retrato-ascii {
   color: var(--color-accent);
 }
 
-/* Activo: entre corchetes y en cobalto */
 .site-header .nav__link[aria-current] {
   border-bottom: 0;
   color: var(--color-accent);
@@ -278,8 +240,6 @@ html:not(.js) .retrato-ascii {
   content: "]";
 }
 
-/* Móvil: la marca se queda en la cara y los cuatro enlaces caben en una sola fila.
-   La rejilla de 2 x 2 doblaba la altura de la cabecera (89 px) en cada pantalla */
 @media (max-width: 760px) {
   .site-header__inner {
     flex-wrap: nowrap;
@@ -313,14 +273,12 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* Móvil: el compañero se encoge para no tapar el final de cada bloque de texto */
 @media (max-width: 560px) {
   .guia__cara {
     width: 60px;
     height: 60px;
   }
 
-  /* Los dos botones del hero, del mismo ancho y uno al lado del otro */
   .hero__actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -333,12 +291,6 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* ============================================
-   Casos de estudio (Portfolio)
-   Cada caso es un informe técnico: código de caso y titular enorme en serif,
-   una ficha en mono con los datos, el medio a todo el ancho y tres apartados
-   (problema, solución, resultado) en columnas. Rompe la rejilla de tarjetas.
-   ============================================ */
 .casos {
   display: grid;
   gap: var(--space-4xl);
@@ -383,7 +335,6 @@ html:not(.js) .retrato-ascii {
   color: var(--color-ink-2);
 }
 
-/* Ficha: pares etiqueta y valor en mono, alineados como una tabla de datos */
 .caso__ficha {
   align-self: end;
   margin: 0;
@@ -411,7 +362,6 @@ html:not(.js) .retrato-ascii {
   color: var(--color-ink);
 }
 
-/* El dato que define el caso, grande y en cobalto */
 .caso__ficha .caso__dato {
   font-family: var(--font-titular);
   font-size: 2.5rem;
@@ -441,7 +391,6 @@ html:not(.js) .retrato-ascii {
   gap: var(--gap-columns);
 }
 
-/* Rótulos de sistema: "--Problema", en mono, como etiquetas de un informe */
 .caso__rotulo {
   margin: 0 0 var(--space-sm);
   font-family: var(--font-texto);
@@ -478,8 +427,6 @@ html:not(.js) .retrato-ascii {
   text-underline-offset: 0.3em;
 }
 
-/* Al final de cada caso, una invitación a escribir: texto, no botón, para no
-   competir con los enlaces del caso (docs/specs/contactar.md) */
 .caso__contactar {
   grid-column: 1 / -1;
   margin: 0;
@@ -508,12 +455,10 @@ html:not(.js) .retrato-ascii {
   text-decoration-color: var(--color-accent);
 }
 
-/* Código real del proyecto, después del informe (docs/specs/codigo-en-casos.md).
-   Al pasar el ratón, una franja salta de línea en línea como en un depurador.
-   Solo CSS: steps() deja la franja quieta en cada línea, sin JavaScript */
+/* steps() holds the stripe still on each line, without JavaScript */
 .caso__codigo {
   grid-column: 1 / -1;
-  /* Sin min-width: 0, el código largo ensancha la rejilla en vez de desplazarse */
+  /* Without min-width: 0, long code widens the grid instead of scrolling */
   min-width: 0;
   margin: 0;
   border: 1px solid var(--color-rule-2);
@@ -528,7 +473,6 @@ html:not(.js) .retrato-ascii {
   font-family: var(--font-lectura);
   font-size: 0.9375rem;
   line-height: 1.5;
-  /* El panel es grafito en los dos temas: sus colores no siguen a la tinta del tema */
   color: var(--color-graphite-muted);
 }
 
@@ -601,8 +545,6 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* Pantallas estrechas: las líneas largas saltan en vez de salirse. Aquí no hay
-   ratón, así que la franja, que cuenta con una fila por línea, no se usa */
 @media (max-width: 760px) {
   .caso__codigo-texto {
     padding: var(--space-md);
@@ -611,7 +553,6 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* Móvil y tableta: todo en una columna */
 @media (max-width: 960px) {
   .caso {
     grid-template-columns: minmax(0, 1fr);
@@ -629,12 +570,6 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* ============================================
-   Estado en directo de las APIs (js/estado-apis.js)
-   Etiqueta en mono con un punto de color: gris al comprobar, ámbar latiendo
-   mientras Render arranca la API, verde en línea y rojo si no responde.
-   El texto dice lo mismo que el color, para quien no distinga los tonos.
-   ============================================ */
 .estado-api {
   display: inline-flex;
   align-items: center;
@@ -684,11 +619,6 @@ html:not(.js) .retrato-ascii {
   }
 }
 
-/* ============================================
-   Tarjeta destacada: rompe la rejilla de dos columnas
-   Ocupa la fila entera con la imagen grande a un lado y el texto al otro.
-   Hooking to Top abre Juegos: es el proyecto de liderazgo (Team Lead, equipo de 7).
-   ============================================ */
 @media (min-width: 961px) {
   .project--destacado {
     grid-column: 1 / -1;

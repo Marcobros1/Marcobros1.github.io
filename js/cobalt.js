@@ -1,9 +1,3 @@
-/* ============================================
-   Cobalt: animaciones de las cuatro páginas
-   Campo ASCII del hero, titular que se descifra, lista de proyectos
-   con vista previa y entradas al hacer scroll. Todo respeta
-   prefers-reduced-motion y el contenido se ve igual sin JavaScript.
-   ============================================ */
 (() => {
   "use strict";
 
@@ -12,9 +6,6 @@
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
   const punteroFino = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  /* ---------- Campo ASCII del hero ---------- */
-  // Rejilla de 8 x 16 px. La densidad crece hacia la derecha para no
-  // pisar el titular, y el puntero hace de lupa sobre las celdas.
   function iniciarCampo() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
@@ -32,38 +23,31 @@
     const RAMPA = " .:-=+*#%@";
     const CELDA_X = 8;
     const CELDA_Y = 16;
-    // Resolución del lienzo: hasta 1,25 píxeles físicos por píxel CSS. En pantallas escaladas
-    // (1,5 o 2) los glifos de 12 px se siguen leyendo nítidos y el lienzo pesa casi la mitad
+    // At most 1.25 device pixels per CSS pixel: glyphs stay sharp on scaled screens at about half the canvas size
     const ESCALA_MAX = 1.25;
 
     let columnas = 0;
     let filas = 0;
     let escala = 1;
     let estrecho = false;
-    // Zonas que el campo deja libres: el bloque de texto entero (titular, párrafo
-    // y botones como un solo rectángulo) y la tarjeta. El borde no es un corte
-    // seco: los caracteres se desvanecen a lo largo de FUNDIDO px, así el hueco
-    // se lee como un margen y no como una escalera de recortes.
+    // Characters fade out over FUNDIDO px around each gap, so it reads as a margin, not as jagged cut-outs
     let huecos = [];
     const HOLGURA = 12;
     const FUNDIDO = 72;
     let visible = true;
     let corriendo = false;
-    // Por celda, lo que no cambia entre fotogramas: la máscara de densidad y el
-    // fundido junto a los huecos. Se calculan al medir, no en cada fotograma
+    // Per-cell values that never change between frames are computed on measure, not every frame
     let mascaras = new Float32Array(0);
     let fundidos = new Float32Array(0);
     const puntero = { x: -1e4, y: -1e4 };
 
-    // Último instante pintado: los repintados fuera del bucle lo reutilizan para
-    // que el dibujo no salte a otro estado
     let tActual = 0;
 
     function medir() {
       escala = Math.min(window.devicePixelRatio || 1, ESCALA_MAX);
       const ancho = hero.clientWidth;
       const alto = hero.clientHeight;
-      // Reasignar el tamaño de un canvas lo deja en blanco: solo se hace si cambia de verdad
+      // Resizing a canvas clears it, so only reassign when the size really changes
       const w = Math.round(ancho * escala);
       const h = Math.round(alto * escala);
       if (lienzo.width !== w) lienzo.width = w;
@@ -74,9 +58,7 @@
       ctx.font = `${12 * escala}px "Geist Mono", ui-monospace, monospace`;
       ctx.textBaseline = "top";
 
-      // Coordenadas en píxeles, relativas al hero. El bloque de texto se mide por
-      // lo que ocupa de verdad (titular, párrafo y botones juntos), no por su
-      // contenedor, que en una columna llega de lado a lado aunque el texto no.
+      // Measure the actual text, not its container, which spans the full width in a single column
       const base = hero.getBoundingClientRect();
       const caja = (rects) => ({
         x0: Math.min(...rects.map((r) => r.left)) - base.left - HOLGURA,
@@ -84,13 +66,11 @@
         y0: Math.min(...rects.map((r) => r.top)) - base.top - HOLGURA,
         y1: Math.max(...rects.map((r) => r.bottom)) - base.top + HOLGURA
       });
-      // Hidden elements measure 0x0 at the corner: they would stretch the gap, so they don't count
+      // Hidden elements measure 0x0 at the corner and would stretch the gap
       const medidas = (sel) => [...hero.querySelectorAll(sel)]
         .map((el) => el.getBoundingClientRect())
         .filter((rect) => rect.width > 0 && rect.height > 0);
-      // The level menu (js/menu-juego.js) replaces the buttons: the field leaves it free too
       huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn, .menu-principal a"))];
-      // El campo de ruido deja libre el sitio del retrato (el del compañero o el ASCII)
       const tarjeta = medidas(".hero__escenario, .retrato-ascii");
       if (tarjeta.length) huecos.push(caja(tarjeta));
 
@@ -99,15 +79,13 @@
       for (let f = 0; f < filas; f++) {
         for (let c = 0; c < columnas; c++) {
           const i = f * columnas + c;
-          // Más denso hacia la derecha, pero contenido: el retrato es la figura y el campo, el fondo.
-          // Los huecos alrededor del contenido los pone atenuar()
           mascaras[i] = estrecho ? 0.5 : Math.min(0.75, Math.max(0.3, (c / columnas - 0.15) / 0.6));
           fundidos[i] = atenuar(c, f);
         }
       }
     }
 
-    // 0 dentro de un hueco, 1 a FUNDIDO px o más de cualquiera, y una rampa suave entre medias
+    // 0 inside a gap, 1 at FUNDIDO px or more from all of them, and a smooth ramp in between
     function atenuar(c, f) {
       const x = (c + 0.5) * CELDA_X;
       const y = (f + 0.5) * CELDA_Y;
@@ -121,7 +99,7 @@
       return factor;
     }
 
-    // Ruido continuo y barato: tres ondas cruzadas, normalizado a 0..1
+    // Cheap continuous noise: three crossed waves, normalised to 0..1
     function ruido(c, f, t) {
       const v = Math.sin(c * 0.09 + t * 0.6) * Math.cos(f * 0.21 - t * 0.4)
         + Math.sin((c + f * 2) * 0.045 + t * 0.3)
@@ -139,14 +117,12 @@
       for (let f = 0; f < filas; f++) {
         for (let c = 0; c < columnas; c++) {
           const i = f * columnas + c;
-          // Dentro de un hueco no se pinta nada: ni se calcula el ruido
           const fundido = fundidos[i];
           if (fundido === 0) continue;
           let v = ruido(c, f, t) * mascaras[i];
           const d = Math.hypot((c - pc) * 0.5, f - pf);
           if (d < 9) v += (1 - d / 9) * 0.55;
           if (estrecho) v = Math.min(v, 0.42);
-          // La atenuación va después de la lupa: el puntero tampoco pinta dentro del hueco
           v *= fundido;
           if (v < 0.26) continue;
           const glifo = Math.min(RAMPA.length - 1, Math.floor(v * RAMPA.length));
@@ -155,7 +131,7 @@
         }
       }
 
-      // Una pasada por tinta para no cambiar fillStyle en cada celda
+      // One pass per ink, so fillStyle is not changed for every cell
       for (let k = 0; k < capas.length; k++) {
         const capa = capas[k];
         if (!capa.length) continue;
@@ -171,7 +147,7 @@
         corriendo = false;
         return;
       }
-      // Un dibujo por refresco de pantalla; el ruido avanza con el reloj, no con los fotogramas
+      // The noise advances with the clock, not with the frame count
       requestAnimationFrame(bucle);
       pintar(ahora / 1000);
     }
@@ -194,7 +170,6 @@
       });
     }
 
-    // Se para fuera de pantalla y con la pestaña oculta
     new IntersectionObserver(([entrada]) => {
       visible = entrada.isIntersecting;
       if (visible) arrancar();
@@ -202,9 +177,8 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) arrancar();
     });
-    // Repinta en el mismo instante tras medir: nunca queda un fotograma en blanco
-    // The text block too: when the level menu replaces the buttons, the gap moves
-    // even if the hero keeps its size
+    // Repaint at the same instant after measuring, so no blank frame shows.
+    // The text block is observed too: the level menu moves the gap without resizing the hero.
     const alCambiarDeTamaño = new ResizeObserver(() => {
       medir();
       pintar(tActual);
@@ -217,7 +191,7 @@
       else arrancar();
     });
 
-    // El lienzo no dispara la carga de la fuente: hay que pedirla
+    // Canvas text does not trigger font loading: request the font explicitly
     const fuente = document.fonts ? document.fonts.load('12px "Geist Mono"') : Promise.resolve();
     fuente.catch(() => {}).then(() => {
       medir();
@@ -226,19 +200,13 @@
     });
   }
 
-  /* ---------- Titular que se descifra ---------- */
-  // El texto real queda en un span oculto para lectores de pantalla y el
-  // revuelto va en otro con aria-hidden, así nadie oye los caracteres falsos.
+  // The real text is in a screen-reader-only span and the scramble is aria-hidden, so nobody hears fake characters
   function descifrar() {
     const titular = document.querySelector(".hero h1");
     if (!titular || quieto.matches) return;
 
-    // Tres capas: el texto para lectores de pantalla, una copia invisible que
-    // ocupa el sitio del texto final y el revuelto superpuesto encima. El
-    // revuelto nunca cambia el tamaño del titular, así que el hero (y el campo
-    // ASCII que se mide con él) no se mueve durante la animación.
+    // An invisible copy holds the final size, so the scramble never resizes the headline or moves the hero
     const final = titular.textContent.trim();
-    // El marcado original (por ejemplo, la palabra de remate en cursiva) se restaura al terminar
     const original = titular.innerHTML;
     const real = document.createElement("span");
     real.className = "sr-only";
@@ -278,8 +246,6 @@
     requestAnimationFrame(paso);
   }
 
-  /* ---------- Lista de proyectos con vista previa ---------- */
-  // Solo con ratón: en pantallas táctiles no hay hover que seguir.
   function iniciarIndice() {
     const lista = document.querySelector(".indice");
     if (!lista || !punteroFino.matches || lista.hasAttribute("data-seleccion")) return;
@@ -289,7 +255,6 @@
     caja.setAttribute("aria-hidden", "true");
     const imagen = document.createElement("img");
     imagen.alt = "";
-    // Encima de la captura, la misma captura en caracteres, que se disuelve celda a celda
     const velo = document.createElement("canvas");
     velo.className = "indice__velo";
     caja.append(imagen, velo);
@@ -320,12 +285,10 @@
       if (!marco) marco = requestAnimationFrame(mover);
     });
 
-    // Una fila sin portada oculta la vista, para no dejar la de la fila anterior
     for (const fila of lista.querySelectorAll(".indice__fila")) {
       fila.addEventListener("pointerenter", () => {
         if (fila.dataset.vista) {
           imagen.src = fila.dataset.vista;
-          // Un sprite vertical se ve entero; una captura llena el marco
           caja.classList.toggle("indice__vista--contener", fila.dataset.vistaAjuste === "contener");
           caja.classList.add("is-activa");
           revelar(fila.dataset.vista);
@@ -338,9 +301,6 @@
     lista.addEventListener("pointerleave", () => caja.classList.remove("is-activa"));
   }
 
-  // Dibuja la imagen en caracteres sobre el lienzo y la borra celda a celda en orden
-  // aleatorio, dejando ver la captura de debajo. Las imágenes se guardan para no
-  // volver a decodificarlas. Con movimiento reducido no hace nada: se ve la captura
   function crearRevelado(lienzo) {
     const ctx = lienzo.getContext("2d");
     const RAMPA = "@#%8&$Bwm*oahkbdpq0ZOLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,^`'. ";
@@ -372,7 +332,6 @@
       const estilo = getComputedStyle(raiz);
       const fondo = estilo.getPropertyValue("--color-graphite").trim();
       const tinta = estilo.getPropertyValue("--color-accent-2").trim();
-      // Mientras se decodifica, el velo tapa la captura con el fondo liso
       ctx.fillStyle = fondo;
       ctx.fillRect(0, 0, lienzo.width, lienzo.height);
 
@@ -400,8 +359,7 @@
         media /= total;
         let maximo = 0.05;
         for (let i = 0; i < total; i++) maximo = Math.max(maximo, Math.abs(luces[i] - media));
-        // La densidad sale de cuánto se aparta cada celda del tono medio de la captura, no de su
-        // brillo: en una web clara o en un juego oscuro se marcan igual el texto, los bordes y los bloques
+        // Density comes from each cell's distance to the mean tone, not brightness, so light and dark captures mark edges alike
         const orden = [];
         for (let i = 0; i < total; i++) {
           const v = Math.abs(luces[i] - media) / maximo;
@@ -418,7 +376,6 @@
         let hechas = 0;
         function paso(ahora) {
           if (mio !== turno) return;
-          // Arranca despacio y acaba deprisa: la imagen en caracteres se llega a leer
           const t = Math.min(1, (ahora - inicio) / DURACION);
           const hasta = Math.floor(orden.length * t * t);
           for (; hechas < hasta; hechas++) {
@@ -429,7 +386,7 @@
           else ctx.clearRect(0, 0, lienzo.width, lienzo.height);
         }
         requestAnimationFrame(paso);
-        // Si el navegador frena los fotogramas (pestaña en segundo plano), el velo no se queda tapando la captura
+        // If the browser throttles frames (background tab), do not leave the veil covering the image
         setTimeout(() => {
           if (mio === turno) ctx.clearRect(0, 0, lienzo.width, lienzo.height);
         }, DURACION + 150);
@@ -437,9 +394,6 @@
     };
   }
 
-  /* ---------- Entradas al hacer scroll ---------- */
-  // Lo que ya está en pantalla al cargar no se toca, para que no parpadee.
-  // El resto entra escalonado por tandas, en el orden en que aparece.
   function iniciarEntradas() {
     const selector = ".page-head, .project, .timeline__item, .indice__fila, .form, .contact__info, .bio__figure";
     const piezas = [...document.querySelectorAll(selector)];
@@ -453,8 +407,6 @@
         entrada.target.classList.add("is-visible");
         observador.unobserve(entrada.target);
       }
-    // Se dispara un poco antes de que la pieza llegue: así ya está entrando cuando se lee,
-    // en vez de verse gris un instante al llegar con el scroll
     }, { rootMargin: "0px 0px 12% 0px", threshold: 0 });
 
     const alto = window.innerHeight;
@@ -465,37 +417,25 @@
     }
   }
 
-  /* ---------- Acompañante: el retrato que presenta cada página ---------- */
-  // Se abre solo una vez por página y sesión. Si el visitante lo cierra, deja de
-  // abrirse solo en el resto de páginas, pero la cara sigue en la esquina para
-  // reabrirlo. Sin JavaScript no se muestra nada: el aside entero lleva hidden
-  // en CSS hasta que el script lo prepara.
   function iniciarGuia() {
     const guia = document.querySelector(".guia");
     if (!guia) return;
 
     let frases = [...guia.querySelectorAll(".guia__frases li")].map((li) => li.textContent.trim());
     if (!frases.length) return;
-    // La página larga (js/santal.js) cambia las frases al entrar en cada sección y avisa con este
-    // evento. Si la caja está abierta, empieza la lista nueva; si está cerrada, solo se abre cuando
-    // el evento lo pide (detail.abrir), sin simular un clic, que la daría por cerrada
+    // When closed, only open if the event asks (detail.abrir): simulating a click would mark it as dismissed
     guia.addEventListener("guia:frases", (e) => {
       frases = [...guia.querySelectorAll(".guia__frases li")].map((li) => li.textContent.trim());
       if (e.detail && e.detail.abrir) abrirSolo();
       else if (!caja.hidden) mostrar(0);
     });
 
-    // Zonas que la caja no debe tapar (js/menu-juego.js avisa con guia:proteger): el panel
-    // de la selección de proyecto y la ficha de jugador. Mientras están a la vista la caja
-    // no se abre sola y, si estaba abierta, se cierra sin darla por cerrada. Si el
-    // visitante pulsa la cara, se abre igual: lo ha pedido él
     let protegido = false;
     document.addEventListener("guia:proteger", (e) => {
       protegido = Boolean(e.detail);
       if (protegido && !caja.hidden) ocultar(false);
     });
 
-    // Otro script puede pedirle una frase suelta (el código Konami, por ejemplo)
     guia.addEventListener("guia:decir", (e) => {
       if (!e.detail || !e.detail.texto) return;
       frases = [e.detail.texto];
@@ -507,14 +447,12 @@
     const lector = guia.querySelector('[aria-live]');
     const cara = guia.querySelector(".guia__cara");
     const retrato = cara.querySelector("img");
-    // Solo se cambia la imagen si es otra: reasignar el mismo GIF lo reinicia
+    // Reassigning the same GIF restarts it
     const ponerRetrato = (src) => {
       if (src && retrato.getAttribute("src") !== src) retrato.src = src;
     };
     const siguiente = guia.querySelector(".guia__siguiente");
     const cerrar = guia.querySelector(".guia__cerrar");
-    // En reposo, la animación idle (parpadea); mientras escribe, la de hablar.
-    // Con "reducir movimiento" se queda quieto en el primer fotograma.
     const reposoSrc = quieto.matches ? retrato.dataset.quieto : retrato.getAttribute("src");
     const hablaSrc = retrato.dataset.habla;
     ponerRetrato(reposoSrc);
@@ -526,7 +464,6 @@
     let temporizador = 0;
     let escribiendo = false;
 
-    // El GIF de hablar se precarga para que la boca se mueva desde la primera letra
     new Image().src = hablaSrc;
 
     function callar() {
@@ -546,7 +483,6 @@
         return;
       }
 
-      // Efecto de máquina de escribir, letra a letra, mientras la boca se mueve
       clearTimeout(temporizador);
       escribiendo = true;
       ponerRetrato(hablaSrc);
@@ -584,7 +520,6 @@
     }
 
     siguiente.addEventListener("click", () => {
-      // Un clic a mitad de frase la completa; el siguiente pasa de frase
       if (escribiendo) {
         callar();
         texto.textContent = frases[indice];
@@ -615,19 +550,15 @@
       }
     });
 
-    /* ----- Escenario: en grande dentro del hero, en la esquina al bajar ----- */
-    // Solo en la portada, que es la única página con .hero__escenario
     const escenario = document.querySelector(".hero__escenario");
     let enEscenario = false;
 
-    // Copia la posición y el tamaño del hueco a la guía, en coordenadas de página
     function situarEnEscenario() {
       const r = escenario.getBoundingClientRect();
-      // Ancho útil sin la barra de scroll, para que el bocadillo nunca se salga
+      // Width without the scrollbar, so the bubble never overflows
       const util = document.documentElement.clientWidth;
       const margen = 16;
       const anchoCaja = Math.min(380, util - 2 * margen);
-      // El bocadillo se centra bajo el retrato, pero sin salirse por los lados
       const centro = r.left + r.width / 2;
       const izquierdaCaja = Math.max(margen, Math.min(centro - anchoCaja / 2, util - margen - anchoCaja));
       guia.style.setProperty("--esc-x", `${r.left + window.scrollX}px`);
@@ -637,11 +568,9 @@
       guia.style.setProperty("--esc-desvio", `${izquierdaCaja - (centro - anchoCaja / 2)}px`);
     }
 
-    // Cambia de sitio con un salto: FLIP sobre el retrato (solo transform)
     function cambiarSitio(alEscenario, animar) {
       if (alEscenario === enEscenario) return;
       const antes = cara.getBoundingClientRect();
-      // Al irse a la esquina el bocadillo se cierra, sin darlo por cerrado para siempre
       if (!alEscenario && !caja.hidden) ocultar(false);
       enEscenario = alEscenario;
       if (alEscenario) situarEnEscenario();
@@ -659,14 +588,11 @@
     }
 
     if (escenario && getComputedStyle(escenario).display !== "none") {
-      // Antes de mostrarse: así no aparece un instante en la esquina
       cambiarSitio(true, false);
-      // Vuelve a la esquina cuando el hueco del retrato sale casi entero de la vista.
-      // El margen superior descuenta la cabecera fija, que tapa esa franja
+      // The top margin discounts the fixed header, which covers that strip
       new IntersectionObserver(([entrada]) => {
         cambiarSitio(entrada.intersectionRatio >= 0.35, true);
       }, { rootMargin: "-72px 0px 0px 0px", threshold: [0, 0.35, 1] }).observe(escenario);
-      // Si el hueco cambia de tamaño o de sitio, el retrato lo sigue
       const recolocar = () => { if (enEscenario) situarEnEscenario(); };
       new ResizeObserver(recolocar).observe(escenario);
       window.addEventListener("resize", recolocar, { passive: true });
@@ -675,9 +601,7 @@
 
     guia.classList.add("is-lista");
 
-    // Primera visita a la página en la sesión: se abre sola, sin robar el foco.
-    // En la esquina de una pantalla estrecha taparía el hero, así que espera al
-    // primer scroll. En el escenario no tapa nada: el bocadillo va bajo el retrato.
+    // In the corner of a narrow screen it would cover the hero, so it waits for the first scroll
     if (!sessionStorage.getItem(claveCerrada) && !sessionStorage.getItem(claveVista)) {
       sessionStorage.setItem(claveVista, "1");
       if (!enEscenario && window.matchMedia("(max-width: 560px)").matches) {

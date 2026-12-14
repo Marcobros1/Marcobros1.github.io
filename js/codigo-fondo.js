@@ -1,15 +1,7 @@
-/* ============================================================
-   Código de fondo: líneas de fragmentos reales que cruzan la página,
-   detrás del contenido y muy tenues. Se leen en directo de los repos
-   públicos y se guardan en la sesión.
-   Si un repo responde 429 (límite de peticiones), sus líneas salen del
-   fondo y se vuelven a pedir más tarde; cuando responde, vuelven a entrar.
-   ============================================================ */
 (() => {
   "use strict";
 
-  // Cada fuente: de dónde se lee y qué bloque se toma.
-  // "inicio" y "fin" son líneas exactas que delimitan el bloque; "completo" toma el fichero entero.
+  // "inicio" and "fin" are exact lines that delimit the block; "completo" takes the whole file
   const FUENTES = [
     {
       url: "https://raw.githubusercontent.com/Marcobros1/brloop/main/core/src/brstm.c",
@@ -38,12 +30,12 @@
 
   const CLAVE = "codigo-fondo-v2";
   const LINEAS_VISIBLES = 9;
-  const VELOCIDAD = 42;           // píxeles por segundo
-  const TIMEOUT_RED = 8000;       // ms antes de dar una petición por fallida
-  const PAUSA_ENTRE = 300;        // ms entre el arranque de un fichero y el siguiente
-  const REINTENTO_MIN = 60000;    // ms antes de volver a pedir un fichero que falló
-  const REINTENTO_MAX = 600000;   // tope de espera entre reintentos
-  const REINTENTOS_OTROS = 5;     // fallos que no son 429 se reintentan solo unas veces
+  const VELOCIDAD = 42;
+  const TIMEOUT_RED = 8000;
+  const PAUSA_ENTRE = 300;
+  const REINTENTO_MIN = 60000;
+  const REINTENTO_MAX = 600000;
+  const REINTENTOS_OTROS = 5;     // non-429 failures are only retried a few times
 
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mezclar = (lista) =>
@@ -52,13 +44,11 @@
       .sort((a, b) => a.k - b.k)
       .map((x) => x.l);
 
-  // Líneas de cada fichero, o null mientras no está disponible (429 u otro fallo)
   const porFuente = FUENTES.map(() => null);
   const intentos = FUENTES.map(() => 0);
   let montada = false;
   let actualizar = () => {};
 
-  /* ----- Quitar comentarios respetando cadenas y plantillas ----- */
   function quitarComentarios(codigo) {
     let salida = "";
     let i = 0;
@@ -99,7 +89,6 @@
       .replace(/^\n+|\n+$/g, "");
   }
 
-  /* ----- Recortar el bloque entre el marcador de inicio y el de fin ----- */
   function recortar(codigo, inicio, fin) {
     const lineas = codigo.replace(/\r/g, "").split("\n");
     const a = lineas.findIndex((l) => l.includes(inicio));
@@ -109,13 +98,12 @@
     return lineas.slice(a, b + 1).join("\n");
   }
 
-  /* ----- Un solo pedido por URL en la página, aunque lo usen varios scripts ----- */
   const pedidos = (window.__codigoPedidos = window.__codigoPedidos || new Map());
 
   function leer(url) {
     if (!pedidos.has(url)) {
       const pedido = pedir(url).catch((error) => {
-        // El fallo no se queda guardado: el siguiente intento vuelve a pedirlo
+        // Do not keep the failed promise: the next attempt fetches again
         pedidos.delete(url);
         throw error;
       });
@@ -140,7 +128,6 @@
     }
   }
 
-  /* ----- Sesión: lo ya leído no se vuelve a pedir en la página siguiente ----- */
   function desdeSesion() {
     try {
       return JSON.parse(sessionStorage.getItem(CLAVE) || "null");
@@ -153,16 +140,14 @@
     try {
       sessionStorage.setItem(CLAVE, JSON.stringify(porFuente));
     } catch {
-      // Sin sesión disponible el fondo funciona igual, sin caché
+      // No session storage: the background works the same, without a cache
     }
   }
 
-  /* ----- Líneas disponibles ahora mismo ----- */
   function lineasDisponibles() {
     return porFuente.filter(Boolean).flat().filter((l) => l.trim().length > 6);
   }
 
-  /* ----- Se llama cada vez que un fichero entra o sale del fondo ----- */
   function publicar() {
     const lineas = lineasDisponibles();
     if (!montada) {
@@ -176,7 +161,6 @@
     guardarSesion();
   }
 
-  /* ----- Pedir un fichero; si falla, sale del fondo y se programa otro intento ----- */
   async function traer(i) {
     const f = FUENTES[i];
     try {
@@ -192,8 +176,7 @@
     publicar();
   }
 
-  // Con 429 se reintenta siempre, con esperas que crecen hasta el tope.
-  // Otros fallos (red, marcador que no aparece) se reintentan unas pocas veces.
+  // On 429 retry forever with growing waits up to the cap; other failures only a few times
   function programarReintento(i, error) {
     intentos[i] += 1;
     if (error.status !== 429 && intentos[i] > REINTENTOS_OTROS) return;
@@ -201,7 +184,6 @@
     setTimeout(() => traer(i), espera);
   }
 
-  /* ----- Arranque: primero lo que ya está en la sesión, después lo que falta ----- */
   function arrancarFuentes() {
     const guardadas = desdeSesion();
     if (Array.isArray(guardadas)) {
@@ -216,7 +198,6 @@
     });
   }
 
-  /* ----- Montar la capa de fondo ----- */
   function montarCapa() {
     const capa = document.createElement("div");
     capa.className = "codigo-fondo";
@@ -237,8 +218,6 @@
       filas.push(fila);
     }
 
-    // Cada fila toma una línea distinta, en orden aleatorio. La lista se
-    // actualiza cuando un fichero entra o sale del fondo
     let elegidas = mezclar(lineas);
     let siguiente = 0;
     const tomar = () => {
@@ -256,11 +235,9 @@
     });
 
     if (quieto.matches) {
-      return; // reducir movimiento: líneas estáticas, sin desplazamiento
+      return;
     }
 
-    // Desplazamiento continuo; cuando una fila sale por la izquierda,
-    // vuelve a entrar por la derecha con una línea nueva
     let ultimo = performance.now();
     let activo = true;
     const posiciones = filas.map(() => 0);
@@ -284,7 +261,6 @@
       requestAnimationFrame(paso);
     }
 
-    // Lo que no se ve no gasta: se para si la pestaña queda oculta
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         activo = false;
@@ -295,14 +271,12 @@
       }
     });
 
-    // Fila inicial repartida por la pantalla para que no empiece todo junto
     filas.forEach((fila, i) => {
       posiciones[i] = window.innerWidth * (i / filas.length);
     });
     requestAnimationFrame(paso);
   }
 
-  // En pantallas estrechas el texto ocupa todo el ancho: no se pide ni se monta nada
   if (!window.matchMedia("(max-width: 560px)").matches) {
     arrancarFuentes();
   }

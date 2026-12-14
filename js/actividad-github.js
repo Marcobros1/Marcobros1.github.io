@@ -1,11 +1,3 @@
-/* ============================================
-   "Últimamente en GitHub": las últimas interacciones públicas de Marcobros1.
-   Qué cuenta y cómo se dice cada una: docs/specs/actividad-github.md.
-   La web pregunta a GitHub desde el navegador de quien la visita, sin servidor ni
-   token. Sin token GitHub deja 60 peticiones por hora a cada visitante, así que
-   la respuesta ya procesada se guarda 10 minutos en sessionStorage.
-   Las funciones puras se exportan para los tests (tests/actividad-github.test.mjs).
-   ============================================ */
 (() => {
   "use strict";
 
@@ -18,9 +10,6 @@
   const DIA = 24 * HORA;
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-  // ---------- Qué dice cada evento de GitHub ----------
-
-  // Mis repositorios van sin "Marcobros1/"; los de otras personas, con su dueño
   function nombreCorto(repositorio) {
     const prefijo = `${USUARIO}/`;
     return repositorio.startsWith(prefijo) ? repositorio.slice(prefijo.length) : repositorio;
@@ -74,7 +63,7 @@
     return linea(evento, "Comenté en el", `PR #${pullRequest.number}`, comment.html_url);
   }
 
-  // En GitHub un comentario suelto de un PR llega como comentario de issue
+  // GitHub reports a plain PR comment as an issue comment
   function deComentarioEnIssue(evento) {
     const { action, comment, issue } = evento.payload;
     if (action !== "created") return null;
@@ -89,7 +78,6 @@
     return null;
   }
 
-  // Los demás eventos (borrar ramas, estrellas, forks, asignaciones) no cuentan
   const DESCRIPTORES = new Map([
     ["PushEvent", dePush],
     ["PullRequestEvent", dePullRequest],
@@ -104,7 +92,6 @@
     return describir ? describir(evento) : null;
   }
 
-  // Las últimas interacciones que cuentan, de la más nueva a la más vieja, sin agrupar
   function ultimasInteracciones(eventos, cuantas) {
     if (!Array.isArray(eventos)) return [];
     return eventos
@@ -113,8 +100,6 @@
       .sort((una, otra) => Date.parse(otra.fecha) - Date.parse(una.fecha))
       .slice(0, cuantas);
   }
-
-  // ---------- Cuándo ----------
 
   function inicioDelDia(fecha) {
     const dia = new Date(fecha);
@@ -140,7 +125,7 @@
   }
   if (typeof document === "undefined") return;
 
-  // ---------- Caché de 10 minutos por sesión ----------
+  // Without a token GitHub allows 60 requests per hour per visitor, so the result is cached for 10 minutes
   const CLAVE_CACHE = "actividad-github";
   const DURACION_CACHE = 10 * MINUTO;
 
@@ -158,7 +143,7 @@
     try {
       sessionStorage.setItem(CLAVE_CACHE, JSON.stringify({ cuando: Date.now(), lineas }));
     } catch (error) {
-      // Sin almacenamiento (modo privado o cuota llena): se pregunta de nuevo la próxima vez
+      // No storage (private mode or full quota): fetch again next time
     }
   }
 
@@ -173,8 +158,7 @@
     return lineas;
   }
 
-  // ---------- Pintar la lista ----------
-  // Todo con createElement y textContent: nada de lo que devuelve GitHub entra como HTML
+  // createElement and textContent only: nothing GitHub returns is inserted as HTML
 
   function crearElemento(etiqueta, clase, texto) {
     const elemento = document.createElement(etiqueta);

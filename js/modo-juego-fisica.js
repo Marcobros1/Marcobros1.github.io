@@ -1,50 +1,32 @@
-// ============================================
-// Modo juego: física pura, sin DOM.
-//
-// Script clásico: en el navegador queda en window.ModoJuegoFisica y en Node
-// en module.exports, así se prueba con node --test sin bundler.
-// Unidades: píxeles y segundos. El eje y crece hacia abajo, como en la página.
-// Ninguna función modifica el cuerpo que recibe: devuelven uno nuevo.
-//
-// Orden de lectura:
-//   1. CONFIG: los números que dan el tacto al salto.
-//   2. paso(): un fotograma corriendo y saltando, una regla por función.
-//   3. buscarApoyo(): cuándo una plataforma sostiene al personaje.
-//   4. El gancho: buscarAncla, engancharse, pasoColgado y soltarGancho.
-// ============================================
 (function (raiz) {
   "use strict";
 
-  // ---------- Reglas ----------
+  // Units are px and seconds, and y grows downward. Functions return a new body instead of mutating it.
 
-  // Valores afinados jugando: salto alto y corto, caída algo más rápida que la subida.
-  // vx y vy son la velocidad horizontal y vertical del cuerpo, en px/s.
   const CONFIG = {
-    gravedad: 2400,        // px/s²
-    caidaMaxima: 1100,     // px/s, velocidad terminal
-    salto: 900,            // px/s de impulso inicial: unos 170 px de altura con el botón mantenido
-    corteSalto: 0.45,      // al soltar subiendo, la velocidad vertical se multiplica por esto
-    velocidad: 340,        // px/s en horizontal
-    aceleracion: 2600,     // px/s² en el suelo
-    aceleracionAire: 1600, // px/s² en el aire: menos control, sin quitarlo del todo
-    frenado: 3000,         // px/s² al soltar la dirección
-    coyote: 0.1,           // s en los que aún se puede saltar tras dejar un borde
-    buffer: 0.12,          // s que se recuerda una pulsación hecha antes de tocar suelo
-    margenApoyo: 6,        // px: las plataformas que suben un poco con el scroll no tiran al personaje
-    alcanceGancho: 380,    // px desde el centro del personaje hasta el punto de enganche
-    impulsoGancho: 900,    // px/s² que da la dirección pulsada mientras se cuelga
-    recogerGancho: 260,    // px/s al recoger o soltar cuerda con arriba y abajo
+    gravedad: 2400,
+    caidaMaxima: 1100,
+    salto: 900,            // about 170 px high with the button held
+    corteSalto: 0.45,      // vertical speed multiplier when released while rising
+    velocidad: 340,
+    aceleracion: 2600,
+    aceleracionAire: 1600,
+    frenado: 3000,
+    coyote: 0.1,           // s after leaving an edge in which a jump still works
+    buffer: 0.12,          // s that a press made before landing is remembered
+    margenApoyo: 6,        // px: platforms that rise slightly with the scroll do not drop the player
+    alcanceGancho: 380,
+    impulsoGancho: 900,
+    recogerGancho: 260,
     cuerdaMinima: 90,
   };
 
-  // Un ancla tiene que estar al menos esto por encima del centro del personaje
   const ALTURA_MINIMA_ANCLA = 10;
-  // Sin ratón, se acepta un ancla un poco por detrás de la mirada: las que quedan casi encima
   const MARGEN_ANCLA_DETRAS = 60;
-  // Dos alturas que difieren menos de esto son la misma (las plataformas se miden con decimales)
+  // Platforms are measured with decimals, so heights closer than this are equal
   const MISMA_ALTURA = 1;
 
-  // tiempoAire empieza en infinito: un cuerpo que nace en el aire no tiene coyote time
+  // tiempoAire starts at Infinity, so a body spawned mid-air gets no coyote time
   function crearCuerpo({ x, y, ancho, alto }) {
     return {
       x, y, ancho, alto,
@@ -52,22 +34,15 @@
       enSuelo: false,
       tiempoAire: Infinity,
       buffer: 0,
-      saltoAntes: false, // estado del botón en el paso anterior, para detectar la pulsación
+      saltoAntes: false,
       cortado: false,
       apoyo: null,
-      atravesarY: null, // borde de la plataforma que se está atravesando hacia abajo
+      atravesarY: null,
     };
   }
 
-  // ---------- Correr y saltar ----------
-
-  /* Un paso de dt segundos.
-     entrada: { eje: -1 | 0 | 1, salto: botón de salto pulsado, bajar: abajo pulsado }
-     plataformas: [{ x, y, ancho, tipo }] en coordenadas de página.
-     Se compara por la altura del borde y no por referencia: en el navegador las
-     plataformas se vuelven a medir y son objetos nuevos en cada fotograma */
+  // Platforms are compared by edge height, not by reference: the browser re-measures them as new objects every frame
   function paso(cuerpo, entrada, plataformas, dt, cfg = CONFIG) {
-    // Las funciones de abajo modifican esta copia, nunca el cuerpo recibido
     const nuevo = { atravesarY: null, ...cuerpo };
     if (nuevo.enSuelo) nuevo.tiempoAire = 0;
 
@@ -95,8 +70,7 @@
     return nuevo;
   }
 
-  /* Al pulsar abajo (no al mantenerlo, o bajaría todas de golpe) la plataforma
-     pisada deja de contar hasta que los pies la pasan. El suelo es sólido y no se atraviesa */
+  // Only on press, not hold, or it would drop through every platform at once. The ground is solid
   function bajarAtraves(cuerpo, bajar, cfg) {
     const bajarPulsado = Boolean(bajar) && !cuerpo.bajarAntes;
     cuerpo.bajarAntes = Boolean(bajar);
@@ -109,7 +83,6 @@
     if (piesPorDebajo) cuerpo.atravesarY = null;
   }
 
-  // Acelera hacia la velocidad pedida, con menos agarre en el aire
   function acelerarEnHorizontal(cuerpo, eje, dt, cfg) {
     const agarre = agarreHorizontal(cuerpo, eje, cfg);
     cuerpo.vx = acercar(cuerpo.vx, eje * cfg.velocidad, agarre * dt);
@@ -121,20 +94,18 @@
     return cfg.aceleracionAire;
   }
 
-  // Acerca un valor a otro sin pasarse
   function acercar(valor, objetivo, cantidad) {
     if (valor < objetivo) return Math.min(valor + cantidad, objetivo);
     return Math.max(valor - cantidad, objetivo);
   }
 
   function saltar(cuerpo, salto, dt, cfg) {
-    // Jump buffer: solo la pulsación (no mantener) carga el salto, y caduca a los cfg.buffer segundos
+    // Jump buffer: only the press (not holding) loads the jump, and it expires after cfg.buffer seconds
     const pulsado = salto && !cuerpo.saltoAntes;
     cuerpo.saltoAntes = salto;
     cuerpo.buffer = pulsado ? cfg.buffer : Math.max(0, cuerpo.buffer - dt);
 
-    // Coyote time: unos milisegundos de margen para saltar tras dejar el borde, como
-    // en los plataformas clásicos. tiempoAire pasa a infinito al saltar: así no se salta dos veces
+    // Coyote time. tiempoAire goes to Infinity on jump, so it cannot jump twice
     const puedeSaltar = cuerpo.enSuelo || cuerpo.tiempoAire < cfg.coyote;
     if (cuerpo.buffer > 0 && puedeSaltar) {
       cuerpo.vy = -cfg.salto;
@@ -144,7 +115,7 @@
       cuerpo.cortado = false;
     }
 
-    // Salto variable: soltar mientras sube recorta la velocidad una sola vez
+    // Variable jump: releasing while rising cuts the speed once
     const subiendo = cuerpo.vy < 0;
     if (!salto && subiendo && !cuerpo.cortado) {
       cuerpo.vy *= cfg.corteSalto;
@@ -152,18 +123,12 @@
     }
   }
 
-  // Una cinta transportadora suma su velocidad mientras se está encima
   function velocidadDeLaCinta(cuerpo) {
     const sobreCinta = cuerpo.enSuelo && cuerpo.apoyo && cuerpo.apoyo.cinta;
     return sobreCinta ? cuerpo.apoyo.cinta : 0;
   }
 
-  // ---------- Apoyo ----------
-
-  /* Plataformas de una dirección: solo cuenta su borde superior y solo bajando.
-     Se compara dónde estaban los pies antes y después del paso, así una caída
-     rápida no atraviesa una plataforma entre dos fotogramas. Si varias se
-     cruzan en el mismo paso, gana la más alta */
+  // Compare the feet before and after the step, so a fast fall cannot tunnel through a platform. The highest one wins
   function buscarApoyo(cuerpo, piesAntes, plataformas, cfg) {
     const piesDespues = cuerpo.y + cuerpo.alto;
     let mejor = null;
@@ -185,8 +150,6 @@
     return cuerpo.atravesarY !== null && Math.abs(plataforma.y - cuerpo.atravesarY) < MISMA_ALTURA;
   }
 
-  /* La tarjeta de proyecto que el cuerpo pisa ahora mismo, o null.
-     Decide el centro del cuerpo: con un pie en cada tarjeta, la del centro */
   function proyectoDebajo(cuerpo, plataformas) {
     if (!cuerpo.enSuelo) return null;
     const pies = cuerpo.y + cuerpo.alto;
@@ -199,20 +162,13 @@
     return null;
   }
 
-  // ---------- Gancho ----------
-
-  /* Péndulo con el ángulo como estado: ángulo 0 es colgar en vertical, positivo
-     hacia la derecha. Integrar el ángulo (Euler semiimplícito) conserva la
-     energía mucho mejor que mover la caja y corregirla contra la cuerda.
-     gancho: { ancla, largo, angulo, omega }; omega es la velocidad angular en rad/s */
+  // Pendulum with the angle as state: 0 hangs vertically, positive is to the right.
+  // Semi-implicit Euler on the angle conserves energy far better than correcting the box against the rope.
 
   function centroDe(cuerpo) {
     return { x: cuerpo.x + cuerpo.ancho / 2, y: cuerpo.y + cuerpo.alto / 2 };
   }
 
-  /* El punto de enganche al que va el gancho. Solo por encima del centro y al
-     alcance. Con `punto` (clic del ratón), el más cercano a ese punto; sin él,
-     el más cercano por delante (o casi encima) en la dirección de la mirada */
   function buscarAncla(cuerpo, anclas, mirando, punto, cfg = CONFIG) {
     const centro = centroDe(cuerpo);
     let mejor = null;
@@ -234,20 +190,18 @@
     return mejor;
   }
 
-  // Engancharse conserva la parte de la velocidad que es tangente a la cuerda
+  // Hooking keeps only the velocity component tangent to the rope
   function engancharse(cuerpo, ancla) {
     const centro = centroDe(cuerpo);
     const desdeAnclaX = centro.x - ancla.x;
     const desdeAnclaY = centro.y - ancla.y;
-    // Mínimo de 1 px: un largo 0 dividiría por cero al calcular omega
+    // At least 1 px: a zero length would divide by zero when computing omega
     const largo = Math.max(1, Math.hypot(desdeAnclaX, desdeAnclaY));
     const angulo = Math.atan2(desdeAnclaX, desdeAnclaY);
     const velocidadTangente = cuerpo.vx * Math.cos(angulo) - cuerpo.vy * Math.sin(angulo);
     return { ancla, largo, angulo, omega: velocidadTangente / largo };
   }
 
-  /* Un paso colgado. entrada: { eje, subir, bajar }. Devuelve el cuerpo y el
-     gancho; el gancho es null si al balancearse se aterriza en una plataforma */
   function pasoColgado(cuerpo, gancho, entrada, plataformas, dt, cfg = CONFIG) {
     const nuevoGancho = { ...gancho };
     recogerOSoltarCuerda(nuevoGancho, entrada, dt, cfg);
@@ -276,7 +230,7 @@
     if (entrada.bajar) gancho.largo = Math.min(cfg.alcanceGancho, gancho.largo + cambio);
   }
 
-  // La gravedad tira hacia la vertical y la dirección pulsada empuja en la tangente
+  // Gravity pulls towards the vertical and the input pushes along the tangent
   function balancear(gancho, eje, dt, cfg) {
     const tiraGravedad = -cfg.gravedad * Math.sin(gancho.angulo);
     const empujaJugador = eje * cfg.impulsoGancho * Math.cos(gancho.angulo);
@@ -285,7 +239,6 @@
     gancho.angulo += gancho.omega * dt;
   }
 
-  // Pone el centro del cuerpo en el extremo de la cuerda, con la velocidad tangente
   function colocarEnLaCuerda(cuerpo, gancho) {
     const seno = Math.sin(gancho.angulo);
     const coseno = Math.cos(gancho.angulo);
@@ -295,7 +248,6 @@
     cuerpo.vy = -gancho.largo * gancho.omega * seno;
   }
 
-  // Al soltar, el cuerpo sigue con la velocidad que llevaba: sin coyote ni salto guardado
   function soltarGancho(cuerpo) {
     return { ...cuerpo, enSuelo: false, apoyo: null, tiempoAire: Infinity, buffer: 0, cortado: true };
   }

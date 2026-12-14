@@ -1,16 +1,8 @@
-/* ============================================
-   Modo juego (js/modo-juego.js)
-   Botón "Jugar" de la cabecera, personaje, resaltado de la tarjeta pisada y
-   la tira de controles. Todo cuelga de html.modo-juego o se crea al activar,
-   así que al salir la página queda exactamente como estaba.
-   ============================================ */
-
-/* ---------- Botón de la cabecera: el mismo mono que los enlaces ---------- */
 .jugar {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  /* Separa el ▶ del texto: en un flex, el espacio del span se pierde */
+  /* In a flex container the space after the span collapses, so the gap is explicit */
   gap: 0.5em;
   min-height: 44px;
   margin-left: var(--space-lg);
@@ -36,31 +28,19 @@
   color: var(--color-accent);
 }
 
-/* Activo: relleno en cobalto, la única señal fuerte mientras se juega */
 .jugar[aria-pressed="true"] {
   border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-accent-ink);
 }
 
-/* Sin el botón en dos casos:
-   - Pantallas táctiles sin ratón ni trackpad: el modo se juega con teclado.
-     Unos controles en pantalla taparían el contenido a 390 px y competirían
-     con el gesto de scroll.
-   - Ventanas de menos de 761 px: los cuatro enlaces ya llenan la fila de la
-     cabecera y el botón se montaría sobre "Contacto" */
+/* Hidden on touch-only screens (the mode is keyboard-driven) and below 761 px, where it would overlap "Contacto" */
 @media not (any-pointer: fine), (max-width: 760px) {
   .jugar {
     display: none;
   }
 }
 
-/* ============================================
-   Capa del nivel
-   Paleta fija, el azul noche de la sección Contacto: el nivel no cambia de
-   tono según la sección que haya debajo. Contraste comprobado: tinta 96%
-   sobre #070b16 y cobalto claro 80% para el acento.
-   ============================================ */
 .nivel {
   --nivel-fondo: #070b16;
   --nivel-tinta: oklch(96% 0.01 250);
@@ -84,7 +64,6 @@
   inset: 0;
 }
 
-/* ---------- Parallax: tres capas de caracteres ---------- */
 .nivel-fondo {
   position: absolute;
   top: 0;
@@ -96,7 +75,6 @@
   will-change: transform;
 }
 
-/* Lejos: relieve de glifos, como el retrato ASCII del hero */
 .nivel-fondo--glifos {
   top: 6vh;
   font-size: 15px;
@@ -105,7 +83,6 @@
   color: oklch(24% 0.045 260);
 }
 
-/* Medio: líneas de código real de los repositorios */
 .nivel-fondo--codigo {
   top: 14vh;
   font-size: 13px;
@@ -113,7 +90,6 @@
   color: oklch(30% 0.055 258);
 }
 
-/* Cerca: las reglas de "=" de la navegación */
 .nivel-fondo--reglas {
   top: 30vh;
   font-size: 16px;
@@ -123,7 +99,6 @@
   opacity: 0.35;
 }
 
-/* ---------- Mundo: todo se coloca con transform en coordenadas del nivel ---------- */
 .nivel-mundo {
   position: absolute;
   top: 0;
@@ -157,7 +132,6 @@
   opacity: 0.5;
 }
 
-/* Introducción: el nombre del titular, cada palabra sobre su propio escalón */
 .nivel-palabra {
   margin: 0;
   padding-top: 4px;
@@ -183,16 +157,12 @@
   color: var(--nivel-tinta-2);
 }
 
-/* ---------- Escenarios de cada proyecto ----------
-   Todas las plataformas nuevas son reglas finas, como los peldaños: el
-   carácter lo da su movimiento y su colocación, no el dibujo */
 .nivel-plat {
   height: 2px;
   background: var(--nivel-tinta-2);
   will-change: transform;
 }
 
-/* RANDOMAZER: celdas del laberinto con sus muros como glifos de caja */
 .nivel-plat--laberinto {
   background: var(--nivel-tinta);
 }
@@ -209,7 +179,6 @@
   background: var(--nivel-acento);
 }
 
-/* Pied Piper VR: flotan, así que llevan una sombra de punto debajo */
 .nivel-plat--flotante {
   height: 3px;
   background: var(--nivel-acento);
@@ -224,7 +193,6 @@
   color: var(--nivel-regla);
 }
 
-/* BRLoop: cada plataforma es una muestra de la onda */
 .nivel-plat--onda {
   height: 3px;
   background: var(--nivel-acento);
@@ -240,7 +208,6 @@
   opacity: 0.6;
 }
 
-/* Pixelizador: bloques cuadrados */
 .nivel-plat--bloque {
   height: 60px;
   border-top: 2px solid var(--nivel-tinta);
@@ -272,8 +239,7 @@
   will-change: transform;
 }
 
-/* Your Mask: la máscara de caracteres tapa la cara mientras se está en su estación.
-   El jugador ya es position: absolute (.nivel-mundo > *), así que sirve de referencia */
+/* The player is already position: absolute (.nivel-mundo > *), so it is the containing block */
 .juego-jugador__mascara {
   position: absolute;
   top: 8px;
@@ -293,7 +259,6 @@
   display: none;
 }
 
-/* Pixelizador: la cara se reduce a 16 x 16 y el fondo cambia a bloques */
 .juego-jugador__sprite.is-pixel {
   image-rendering: pixelated;
 }
@@ -315,7 +280,6 @@
   opacity: 0.15;
 }
 
-/* ---------- Gancho: puntos de enganche y cuerda ---------- */
 .nivel-ancla {
   width: 24px;
   height: 24px;
@@ -325,7 +289,6 @@
   cursor: crosshair;
 }
 
-/* El punto al que iría el gancho ahora mismo: en cobalto */
 .nivel-ancla.is-alcance {
   border-color: var(--nivel-acento);
   box-shadow: 0 0 0 6px oklch(80% 0.11 254 / 0.18);
@@ -347,7 +310,6 @@
   background: var(--nivel-tinta);
 }
 
-/* ---------- Jefe final ---------- */
 .nivel-plat--jefe {
   height: 3px;
   background: var(--nivel-tinta);
@@ -374,13 +336,11 @@
   color: var(--nivel-acento);
 }
 
-/* ---------- Secciones de ritmo ---------- */
 .nivel-plat--escalon {
   height: 3px;
   background: var(--nivel-tinta);
 }
 
-/* Cinta: flechas que dicen hacia dónde empuja */
 .nivel-plat--cinta {
   height: 3px;
   background: var(--nivel-acento);
@@ -403,8 +363,7 @@
   color: var(--nivel-tinta);
 }
 
-/* Tramo oscuro: el agujero de luz es un degradado radial con un borde
-   enorme del color del fondo; mover el agujero es solo un transform */
+/* The light hole is a radial gradient with a huge background-coloured border, so moving it is only a transform */
 .nivel-oscuridad {
   position: absolute;
   inset: 0;
@@ -430,9 +389,6 @@
   will-change: transform;
 }
 
-/* ---------- Peligros ---------- */
-/* Enemigos: valores que rompen programas, en mono y en un rojo apagado que se
-   distingue del cobalto sin añadir un color de marca nuevo */
 .nivel-enemigo {
   z-index: 1;
   margin: 0;
@@ -457,13 +413,10 @@
   background: oklch(80% 0.12 25);
 }
 
-/* Al volver al punto de control, el personaje parpadea medio segundo */
 .juego-jugador.is-golpe {
   opacity: 0.4;
 }
 
-/* ---------- Coleccionables: un corchete de código que guarda un dato ---------- */
-/* Por encima de las estaciones: la ficha de cada una lleva fondo y los taparía */
 .nivel-objeto {
   z-index: 1;
   width: 24px;
@@ -496,7 +449,6 @@
   display: none;
 }
 
-/* ---------- Estaciones ---------- */
 .nivel-estacion {
   width: 540px;
 }
@@ -540,7 +492,6 @@
   top: 134px;
   margin: 0;
   width: 540px;
-  /* Un velo del fondo detrás del texto: el código del parallax pasa por debajo */
   padding: 4px 8px 4px 0;
   background: var(--nivel-fondo);
   box-shadow: 0 0 12px 8px var(--nivel-fondo);
@@ -550,7 +501,6 @@
   color: var(--nivel-tinta-2);
 }
 
-/* La captura es el cartel: su borde superior es la plataforma */
 .nivel-cartel {
   margin: 0;
   overflow: hidden;
@@ -575,7 +525,6 @@
   object-fit: contain;
 }
 
-/* ---------- Meta: Contacto ---------- */
 .nivel-meta__titulo {
   position: absolute;
   top: 24px;
@@ -597,7 +546,6 @@
   background: var(--nivel-acento);
 }
 
-/* ---------- Barra superior: progreso y salida ---------- */
 .nivel-barra {
   position: absolute;
   top: 0;
@@ -651,7 +599,6 @@
   outline-offset: 3px;
 }
 
-/* ---------- Enlaces de Contacto al llegar ---------- */
 .nivel-contacto {
   position: absolute;
   top: 84px;
@@ -702,7 +649,6 @@
   color: var(--nivel-acento);
 }
 
-/* ---------- Personaje ---------- */
 .juego-jugador {
   width: 56px;
   height: 56px;
@@ -716,7 +662,6 @@
   transform-origin: 50% 100%;
 }
 
-/* ---------- Leyenda de teclas y aviso ---------- */
 .juego-hud {
   position: absolute;
   left: var(--space-lg);
@@ -755,8 +700,6 @@
   display: none;
 }
 
-/* Con la capa abierta, la web de debajo no hace scroll y el compañero
-   (que está por encima de las capas modales) se aparta: el personaje ya es Marco */
 html.modo-juego {
   overflow: hidden;
 }

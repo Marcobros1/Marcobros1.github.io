@@ -1,9 +1,3 @@
-/* ============================================
-   Formulario de contacto.
-   Valida los campos y envía el mensaje con Web3Forms, que funciona desde
-   una web estática. Si el envío falla, el aviso da el email directo.
-   Sin JavaScript, el formulario cae a action="mailto:" del HTML.
-   ============================================ */
 (() => {
   "use strict";
 
@@ -20,8 +14,8 @@
   if (!nombre || !email || !mensaje || !aviso || !boton) return;
 
   const DESTINO = "marcodemiguelparga@gmail.com";
-  // La clave de Web3Forms está pensada para ir en el navegador: solo permite enviar
-  // a este destino. Va en base64 para que no la recojan los raspadores con un regex
+  // The Web3Forms key is meant for the browser: it can only send to this address.
+  // base64 keeps scrapers from finding it with a regex.
   const CLAVE = atob("NmI0MDIyMTUtNWM0MC00OGFlLWJlZDctNGM5OGVlYjc0Njli");
   const ESPERA_MAX = 15000;
 
@@ -52,7 +46,6 @@
     return ok;
   }
 
-  // Al corregir un campo marcado, deja de estar marcado
   for (const campo of [nombre, email, mensaje]) {
     campo.addEventListener("input", () => {
       if (campo.getAttribute("aria-invalid") !== "true") return;
@@ -100,7 +93,7 @@
   formulario.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validar()) return;
-    // La trampa solo la rellena un bot: se finge el éxito y no se envía nada
+    // Only a bot fills the honeypot: fake success and send nothing
     if (trampa && trampa.checked) {
       formulario.reset();
       avisar("Mensaje enviado. Te responderé lo antes posible.", "ok");
