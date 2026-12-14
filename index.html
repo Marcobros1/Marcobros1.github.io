@@ -51,24 +51,24 @@
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
   <link rel="stylesheet" href="css/tokens.css?v=24">
   <link rel="stylesheet" href="css/cobalt.css?v=39">
-  <link rel="stylesheet" href="css/santal.css?v=20">
-  <link rel="stylesheet" href="css/tipografia.css?v=20">
+  <link rel="stylesheet" href="css/santal.css?v=21">
+  <link rel="stylesheet" href="css/tipografia.css?v=21">
   <link rel="stylesheet" href="css/game-mode.css?v=15">
-  <link rel="stylesheet" href="css/menu-juego.css?v=15">
-  <script src="js/cobalt.js?v=38" defer></script>
+  <link rel="stylesheet" href="css/game-menu.css?v=16">
+  <script src="js/cobalt.js?v=39" defer></script>
   <script src="js/codigo-fondo.js?v=5" defer></script>
   <script src="js/codigo-en-vivo.js?v=6" defer></script>
   <script src="js/contacto.js?v=2" defer></script>
   <script src="js/copiar-email.js?v=2" defer></script>
-  <script src="js/retrato-ascii.js?v=9" defer></script>
+  <script src="js/ascii-portrait.js?v=10" defer></script>
   <script src="js/estado-apis.js?v=5" defer></script>
   <script src="js/santal.js?v=12" defer></script>
   <script src="js/game-mode-physics.js?v=8" defer></script>
   <script src="js/game-mode-level.js?v=12" defer></script>
   <script src="js/game-mode.js?v=16" defer></script>
-  <script src="js/menu-juego.js?v=12" defer></script>
+  <script src="js/game-menu.js?v=13" defer></script>
   <script src="js/actividad-github.js?v=2" defer></script>
-  <script src="js/videos-tarjetas.js?v=3" defer></script>
+  <script src="js/card-clips.js?v=4" defer></script>
 </head>
 <body>
 
@@ -111,7 +111,7 @@
               <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
               <a class="btn btn--quiet" href="#biografia">Conóceme</a>
             </div>
-            <nav class="menu-principal" aria-label="Selección de nivel" hidden>
+            <nav class="main-menu" aria-label="Selección de nivel" hidden>
               <ul>
                 <li><a href="#biografia">Biografía</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
@@ -121,7 +121,7 @@
           </div>
 
           <!-- Decorative: the corner companion is the portrait with alt text -->
-          <div class="retrato-ascii" aria-hidden="true"></div>
+          <div class="ascii-portrait" aria-hidden="true"></div>
         </div>
       </section>
     </div>
@@ -195,7 +195,7 @@
     </section>
 
 
-    <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo" data-nivel="1" data-siguiente="portfolio" data-titulo-siguiente="Portfolio">
+    <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo" data-level="1" data-next="portfolio" data-next-title="Portfolio">
   <div class="page-head">
         <h2 class="page-head__title" id="biografia-titulo">Biografía</h2>
         <p class="page-head__lead">
@@ -229,24 +229,24 @@
             Fuera del código me pierdo en las buenas historias, ya sea en una película, un buen juego, digital o de mesa. Soy muy melómano, con el heavy metal a la cabeza, y entre semana suelo repartir el tiempo entre el gimnasio y salir a caminar y descubrir sitios nuevos.
           </p>
 
-          <section class="jugador" id="ficha-jugador" aria-label="Ficha de desarrollador" hidden></section>
-          <script type="application/json" id="datos-jugador">
+          <section class="player-card" id="player-card" aria-label="Ficha de desarrollador" hidden></section>
+          <script type="application/json" id="player-data">
             {
-              "perfil": "Ingeniero informático · Software Developer",
-              "estudios": [
+              "profile": "Ingeniero informático · Software Developer",
+              "education": [
                 "Grado en Ingeniería Informática, UPV (2021-2026)",
                 "Bachelor's Degree in ICT, LAB University, Finlandia (2025)",
                 "Bootcamp Full Stack Developer, The Bridge (en curso)"
               ],
-              "idiomas": ["Español: nativo", "Inglés: B2, preparando C1"],
-              "lenguajes": ["C#", "C", "C++", "Python", "Java", "JavaScript", "TypeScript"],
-              "herramientas": ["Unity", "Unity XR", ".NET", "React", "Node.js", "Express", "NestJS", "Flutter", "PostgreSQL", "MongoDB", "MySQL", "OpenCV", "ONNX", "Docker", "AWS", "Git"],
-              "certificaciones": [
+              "spokenLanguages": ["Español: nativo", "Inglés: B2, preparando C1"],
+              "programmingLanguages": ["C#", "C", "C++", "Python", "Java", "JavaScript", "TypeScript"],
+              "tools": ["Unity", "Unity XR", ".NET", "React", "Node.js", "Express", "NestJS", "Flutter", "PostgreSQL", "MongoDB", "MySQL", "OpenCV", "ONNX", "Docker", "AWS", "Git"],
+              "certifications": [
                 "Unity Junior Programmer (Unity, 2026)",
                 "Fundamentos de AWS (Commit Academy, 2026)",
                 "Unity Essentials (Unity, 2026)"
               ],
-              "logros": [
+              "achievements": [
                 "Nota 10 en el TFG (Your Mask)",
                 "Team Lead de un equipo de 7 (Hooking to Top)",
                 "Entregado en plazo a un cliente externo (Hugo's Smoke Sauna)",
@@ -258,39 +258,39 @@
           </script>
 
           <h2 class="bio__heading" id="trayectoria-titulo">Trayectoria</h2>
-          <script type="application/json" id="datos-mapa">
+          <script type="application/json" id="career-map-data">
             [
-              { "lugar": "Alcoy", "desde": "2021", "texto": "Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV", "fechas": "2021-2026" },
-              { "lugar": "Alcoy", "desde": "2021-01", "texto": "Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)", "fechas": "2021-2025" },
-              { "lugar": "Lahti", "desde": "2024-10", "texto": "TFG: Your Mask", "fechas": "oct 2024 - may 2025" },
-              { "lugar": "Lahti", "desde": "2025", "texto": "Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés", "fechas": "2025" },
-              { "lugar": "Lahti", "desde": "2025-01", "texto": "Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo", "fechas": "2025" },
-              { "lugar": "Valencia", "desde": "2026-09", "texto": "Bootcamp Full Stack Developer, The Bridge", "fechas": "desde sept 2026" },
-              { "lugar": "Valencia", "desde": "2026-11", "texto": "Furniro: tienda online en un equipo de 13 personas, con React y NestJS", "fechas": "desde nov 2026" }
+              { "place": "Alcoy", "from": "2021", "text": "Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV", "dates": "2021-2026" },
+              { "place": "Alcoy", "from": "2021-01", "text": "Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)", "dates": "2021-2025" },
+              { "place": "Lahti", "from": "2024-10", "text": "TFG: Your Mask", "dates": "oct 2024 - may 2025" },
+              { "place": "Lahti", "from": "2025", "text": "Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés", "dates": "2025" },
+              { "place": "Lahti", "from": "2025-01", "text": "Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo", "dates": "2025" },
+              { "place": "Valencia", "from": "2026-09", "text": "Bootcamp Full Stack Developer, The Bridge", "dates": "desde sept 2026" },
+              { "place": "Valencia", "from": "2026-11", "text": "Furniro: tienda online en un equipo de 13 personas, con React y NestJS", "dates": "desde nov 2026" }
             ]
           </script>
-          <div class="mapa" id="mapa">
-            <ol class="mapa__lista" aria-labelledby="trayectoria-titulo">
-              <li class="mapa__nivel">
-                <p class="mapa__lugar">Alcoy</p>
-                <ul class="mapa__hitos">
-                  <li><span class="mapa__hito">Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV</span> <span class="mapa__fechas">2021-2026</span></li>
-                  <li><span class="mapa__hito">Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)</span> <span class="mapa__fechas">2021-2025</span></li>
+          <div class="career-map" id="career-map">
+            <ol class="career-map__list" aria-labelledby="trayectoria-titulo">
+              <li class="career-map__level">
+                <p class="career-map__place">Alcoy</p>
+                <ul class="career-map__milestones">
+                  <li><span class="career-map__milestone">Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV</span> <span class="career-map__dates">2021-2026</span></li>
+                  <li><span class="career-map__milestone">Interactive UPV: alumno y, desde 2024, profesor voluntario de Unity (diseño 2D, POO y fundamentos)</span> <span class="career-map__dates">2021-2025</span></li>
                 </ul>
               </li>
-              <li class="mapa__nivel">
-                <p class="mapa__lugar">Lahti</p>
-                <ul class="mapa__hitos">
-                  <li><span class="mapa__hito">TFG: Your Mask</span> <span class="mapa__fechas">oct 2024 - may 2025</span></li>
-                  <li><span class="mapa__hito">Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés</span> <span class="mapa__fechas">2025</span></li>
-                  <li><span class="mapa__hito">Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo</span> <span class="mapa__fechas">2025</span></li>
+              <li class="career-map__level">
+                <p class="career-map__place">Lahti</p>
+                <ul class="career-map__milestones">
+                  <li><span class="career-map__milestone">TFG: Your Mask</span> <span class="career-map__dates">oct 2024 - may 2025</span></li>
+                  <li><span class="career-map__milestone">Bachelor's Degree in ICT, LAB University, cursado íntegramente en inglés</span> <span class="career-map__dates">2025</span></li>
+                  <li><span class="career-map__milestone">Equipo internacional UPV + LAB University: lead developer, code integrator y tech owner, con entrega a un cliente externo</span> <span class="career-map__dates">2025</span></li>
                 </ul>
               </li>
-              <li class="mapa__nivel">
-                <p class="mapa__lugar">Valencia</p>
-                <ul class="mapa__hitos">
-                  <li><span class="mapa__hito">Bootcamp Full Stack Developer, The Bridge</span> <span class="mapa__fechas">desde sept 2026</span></li>
-                  <li><span class="mapa__hito">Furniro: tienda online en un equipo de 13 personas, con React y NestJS</span> <span class="mapa__fechas">desde nov 2026</span></li>
+              <li class="career-map__level">
+                <p class="career-map__place">Valencia</p>
+                <ul class="career-map__milestones">
+                  <li><span class="career-map__milestone">Bootcamp Full Stack Developer, The Bridge</span> <span class="career-map__dates">desde sept 2026</span></li>
+                  <li><span class="career-map__milestone">Furniro: tienda online en un equipo de 13 personas, con React y NestJS</span> <span class="career-map__dates">desde nov 2026</span></li>
                 </ul>
               </li>
             </ol>
@@ -346,7 +346,7 @@
       </section>
     </section>
 
-    <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" data-siguiente="contacto" data-titulo-siguiente="Contacto" aria-labelledby="portfolio-titulo">
+    <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" data-next="contacto" data-next-title="Contacto" aria-labelledby="portfolio-titulo">
   <div class="page-head">
         <h2 class="page-head__title" id="portfolio-titulo">Portfolio</h2>
         <p class="page-head__lead">
@@ -358,7 +358,7 @@
       <section class="casos" aria-labelledby="casos-titulo">
         <h2 class="sr-only" id="casos-titulo">Casos de estudio</h2>
 
-        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask" data-ficha-motor="Unity" data-ficha-equipo="En solitario" data-ficha-rol="Investigación, diseño y desarrollo" data-ficha-dato="Nota 10">
+        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask" data-spec-engine="Unity" data-spec-team="En solitario" data-spec-role="Investigación, diseño y desarrollo" data-spec-fact="Nota 10">
           <header class="caso__cabeza">
             <h3 class="caso__titulo" id="caso-your-mask">Your Mask</h3>
             <p class="caso__resumen">Un plataformero 2D donde cada máscara es una parte de la personalidad del protagonista, y jugar es recomponerla.</p>
@@ -400,7 +400,7 @@
           <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
-        <article class="caso" id="brloop" aria-labelledby="caso-brloop" data-ficha-stack="C, Python y PowerShell" data-ficha-equipo="En solitario" data-ficha-dato="180 pruebas">
+        <article class="caso" id="brloop" aria-labelledby="caso-brloop" data-spec-stack="C, Python y PowerShell" data-spec-team="En solitario" data-spec-fact="180 pruebas">
           <header class="caso__cabeza">
             <h3 class="caso__titulo" id="caso-brloop">BRLoop</h3>
             <p class="caso__resumen">Un reproductor de audio de Wii y GameCube que respeta los puntos de bucle de cada canción, sin convertir el fichero.</p>
@@ -458,7 +458,7 @@
           <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
-        <article class="caso" id="furniro" aria-labelledby="caso-furniro" data-ficha-stack="React, Redux Toolkit, NestJS" data-ficha-equipo="13 personas" data-ficha-rol="Responsable del carril del carrito" data-ficha-dato="Más revisiones del proyecto">
+        <article class="caso" id="furniro" aria-labelledby="caso-furniro" data-spec-stack="React, Redux Toolkit, NestJS" data-spec-team="13 personas" data-spec-role="Responsable del carril del carrito" data-spec-fact="Más revisiones del proyecto">
           <header class="caso__cabeza">
             <h3 class="caso__titulo" id="caso-furniro">Furniro</h3>
             <p class="caso__resumen">Una tienda online de muebles hecha entre 13 personas en el bootcamp, trabajando como en una empresa.</p>
@@ -534,7 +534,7 @@
 
       <section aria-labelledby="indice-title">
         <h2 class="sr-only" id="indice-title">Índice de proyectos</h2>
-        <ul class="indice" data-seleccion>
+        <ul class="indice" data-project-select>
           <li class="indice__fila" data-vista="assets/images/juegos/your-mask.webp?v=1" data-video="assets/videos/demo.mp4">
             <a class="indice__nombre" href="#your-mask">Your Mask</a>
             <span class="indice__tipo">TFG, plataformas 2D</span>
@@ -605,7 +605,7 @@
 
       <section class="projects" aria-label="Juegos">
 
-        <article class="project project--destacado cut" id="hooking-to-top" data-ficha-motor="Unity" data-ficha-equipo="7 personas" data-ficha-rol="Team Lead" data-ficha-dato="Publicado en itch.io">
+        <article class="project project--destacado cut" id="hooking-to-top" data-spec-engine="Unity" data-spec-team="7 personas" data-spec-role="Team Lead" data-spec-fact="Publicado en itch.io">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/hooking-to-top.webp?v=2" alt="Portada de Hooking to Top" width="640" height="360" loading="lazy">
           </div>
@@ -620,7 +620,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="randomazer" data-ficha-motor="Unity" data-ficha-equipo="En solitario" data-ficha-dato="60 FPS">
+        <article class="project cut" id="randomazer" data-spec-engine="Unity" data-spec-team="En solitario" data-spec-fact="60 FPS">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/randomazer.webp?v=2" alt="Portada de RANDOMAZER" width="640" height="360" loading="lazy">
           </div>
@@ -635,7 +635,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="hugos-smoke-sauna" data-ficha-motor="Unity" data-ficha-equipo="4 personas" data-ficha-rol="Programación y sistemas" data-ficha-dato="35 iteraciones">
+        <article class="project cut" id="hugos-smoke-sauna" data-spec-engine="Unity" data-spec-team="4 personas" data-spec-role="Programación y sistemas" data-spec-fact="35 iteraciones">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/hugos-smoke-sauna.webp?v=2" alt="Portada de Hugo&rsquo;s Smoke Sauna" width="640" height="360" loading="lazy">
           </div>
@@ -650,7 +650,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="pied-piper-vr" data-ficha-motor="Unity XR" data-ficha-dato="60 FPS en Meta Quest 3">
+        <article class="project cut" id="pied-piper-vr" data-spec-engine="Unity XR" data-spec-fact="60 FPS en Meta Quest 3">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/pied-piper-vr.webp?v=2" alt="Portada de Pied Piper VR" width="640" height="360" loading="lazy">
           </div>
@@ -665,7 +665,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="eternal-waves" data-ficha-motor="Unity" data-ficha-dato="Oleadas de 20 minutos">
+        <article class="project cut" id="eternal-waves" data-spec-engine="Unity" data-spec-fact="Oleadas de 20 minutos">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/eternal-waves.webp?v=2" alt="Portada de Eternal Waves of Realism" width="640" height="360" loading="lazy">
           </div>
@@ -680,7 +680,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="game-gallery" data-ficha-motor="Unity" data-ficha-dato="Publicado en itch.io">
+        <article class="project cut" id="game-gallery" data-spec-engine="Unity" data-spec-fact="Publicado en itch.io">
           <div class="project__media project__media--portada">
             <img src="assets/images/juegos/game-gallery.webp?v=1" alt="Sala de la galería 3D con las portadas de RANDOMAZER y Eternal Waves of Realism colgadas en la pared" width="1280" height="718" loading="lazy">
           </div>
@@ -705,7 +705,7 @@
 
       <section class="projects" aria-label="Software">
 
-        <article class="project cut" id="rastro" data-ficha-stack="React 19, Express 5, MongoDB" data-ficha-dato="8 endpoints">
+        <article class="project cut" id="rastro" data-spec-stack="React 19, Express 5, MongoDB" data-spec-fact="8 endpoints">
           <div class="project__media project__media--portada">
             <img src="assets/images/software/rastro-web.webp?v=1" alt="Listado de anuncios de Rastro con filtros por categoría, ciudad y precio" width="1197" height="673" loading="lazy">
           </div>
@@ -725,7 +725,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="pixelizador" data-ficha-stack="Python, OpenCV, ONNX" data-ficha-dato="~60 FPS en RX 6800M">
+        <article class="project cut" id="pixelizador" data-spec-stack="Python, OpenCV, ONNX" data-spec-fact="~60 FPS en RX 6800M">
           <div class="project__media project__media--portada project__media--sprite">
             <picture>
               <source srcset="assets/images/software/pixelizador-quieto.webp?v=1" media="(prefers-reduced-motion: reduce)">
@@ -744,7 +744,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="fitval-web" data-ficha-stack="React 19, TypeScript, NestJS">
+        <article class="project cut" id="fitval-web" data-spec-stack="React 19, TypeScript, NestJS">
           <div class="project__media project__media--portada">
             <img src="assets/images/software/fitval-web.webp?v=1" alt="Página de planes de FitVal con cuatro tarifas mensuales de gimnasio" width="1197" height="673" loading="lazy">
           </div>
@@ -763,7 +763,7 @@
           </div>
         </article>
 
-        <article class="project cut" id="sql-gimnasio" data-ficha-stack="PostgreSQL" data-ficha-dato="8 tablas">
+        <article class="project cut" id="sql-gimnasio" data-spec-stack="PostgreSQL" data-spec-fact="8 tablas">
           <div class="project__body">
             <h3 class="project__title">sql-gimnasio</h3>
             <p class="project__desc">
@@ -908,15 +908,15 @@
 
   <footer class="site-footer tono--pie">
     <div class="site-footer__inner container">
-      <section class="creditos" aria-label="Créditos">
-        <p class="creditos__rotulo">Créditos</p>
-        <dl class="creditos__lista">
+      <section class="credits" aria-label="Créditos">
+        <p class="credits__label">Créditos</p>
+        <dl class="credits__list">
           <div><dt>Diseño y código</dt><dd>Marco de Miguel Parga</dd></div>
           <div><dt>Tipografías</dt><dd>Instrument Serif, Instrument Sans y Geist Mono</dd></div>
           <div><dt>Hecho con</dt><dd>HTML, CSS y JavaScript, sin frameworks</dd></div>
           <div><dt>Sonido</dt><dd>Sintetizado en el navegador con Web Audio</dd></div>
         </dl>
-        <p class="creditos__fin">Gracias por ver.</p>
+        <p class="credits__end">Gracias por ver.</p>
       </section>
       <p>&copy; 2026 Marco de Miguel Parga</p>
       <p>Looking cool, developer.</p>

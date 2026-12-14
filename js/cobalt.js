@@ -70,8 +70,8 @@
       const medidas = (sel) => [...hero.querySelectorAll(sel)]
         .map((el) => el.getBoundingClientRect())
         .filter((rect) => rect.width > 0 && rect.height > 0);
-      huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn, .menu-principal a"))];
-      const tarjeta = medidas(".hero__escenario, .retrato-ascii");
+      huecos = [caja(medidas("h1, .hero__sub, .hero__actions .btn, .main-menu a"))];
+      const tarjeta = medidas(".hero__escenario, .ascii-portrait");
       if (tarjeta.length) huecos.push(caja(tarjeta));
 
       mascaras = new Float32Array(columnas * filas);
@@ -248,7 +248,7 @@
 
   function iniciarIndice() {
     const lista = document.querySelector(".indice");
-    if (!lista || !punteroFino.matches || lista.hasAttribute("data-seleccion")) return;
+    if (!lista || !punteroFino.matches || lista.hasAttribute("data-project-select")) return;
 
     const caja = document.createElement("div");
     caja.className = "indice__vista";

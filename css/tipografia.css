@@ -123,9 +123,9 @@ h3,
   text-transform: uppercase;
 }
 
-.retrato-ascii {
-  --retrato-piel: oklch(62% 0.12 256);
-  --retrato-oscuro: var(--color-ink);
+.ascii-portrait {
+  --portrait-skin: oklch(62% 0.12 256);
+  --portrait-dark: var(--color-ink);
   justify-self: center;
   width: min(100%, 460px);
   aspect-ratio: 1;
@@ -136,26 +136,26 @@ h3,
   transition: opacity 600ms var(--ease-out);
 }
 
-.retrato-ascii.is-listo {
+.ascii-portrait.is-ready {
   opacity: 1;
 }
 
-.retrato-ascii__lienzo {
+.ascii-portrait__canvas {
   display: block;
 }
 
-html:not(.js) .retrato-ascii {
+html:not(.js) .ascii-portrait {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .retrato-ascii {
+  .ascii-portrait {
     transition: none;
   }
 }
 
 @media (max-width: 960px) {
-  .retrato-ascii {
+  .ascii-portrait {
     width: min(100%, 320px);
     margin-top: var(--space-xl);
   }
