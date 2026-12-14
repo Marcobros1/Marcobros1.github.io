@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="css/cobalt.css?v=39">
   <link rel="stylesheet" href="css/santal.css?v=20">
   <link rel="stylesheet" href="css/tipografia.css?v=20">
-  <link rel="stylesheet" href="css/modo-juego.css?v=14">
+  <link rel="stylesheet" href="css/game-mode.css?v=15">
   <link rel="stylesheet" href="css/menu-juego.css?v=15">
   <script src="js/cobalt.js?v=38" defer></script>
   <script src="js/codigo-fondo.js?v=5" defer></script>
@@ -63,9 +63,9 @@
   <script src="js/retrato-ascii.js?v=9" defer></script>
   <script src="js/estado-apis.js?v=5" defer></script>
   <script src="js/santal.js?v=12" defer></script>
-  <script src="js/modo-juego-fisica.js?v=7" defer></script>
-  <script src="js/modo-juego-nivel.js?v=11" defer></script>
-  <script src="js/modo-juego.js?v=15" defer></script>
+  <script src="js/game-mode-physics.js?v=8" defer></script>
+  <script src="js/game-mode-level.js?v=12" defer></script>
+  <script src="js/game-mode.js?v=16" defer></script>
   <script src="js/menu-juego.js?v=12" defer></script>
   <script src="js/actividad-github.js?v=2" defer></script>
   <script src="js/videos-tarjetas.js?v=3" defer></script>
@@ -91,11 +91,11 @@
       </nav>
 
       <!-- Hidden until the script enables it, so without JavaScript there is no dead button -->
-      <button class="jugar" type="button" aria-pressed="false" aria-describedby="juego-ayuda" hidden><span aria-hidden="true">▶</span>Modo juego</button>
-      <p class="sr-only" id="juego-ayuda">Convierte la página en un nivel de plataformas que se juega con el teclado.</p>
+      <button class="game-mode-button" type="button" aria-pressed="false" aria-describedby="game-mode-help" hidden><span aria-hidden="true">▶</span>Modo juego</button>
+      <p class="sr-only" id="game-mode-help">Convierte la página en un nivel de plataformas que se juega con el teclado.</p>
     </div>
   </header>
-  <p class="sr-only" id="juego-anuncio" aria-live="polite"></p>
+  <p class="sr-only" id="game-announcer" aria-live="polite"></p>
 
   <main id="main">
 

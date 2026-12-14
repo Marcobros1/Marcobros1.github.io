@@ -1,4 +1,4 @@
-.jugar {
+.game-mode-button {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -19,16 +19,16 @@
   cursor: pointer;
 }
 
-.jugar[hidden] {
+.game-mode-button[hidden] {
   display: none;
 }
 
-.jugar:hover {
+.game-mode-button:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
-.jugar[aria-pressed="true"] {
+.game-mode-button[aria-pressed="true"] {
   border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-accent-ink);
@@ -36,35 +36,35 @@
 
 /* Hidden on touch-only screens (the mode is keyboard-driven) and below 761 px, where it would overlap "Contacto" */
 @media not (any-pointer: fine), (max-width: 760px) {
-  .jugar {
+  .game-mode-button {
     display: none;
   }
 }
 
-.nivel {
-  --nivel-fondo: #070b16;
-  --nivel-tinta: oklch(96% 0.01 250);
-  --nivel-tinta-2: oklch(84% 0.02 254);
-  --nivel-regla: oklch(45% 0.04 258);
-  --nivel-acento: oklch(80% 0.11 254);
-  --nivel-acento-tinta: oklch(18% 0.04 262);
+.level {
+  --level-bg: #070b16;
+  --level-ink: oklch(96% 0.01 250);
+  --level-ink-2: oklch(84% 0.02 254);
+  --level-rule: oklch(45% 0.04 258);
+  --level-accent: oklch(80% 0.11 254);
+  --level-accent-ink: oklch(18% 0.04 262);
 
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
   overflow: hidden;
-  background: var(--nivel-fondo);
-  color: var(--nivel-tinta);
+  background: var(--level-bg);
+  color: var(--level-ink);
   font-family: var(--font-texto);
   outline: none;
 }
 
-.nivel-escena {
+.level-scene {
   position: absolute;
   inset: 0;
 }
 
-.nivel-fondo {
+.level-background {
   position: absolute;
   top: 0;
   left: 0;
@@ -75,7 +75,7 @@
   will-change: transform;
 }
 
-.nivel-fondo--glifos {
+.level-background--glyphs {
   top: 6vh;
   font-size: 15px;
   line-height: 1.25;
@@ -83,14 +83,14 @@
   color: oklch(24% 0.045 260);
 }
 
-.nivel-fondo--codigo {
+.level-background--code {
   top: 14vh;
   font-size: 13px;
   line-height: 1.6;
   color: oklch(30% 0.055 258);
 }
 
-.nivel-fondo--reglas {
+.level-background--rules {
   top: 30vh;
   font-size: 16px;
   line-height: 2.2;
@@ -99,7 +99,7 @@
   opacity: 0.35;
 }
 
-.nivel-mundo {
+.level-world {
   position: absolute;
   top: 0;
   left: 0;
@@ -107,140 +107,140 @@
   will-change: transform;
 }
 
-.nivel-mundo > *,
-.nivel-estacion > .nivel-cartel {
+.level-world > *,
+.level-station > .level-sign {
   position: absolute;
   top: 0;
   left: 0;
 }
 
-.nivel-suelo {
+.level-ground {
   height: 2px;
-  background: var(--nivel-tinta-2);
+  background: var(--level-ink-2);
 }
 
-.nivel-peldaño {
+.level-step {
   height: 2px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-peldaño::after {
+.level-step::after {
   content: "";
   display: block;
   height: 8px;
-  border-inline: 2px solid var(--nivel-acento);
+  border-inline: 2px solid var(--level-accent);
   opacity: 0.5;
 }
 
-.nivel-palabra {
+.level-word {
   margin: 0;
   padding-top: 4px;
-  border-top: 2px solid var(--nivel-tinta);
+  border-top: 2px solid var(--level-ink);
   font-family: var(--font-display);
   font-size: 46px;
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.nivel-palabra--remate {
+.level-word--last {
   font-style: italic;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-pista {
+.level-tip {
   margin: 0;
   width: 34ch;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-plat {
+.level-platform {
   height: 2px;
-  background: var(--nivel-tinta-2);
+  background: var(--level-ink-2);
   will-change: transform;
 }
 
-.nivel-plat--laberinto {
-  background: var(--nivel-tinta);
+.level-platform--maze {
+  background: var(--level-ink);
 }
 
-.nivel-plat--laberinto::after {
+.level-platform--maze::after {
   content: "";
   display: block;
   height: 12px;
-  border-inline: 2px solid var(--nivel-regla);
+  border-inline: 2px solid var(--level-rule);
 }
 
-.nivel-plat--salida {
+.level-platform--exit {
   height: 3px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-plat--flotante {
+.level-platform--floating {
   height: 3px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-plat--flotante::after {
+.level-platform--floating::after {
   content: "· · · · ·";
   display: block;
   padding-top: 6px;
   font-size: 12px;
   text-align: center;
-  color: var(--nivel-regla);
+  color: var(--level-rule);
 }
 
-.nivel-plat--onda {
+.level-platform--wave {
   height: 3px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-plat--onda::after {
+.level-platform--wave::after {
   content: "";
   display: block;
   width: 2px;
   height: 60px;
   margin-inline: auto;
-  background: linear-gradient(var(--nivel-acento), transparent);
+  background: linear-gradient(var(--level-accent), transparent);
   opacity: 0.6;
 }
 
-.nivel-plat--bloque {
+.level-platform--block {
   height: 60px;
-  border-top: 2px solid var(--nivel-tinta);
+  border-top: 2px solid var(--level-ink);
   background: repeating-conic-gradient(oklch(26% 0.05 258) 0 25%, oklch(20% 0.04 260) 0 50%) 0 0 / 20px 20px;
 }
 
-.nivel-rotulo {
+.level-label {
   margin: 0;
   white-space: nowrap;
   font-size: 13px;
   letter-spacing: 0.04em;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-rotulo--bucle {
-  color: var(--nivel-acento);
+.level-label--loop {
+  color: var(--level-accent);
 }
 
-.nivel-bucle {
+.level-loop {
   height: 0;
-  border-top: 1px dashed var(--nivel-regla);
+  border-top: 1px dashed var(--level-rule);
 }
 
-.nivel-bucle__cabezal {
+.level-loop__playhead {
   width: 2px;
   height: 200px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
   opacity: 0.7;
   will-change: transform;
 }
 
-/* The player is already position: absolute (.nivel-mundo > *), so it is the containing block */
-.juego-jugador__mascara {
+/* The player is already position: absolute (.level-world > *), so it is the containing block */
+.game-player__mask {
   position: absolute;
   top: 8px;
   left: 0;
@@ -250,20 +250,20 @@
   font-size: 11px;
   line-height: 1.05;
   text-align: center;
-  color: var(--nivel-tinta);
-  background: var(--nivel-fondo);
+  color: var(--level-ink);
+  background: var(--level-bg);
   pointer-events: none;
 }
 
-.juego-jugador__mascara[hidden] {
+.game-player__mask[hidden] {
   display: none;
 }
 
-.juego-jugador__sprite.is-pixel {
+.game-player__sprite.is-pixel {
   image-rendering: pixelated;
 }
 
-.nivel-fondo-pixel {
+.level-pixel-background {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -272,99 +272,99 @@
   transition: opacity 0.4s ease;
 }
 
-.nivel--pixel .nivel-fondo-pixel {
+.level--pixel .level-pixel-background {
   opacity: 1;
 }
 
-.nivel--pixel .nivel-fondo {
+.level--pixel .level-background {
   opacity: 0.15;
 }
 
-.nivel-ancla {
+.level-anchor {
   width: 24px;
   height: 24px;
-  border: 2px solid var(--nivel-tinta-2);
+  border: 2px solid var(--level-ink-2);
   border-radius: 50%;
   font-size: 0;
   cursor: crosshair;
 }
 
-.nivel-ancla.is-alcance {
-  border-color: var(--nivel-acento);
+.level-anchor.is-in-reach {
+  border-color: var(--level-accent);
   box-shadow: 0 0 0 6px oklch(80% 0.11 254 / 0.18);
 }
 
-.nivel-cuerda {
+.level-rope {
   height: 2px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
   transform-origin: 0 50%;
   pointer-events: none;
 }
 
-.nivel-cuerda[hidden] {
+.level-rope[hidden] {
   display: none;
 }
 
-.nivel-plat--repisa {
+.level-platform--ledge {
   height: 3px;
-  background: var(--nivel-tinta);
+  background: var(--level-ink);
 }
 
-.nivel-plat--jefe {
+.level-platform--boss {
   height: 3px;
-  background: var(--nivel-tinta);
+  background: var(--level-ink);
 }
 
-.nivel-jefe {
+.level-boss {
   z-index: 2;
   margin: 0;
-  border: 2px solid var(--nivel-acento);
-  background: var(--nivel-fondo);
+  border: 2px solid var(--level-accent);
+  background: var(--level-bg);
   padding: 14px;
   font-family: var(--font-texto);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.05;
   text-align: center;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.nivel-jefe__vida {
+.level-boss__health {
   z-index: 3;
   margin: 0;
   font-size: 13px;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-plat--escalon {
+.level-platform--stair {
   height: 3px;
-  background: var(--nivel-tinta);
+  background: var(--level-ink);
 }
 
-.nivel-plat--cinta {
+.level-platform--conveyor {
   height: 3px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-plat--cinta::after {
+.level-platform--conveyor::after {
   content: "› › › › › › › › › › ›";
   display: block;
   overflow: hidden;
   padding-top: 2px;
   white-space: nowrap;
   font-size: 13px;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-rotulo--seccion {
+.level-label--section {
   font-family: var(--font-display);
   font-size: 40px;
   letter-spacing: 0;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
 /* The light hole is a radial gradient with a huge background-coloured border, so moving it is only a transform */
-.nivel-oscuridad {
+.level-darkness {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -373,11 +373,11 @@
   transition: opacity 0.5s ease;
 }
 
-.nivel--oscuro .nivel-oscuridad {
+.level--dark .level-darkness {
   opacity: 1;
 }
 
-.nivel-oscuridad__luz {
+.level-darkness__light {
   position: absolute;
   top: -360px;
   left: -360px;
@@ -389,12 +389,12 @@
   will-change: transform;
 }
 
-.nivel-enemigo {
+.level-enemy {
   z-index: 1;
   margin: 0;
   height: 22px;
   border: 1px solid oklch(70% 0.14 25);
-  background: var(--nivel-fondo);
+  background: var(--level-bg);
   font-family: var(--font-texto);
   font-size: 13px;
   font-weight: 600;
@@ -404,20 +404,20 @@
   color: oklch(80% 0.12 25);
 }
 
-.nivel-peldaño--cae {
-  background: repeating-linear-gradient(90deg, var(--nivel-acento) 0 10px, transparent 10px 16px);
+.level-step--falling {
+  background: repeating-linear-gradient(90deg, var(--level-accent) 0 10px, transparent 10px 16px);
 }
 
-.nivel-peldaño--cae[data-estado="temblando"],
-.nivel-peldaño--cae[data-estado="cayendo"] {
+.level-step--falling[data-state="shaking"],
+.level-step--falling[data-state="falling"] {
   background: oklch(80% 0.12 25);
 }
 
-.juego-jugador.is-golpe {
+.game-player.is-hit {
   opacity: 0.4;
 }
 
-.nivel-objeto {
+.level-item {
   z-index: 1;
   width: 24px;
   margin: 0;
@@ -427,43 +427,43 @@
   line-height: 24px;
   text-align: center;
   white-space: nowrap;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-objeto.is-cogido {
+.level-item.is-taken {
   visibility: hidden;
 }
 
-.nivel-dato {
+.level-fact {
   z-index: 2;
   margin: 0;
   padding: 4px 10px;
-  border: 1px solid var(--nivel-acento);
-  background: var(--nivel-fondo);
+  border: 1px solid var(--level-accent);
+  background: var(--level-bg);
   white-space: nowrap;
   font-size: 14px;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.nivel-dato[hidden] {
+.level-fact[hidden] {
   display: none;
 }
 
-.nivel-estacion {
+.level-station {
   width: 540px;
 }
 
-.nivel-estacion__numero {
+.level-station__number {
   position: absolute;
   top: 0;
   margin: 0;
   white-space: nowrap;
   font-size: 13px;
   letter-spacing: 0.08em;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-estacion__nombre {
+.level-station__name {
   position: absolute;
   top: 24px;
   margin: 0;
@@ -472,60 +472,60 @@
   font-size: 64px;
   font-weight: 400;
   line-height: 1;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.nivel-estacion__ficha {
+.level-station__card {
   position: absolute;
   top: 104px;
   margin: 0;
   white-space: nowrap;
-  background: var(--nivel-fondo);
+  background: var(--level-bg);
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-estacion__desc {
+.level-station__desc {
   position: absolute;
   top: 134px;
   margin: 0;
   width: 540px;
   padding: 4px 8px 4px 0;
-  background: var(--nivel-fondo);
-  box-shadow: 0 0 12px 8px var(--nivel-fondo);
+  background: var(--level-bg);
+  box-shadow: 0 0 12px 8px var(--level-bg);
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.5;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-cartel {
+.level-sign {
   margin: 0;
   overflow: hidden;
-  border-top: 3px solid var(--nivel-tinta);
+  border-top: 3px solid var(--level-ink);
   background: oklch(19% 0.03 262);
 }
 
-.nivel-cartel.is-activo {
-  border-top-color: var(--nivel-acento);
-  outline: 2px solid var(--nivel-acento);
+.level-sign.is-active {
+  border-top-color: var(--level-accent);
+  outline: 2px solid var(--level-accent);
   outline-offset: 4px;
 }
 
-.nivel-cartel__img {
+.level-sign__img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.nivel-cartel__img--contener {
+.level-sign__img--contain {
   object-fit: contain;
 }
 
-.nivel-meta__titulo {
+.level-goal__title {
   position: absolute;
   top: 24px;
   margin: 0;
@@ -534,19 +534,19 @@
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.nivel-meta__poste {
+.level-goal__post {
   position: absolute;
   top: 150px;
   left: 0;
   width: 2px;
   height: 410px;
-  background: var(--nivel-acento);
+  background: var(--level-accent);
 }
 
-.nivel-barra {
+.level-bar {
   position: absolute;
   top: 0;
   right: 0;
@@ -556,32 +556,32 @@
   justify-content: space-between;
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-lg);
-  border-bottom: var(--rule-hair) solid var(--nivel-regla);
-  background: var(--nivel-fondo);
+  border-bottom: var(--rule-hair) solid var(--level-rule);
+  background: var(--level-bg);
 }
 
-.nivel-barra__progreso {
+.level-bar__progress {
   margin: 0;
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-barra__marcador {
+.level-bar__score {
   margin: 0 0 0 auto;
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-barra__salir {
+.level-bar__exit {
   min-height: 44px;
   padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--nivel-regla);
+  border: var(--rule-hair) solid var(--level-rule);
   border-radius: var(--radius-input);
   background: transparent;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
   font: inherit;
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
@@ -589,80 +589,80 @@
   cursor: pointer;
 }
 
-.nivel-barra__salir:hover {
-  border-color: var(--nivel-acento);
-  color: var(--nivel-acento);
+.level-bar__exit:hover {
+  border-color: var(--level-accent);
+  color: var(--level-accent);
 }
 
-.nivel :focus-visible {
-  outline: 2px solid var(--nivel-acento);
+.level :focus-visible {
+  outline: 2px solid var(--level-accent);
   outline-offset: 3px;
 }
 
-.nivel-contacto {
+.level-contact {
   position: absolute;
   top: 84px;
   right: var(--space-lg);
   max-width: min(360px, calc(100% - 2 * var(--space-lg)));
   padding: var(--space-md) var(--space-lg);
-  border: var(--rule-hair) solid var(--nivel-acento);
-  background: var(--nivel-fondo);
+  border: var(--rule-hair) solid var(--level-accent);
+  background: var(--level-bg);
 }
 
-.nivel-contacto[hidden] {
+.level-contact[hidden] {
   display: none;
 }
 
-.nivel-contacto__titulo {
+.level-contact__title {
   margin: 0 0 var(--space-xs);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--nivel-acento);
+  color: var(--level-accent);
 }
 
-.nivel-contacto__lista {
+.level-contact__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nivel-contacto__resumen {
+.level-contact__summary {
   margin: var(--space-sm) 0 0;
   padding-top: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--nivel-regla);
+  border-top: var(--rule-hair) solid var(--level-rule);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--nivel-tinta-2);
+  color: var(--level-ink-2);
 }
 
-.nivel-contacto__enlace {
+.level-contact__link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.nivel-contacto__enlace:hover {
-  color: var(--nivel-acento);
+.level-contact__link:hover {
+  color: var(--level-accent);
 }
 
-.juego-jugador {
+.game-player {
   width: 56px;
   height: 56px;
   will-change: transform;
 }
 
-.juego-jugador__sprite {
+.game-player__sprite {
   display: block;
   width: 100%;
   height: 100%;
   transform-origin: 50% 100%;
 }
 
-.juego-hud {
+.game-hud {
   position: absolute;
   left: var(--space-lg);
   bottom: var(--space-lg);
@@ -674,36 +674,36 @@
   pointer-events: none;
 }
 
-.juego-hud p {
+.game-hud p {
   margin: 0;
   padding: var(--space-xs) var(--space-sm);
-  border: var(--rule-hair) solid var(--nivel-regla);
-  background: var(--nivel-fondo);
-  color: var(--nivel-tinta-2);
+  border: var(--rule-hair) solid var(--level-rule);
+  background: var(--level-bg);
+  color: var(--level-ink-2);
   justify-self: start;
 }
 
-.juego-hud kbd {
+.game-hud kbd {
   font-family: inherit;
   padding: 0 0.35em;
-  border: var(--rule-hair) solid var(--nivel-regla);
+  border: var(--rule-hair) solid var(--level-rule);
   border-radius: 3px;
-  color: var(--nivel-tinta);
+  color: var(--level-ink);
 }
 
-.juego-hud .juego-hud__aviso {
-  border-color: var(--nivel-acento);
-  color: var(--nivel-tinta);
+.game-hud .game-hud__hint {
+  border-color: var(--level-accent);
+  color: var(--level-ink);
 }
 
-.juego-hud__aviso[hidden] {
+.game-hud__hint[hidden] {
   display: none;
 }
 
-html.modo-juego {
+html.game-mode {
   overflow: hidden;
 }
 
-.modo-juego .guia {
+.game-mode .guia {
   display: none;
 }
