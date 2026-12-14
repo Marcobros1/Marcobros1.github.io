@@ -50,24 +50,24 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
   <link rel="stylesheet" href="css/tokens.css?v=24">
-  <link rel="stylesheet" href="css/cobalt.css?v=39">
-  <link rel="stylesheet" href="css/santal.css?v=21">
-  <link rel="stylesheet" href="css/tipografia.css?v=21">
+  <link rel="stylesheet" href="css/cobalt.css?v=40">
+  <link rel="stylesheet" href="css/santal.css?v=22">
+  <link rel="stylesheet" href="css/tipografia.css?v=22">
   <link rel="stylesheet" href="css/game-mode.css?v=15">
-  <link rel="stylesheet" href="css/game-menu.css?v=16">
+  <link rel="stylesheet" href="css/game-menu.css?v=17">
   <script src="js/cobalt.js?v=39" defer></script>
-  <script src="js/codigo-fondo.js?v=5" defer></script>
-  <script src="js/codigo-en-vivo.js?v=6" defer></script>
-  <script src="js/contacto.js?v=2" defer></script>
-  <script src="js/copiar-email.js?v=2" defer></script>
+  <script src="js/code-background.js?v=6" defer></script>
+  <script src="js/live-code.js?v=7" defer></script>
+  <script src="js/contact-form.js?v=3" defer></script>
+  <script src="js/copy-email.js?v=3" defer></script>
   <script src="js/ascii-portrait.js?v=10" defer></script>
-  <script src="js/estado-apis.js?v=5" defer></script>
+  <script src="js/api-status.js?v=6" defer></script>
   <script src="js/santal.js?v=12" defer></script>
   <script src="js/game-mode-physics.js?v=8" defer></script>
   <script src="js/game-mode-level.js?v=12" defer></script>
-  <script src="js/game-mode.js?v=16" defer></script>
+  <script src="js/game-mode.js?v=17" defer></script>
   <script src="js/game-menu.js?v=13" defer></script>
-  <script src="js/actividad-github.js?v=2" defer></script>
+  <script src="js/github-activity.js?v=3" defer></script>
   <script src="js/card-clips.js?v=4" defer></script>
 </head>
 <body>
@@ -524,12 +524,12 @@
         </article>
       </section>
 
-      <section class="actividad" data-actividad aria-labelledby="actividad-titulo" hidden>
-        <div class="actividad__cabeza">
-          <h2 class="actividad__titulo" id="actividad-titulo">Últimamente en GitHub</h2>
-          <a class="actividad__perfil" href="https://github.com/Marcobros1" target="_blank" rel="noopener">Ver mi perfil<span class="sr-only"> de GitHub (se abre en otra pestaña)</span> ↗</a>
+      <section class="github-activity" data-github-activity aria-labelledby="github-activity-title" hidden>
+        <div class="github-activity__head">
+          <h2 class="github-activity__title" id="github-activity-title">Últimamente en GitHub</h2>
+          <a class="github-activity__profile" href="https://github.com/Marcobros1" target="_blank" rel="noopener">Ver mi perfil<span class="sr-only"> de GitHub (se abre en otra pestaña)</span> ↗</a>
         </div>
-        <ul class="actividad__lista"></ul>
+        <ul class="github-activity__list"></ul>
       </section>
 
       <section aria-labelledby="indice-title">
@@ -720,7 +720,7 @@
             <a class="project__link" href="https://rastro-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/rastro-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-rastro" target="_blank" rel="noopener">Código de la API ↗</a>
-            <p class="estado-api" data-api="api-rastro" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
+            <p class="api-status" data-api="api-rastro" role="status" hidden><span class="api-status__dot" aria-hidden="true"></span><span class="api-status__text">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
@@ -758,7 +758,7 @@
             <a class="project__link" href="https://fitval-web-marcodemiguel.netlify.app" target="_blank" rel="noopener">Ver la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/fitval-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Código de la API ↗</a>
-            <p class="estado-api" data-api="api-fitval" role="status" hidden><span class="estado-api__punto" aria-hidden="true"></span><span class="estado-api__texto">Comprobando la API…</span></p>
+            <p class="api-status" data-api="api-fitval" role="status" hidden><span class="api-status__dot" aria-hidden="true"></span><span class="api-status__text">Comprobando la API…</span></p>
             <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
@@ -782,15 +782,15 @@
         <p class="page-head__lead">Fragmentos leídos en directo de los repositorios públicos, sin comentarios. Cambian cuando cambia el repo.</p>
       </div>
 
-      <section class="codigo" aria-label="Fragmentos de código en directo">
-        <div class="codigo__ventana">
-          <div class="codigo__barra">
-            <span class="codigo__ruta" id="codigo-ruta"></span>
-            <button class="codigo__pausa" type="button" aria-pressed="false">Pausar</button>
+      <section class="live-code" aria-label="Fragmentos de código en directo">
+        <div class="live-code__window">
+          <div class="live-code__bar">
+            <span class="live-code__path" id="live-code-path"></span>
+            <button class="live-code__pause" type="button" aria-pressed="false">Pausar</button>
           </div>
-          <pre class="codigo__texto" id="codigo-texto" role="region" aria-label="Fragmento de código"><code></code></pre>
-          <p class="codigo__pie" id="codigo-pie"></p>
-          <p class="codigo__estado" id="codigo-estado" role="status" hidden></p>
+          <pre class="live-code__text" id="live-code-text" role="region" aria-label="Fragmento de código"><code></code></pre>
+          <p class="live-code__caption" id="live-code-caption"></p>
+          <p class="live-code__status" id="live-code-status" role="status" hidden></p>
         </div>
       </section>
     </section>
@@ -808,26 +808,26 @@
         <form class="form" action="mailto:marcodemiguelparga@gmail.com" method="post" enctype="text/plain" novalidate>
           <div class="form__row form__row--half">
             <div class="form__field">
-              <label class="form__label" for="nombre">Nombre <span aria-hidden="true">*</span></label>
-              <input class="form__input" type="text" id="nombre" name="nombre" required autocomplete="name" aria-describedby="error-nombre">
-              <p class="form__error" id="error-nombre">Escribe tu nombre, por favor.</p>
+              <label class="form__label" for="contact-name">Nombre <span aria-hidden="true">*</span></label>
+              <input class="form__input" type="text" id="contact-name" name="nombre" required autocomplete="name" aria-describedby="contact-name-error">
+              <p class="form__error" id="contact-name-error">Escribe tu nombre, por favor.</p>
             </div>
             <div class="form__field">
-              <label class="form__label" for="email">Email <span aria-hidden="true">*</span></label>
-              <input class="form__input" type="email" id="email" name="email" required autocomplete="email" aria-describedby="error-email">
-              <p class="form__error" id="error-email">Escribe un email válido.</p>
+              <label class="form__label" for="contact-email">Email <span aria-hidden="true">*</span></label>
+              <input class="form__input" type="email" id="contact-email" name="email" required autocomplete="email" aria-describedby="contact-email-error">
+              <p class="form__error" id="contact-email-error">Escribe un email válido.</p>
             </div>
           </div>
 
           <div class="form__row">
-            <label class="form__label" for="asunto">Asunto</label>
-            <input class="form__input" type="text" id="asunto" name="asunto" autocomplete="off">
+            <label class="form__label" for="contact-subject">Asunto</label>
+            <input class="form__input" type="text" id="contact-subject" name="asunto" autocomplete="off">
           </div>
 
           <div class="form__row">
-            <label class="form__label" for="mensaje">Mensaje <span aria-hidden="true">*</span></label>
-            <textarea class="form__textarea" id="mensaje" name="mensaje" rows="6" required aria-describedby="error-mensaje"></textarea>
-            <p class="form__error" id="error-mensaje">Cuéntame tu mensaje.</p>
+            <label class="form__label" for="contact-message">Mensaje <span aria-hidden="true">*</span></label>
+            <textarea class="form__textarea" id="contact-message" name="mensaje" rows="6" required aria-describedby="contact-message-error"></textarea>
+            <p class="form__error" id="contact-message-error">Cuéntame tu mensaje.</p>
           </div>
 
           <!-- Honeypot: hidden from view, from the tab order and from screen readers -->
@@ -842,8 +842,8 @@
           <h2>¿Prefieres el correo?</h2>
           <p class="contact__email">
             <a href="mailto:marcodemiguelparga@gmail.com">marcodemiguelparga@gmail.com</a>
-            <button class="btn copiar-email" type="button" hidden>Copiar email</button>
-            <span class="sr-only copiar-email__estado" role="status"></span>
+            <button class="btn copy-email" type="button" hidden>Copiar email</button>
+            <span class="sr-only copy-email__status" role="status"></span>
           </p>
           <ul class="social" aria-label="Mis redes">
               <li style="--i:0">

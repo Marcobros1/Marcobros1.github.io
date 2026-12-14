@@ -167,7 +167,7 @@
   }
 
   function readCode() {
-    return [...document.querySelectorAll(".codigo-fondo__fila")]
+    return [...document.querySelectorAll(".code-background__row")]
       .map((row) => row.textContent.trim())
       .filter((line) => line.length > 8);
   }

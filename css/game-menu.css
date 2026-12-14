@@ -607,15 +607,15 @@
 }
 
 
-.actividad {
+.github-activity {
   margin: 0 0 var(--space-2xl);
 }
 
-.actividad[hidden] {
+.github-activity[hidden] {
   display: none;
 }
 
-.actividad__cabeza {
+.github-activity__head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -625,7 +625,7 @@
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-.actividad__titulo {
+.github-activity__title {
   margin: 0;
   font-family: var(--font-texto);
   font-size: 0.75rem;
@@ -635,24 +635,24 @@
   color: var(--color-accent);
 }
 
-.actividad__perfil {
+.github-activity__profile {
   font-family: var(--font-texto);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-ink-2);
 }
 
-.actividad__lista {
+.github-activity__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.actividad__fila {
+.github-activity__row {
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-.actividad__enlace {
+.github-activity__link {
   display: grid;
   grid-template-columns: 9ch minmax(0, 1fr);
   gap: var(--space-md);
@@ -663,29 +663,29 @@
   text-decoration: none;
 }
 
-.actividad__enlace:hover .actividad__texto,
-.actividad__enlace:focus-visible .actividad__texto {
+.github-activity__link:hover .github-activity__text,
+.github-activity__link:focus-visible .github-activity__text {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.actividad__cuando {
+.github-activity__when {
   font-family: var(--font-texto);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-muted);
 }
 
-.actividad__texto {
+.github-activity__text {
   overflow-wrap: anywhere;
 }
 
-.actividad__texto strong {
+.github-activity__text strong {
   font-weight: 600;
 }
 
-.actividad__aviso {
+.github-activity__notice {
   padding-block: var(--space-sm);
   font-size: 0.875rem;
   color: var(--color-ink-2);

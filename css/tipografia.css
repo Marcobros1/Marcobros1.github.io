@@ -67,7 +67,7 @@ h3,
 .timeline__item p,
 .project__desc,
 .capitulo__lead,
-.codigo__pie,
+.live-code__caption,
 .guia__texto {
   font-family: var(--font-lectura);
   font-size: 1.0625rem;
@@ -92,7 +92,7 @@ h3,
 .indice__dato,
 .project__tags li,
 .form__label,
-.codigo__barra,
+.live-code__bar,
 .bio__caption,
 .guia__nombre {
   font-family: var(--font-texto);
@@ -570,7 +570,7 @@ html:not(.js) .ascii-portrait {
   }
 }
 
-.estado-api {
+.api-status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -581,11 +581,11 @@ html:not(.js) .ascii-portrait {
   color: var(--color-ink-2);
 }
 
-.estado-api[hidden] {
+.api-status[hidden] {
   display: none;
 }
 
-.estado-api__punto {
+.api-status__dot {
   flex-shrink: 0;
   width: 0.5rem;
   height: 0.5rem;
@@ -593,28 +593,28 @@ html:not(.js) .ascii-portrait {
   background: var(--color-muted);
 }
 
-.estado-api[data-estado="despertando"] .estado-api__punto {
+.api-status[data-state="waking"] .api-status__dot {
   background: oklch(75% 0.15 75);
-  animation: estado-latido 1.2s ease-in-out infinite;
+  animation: api-status-pulse 1.2s ease-in-out infinite;
 }
 
-.estado-api[data-estado="en-linea"] .estado-api__punto {
+.api-status[data-state="online"] .api-status__dot {
   background: oklch(72% 0.17 150);
   box-shadow: 0 0 0 3px oklch(72% 0.17 150 / 0.2);
 }
 
-.estado-api[data-estado="caida"] .estado-api__punto {
+.api-status[data-state="down"] .api-status__dot {
   background: var(--color-error);
 }
 
-@keyframes estado-latido {
+@keyframes api-status-pulse {
   50% {
     opacity: 0.3;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .estado-api[data-estado="despertando"] .estado-api__punto {
+  .api-status[data-state="waking"] .api-status__dot {
     animation: none;
   }
 }

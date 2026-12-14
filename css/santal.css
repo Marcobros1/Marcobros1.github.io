@@ -172,8 +172,8 @@ html {
   padding-top: var(--section-gap-s);
 }
 
-body[data-tono="portfolio"] .codigo-fondo__fila,
-body[data-tono="contacto"] .codigo-fondo__fila {
+body[data-tono="portfolio"] .code-background__row,
+body[data-tono="contacto"] .code-background__row {
   color: oklch(96% 0.01 250);
   opacity: 0.09;
 }
@@ -218,7 +218,7 @@ html:has(.site-footer.tono--pie) body {
   background: transparent;
 }
 
-/* :user-invalid does not apply with novalidate, so js/contacto.js sets aria-invalid instead */
+/* :user-invalid does not apply with novalidate, so js/contact-form.js sets aria-invalid instead */
 .form__field:has([aria-invalid="true"]) .form__error,
 .form__row:has(> [aria-invalid="true"]) .form__error {
   display: block;
@@ -229,7 +229,7 @@ html:has(.site-footer.tono--pie) body {
   border-color: var(--color-error);
 }
 
-.form__aviso[data-tipo="error"] {
+.form__aviso[data-kind="error"] {
   color: var(--color-error);
 }
 
