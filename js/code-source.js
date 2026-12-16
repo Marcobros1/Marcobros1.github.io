@@ -44,38 +44,38 @@
   function stripComments(code) {
     let output = "";
     let i = 0;
-    const n = code.length;
-    while (i < n) {
-      const c = code[i];
-      const d = code[i + 1];
-      if (c === "/" && d === "/") {
-        while (i < n && code[i] !== "\n") i++;
+    const length = code.length;
+    while (i < length) {
+      const char = code[i];
+      const nextChar = code[i + 1];
+      if (char === "/" && nextChar === "/") {
+        while (i < length && code[i] !== "\n") i++;
         continue;
       }
-      if (c === "/" && d === "*") {
+      if (char === "/" && nextChar === "*") {
         i += 2;
-        while (i < n && !(code[i] === "*" && code[i + 1] === "/")) i++;
+        while (i < length && !(code[i] === "*" && code[i + 1] === "/")) i++;
         i += 2;
         continue;
       }
-      if (c === '"' || c === "'" || c === "`") {
-        output += c;
+      if (char === '"' || char === "'" || char === "`") {
+        output += char;
         i++;
-        while (i < n && code[i] !== c) {
+        while (i < length && code[i] !== char) {
           if (code[i] === "\\") { output += code[i]; i++; }
           output += code[i];
           i++;
         }
-        output += c;
+        output += char;
         i++;
         continue;
       }
-      output += c;
+      output += char;
       i++;
     }
     return output
       .split(/\r?\n/)
-      .map((l) => l.replace(/\s+$/, ""))
+      .map((line) => line.replace(/\s+$/, ""))
       .join("\n")
       .replace(/\n{3,}/g, "\n\n")
       .replace(/^\n+|\n+$/g, "");
@@ -83,11 +83,11 @@
 
   function extract(code, start, end) {
     const lines = code.replace(/\r/g, "").split("\n");
-    const a = lines.findIndex((l) => l.includes(start));
-    if (a < 0) return null;
-    const b = lines.findIndex((l, k) => k > a && l === end);
-    if (b < 0) return null;
-    return lines.slice(a, b + 1).join("\n");
+    const startIndex = lines.findIndex((line) => line.includes(start));
+    if (startIndex < 0) return null;
+    const endIndex = lines.findIndex((line, lineIndex) => lineIndex > startIndex && line === end);
+    if (endIndex < 0) return null;
+    return lines.slice(startIndex, endIndex + 1).join("\n");
   }
 
   // Loads every source once for all subscribers: each one gets ([{ id, code }], failed) whenever
@@ -145,28 +145,28 @@
       }
     }
 
-    async function load(i) {
-      const source = sources[i];
+    async function load(sourceIndex) {
+      const source = sources[sourceIndex];
       try {
         const raw = await fetchText(source.url);
         const block = source.whole ? raw : extract(raw, source.start, source.end);
         if (!block) throw new Error("marker not found");
-        codes[i] = stripComments(block);
-        attempts[i] = 0;
+        codes[sourceIndex] = stripComments(block);
+        attempts[sourceIndex] = 0;
       } catch (error) {
-        codes[i] = null;
-        scheduleRetry(i, error);
+        codes[sourceIndex] = null;
+        scheduleRetry(sourceIndex, error);
       }
-      tried[i] = true;
+      tried[sourceIndex] = true;
       saveCache();
       notify();
     }
 
     // On 429 retry forever with growing waits up to the cap; other failures only a few times
-    function scheduleRetry(i, error) {
-      attempts[i] += 1;
-      if (error.status !== 429 && attempts[i] > OTHER_RETRIES) return;
-      setTimeout(() => load(i), Math.min(RETRY_MIN * attempts[i], RETRY_MAX));
+    function scheduleRetry(sourceIndex, error) {
+      attempts[sourceIndex] += 1;
+      if (error.status !== 429 && attempts[sourceIndex] > OTHER_RETRIES) return;
+      setTimeout(() => load(sourceIndex), Math.min(RETRY_MIN * attempts[sourceIndex], RETRY_MAX));
     }
 
     function start() {
@@ -197,7 +197,7 @@
         setItem: (key, value) => root.sessionStorage.setItem(key, value),
       },
       setTimeout: (...args) => root.setTimeout(...args),
-      clearTimeout: (id) => root.clearTimeout(id),
+      clearTimeout: (timerId) => root.clearTimeout(timerId),
     });
     page.subscribe(listener);
   }

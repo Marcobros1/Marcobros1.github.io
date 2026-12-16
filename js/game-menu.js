@@ -180,17 +180,6 @@
       }));
   }
 
-  function completedLevel(id, sections) {
-    if (!Array.isArray(sections) || sections.length === 0) return null;
-    const section = sections.find((entry) => entry.id === id);
-    if (!section || !section.next) return null;
-    return {
-      level: section.level,
-      next: section.next,
-      nextTitle: section.nextTitle,
-    };
-  }
-
   function projectSummarySentence(text, maxLength) {
     if (!text) return "";
     const cleaned = text.replace(/\s+/g, " ").trim();
@@ -207,7 +196,7 @@
       moveCursor, buildSpecCard, selectionView, buildPlayerCard,
       decideEscapeAction, advanceKonami, KONAMI_SEQUENCE, readSave, writeSave, SAVE_KEY, LEGACY_SAVE_KEY,
       projectAchievement, nextAchievementNotice, buildCareerMap, projectSummarySentence,
-      completedLevel, shouldPlayVideo,
+      shouldPlayVideo,
     };
   }
   if (typeof document === "undefined") return;
@@ -578,44 +567,6 @@
     zones.forEach((zone) => observer.observe(zone));
   }
 
-  function initLevelComplete() {
-    const sections = [...document.querySelectorAll(".seccion[data-next]")];
-    if (!sections.length) return;
-
-    const banner = document.createElement("div");
-    banner.className = "level-complete";
-    banner.setAttribute("role", "status");
-    banner.hidden = true;
-    document.body.append(banner);
-
-    let showing = false;
-
-    function showLevelComplete(id) {
-      const result = completedLevel(id, sections.map((section) => ({
-        id: section.id,
-        level: section.dataset.level ? Number(section.dataset.level) : null,
-        next: section.dataset.next || null,
-        nextTitle: section.dataset.nextTitle || null,
-      })));
-      if (!result || !result.next || !result.nextTitle) return;
-      banner.innerHTML = `NIVEL ${result.level} COMPLETADO · <a class="level-complete__link" href="#${result.next}">${result.nextTitle}</a>`;
-      banner.hidden = false;
-      showing = true;
-      setTimeout(() => { banner.hidden = true; showing = false; }, 4000);
-    }
-
-    sections.forEach((section) => {
-      new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (showing) continue;
-          if (entry.isIntersecting) continue;
-          if (entry.boundingClientRect.top > 0) continue;
-          showLevelComplete(section.id);
-        }
-      }, { threshold: 0 }).observe(section);
-    });
-  }
-
   function init() {
     initLevelSelect();
     initProjectCards();
@@ -625,7 +576,6 @@
     initCareerMap();
     initPauseMenu();
     initKonami();
-    initLevelComplete();
   }
 
   function initKonami() {
