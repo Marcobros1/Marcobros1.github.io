@@ -207,8 +207,8 @@ html:not(.js) .ascii-portrait {
   .js .site-header .nav__list li::before {
     background: linear-gradient(
       to right,
-      var(--color-accent) calc(var(--relleno, 0) * 100%),
-      var(--color-rule-2) calc(var(--relleno, 0) * 100%)
+      var(--color-accent) calc(var(--fill, 0) * 100%),
+      var(--color-rule-2) calc(var(--fill, 0) * 100%)
     );
     -webkit-background-clip: text;
     background-clip: text;

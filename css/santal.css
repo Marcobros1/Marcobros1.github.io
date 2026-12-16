@@ -1,9 +1,9 @@
 @media (min-width: 961px) {
-  .santal-escenas .escena {
+  .scroll-scenes .scene {
     position: relative;
   }
 
-  .santal-escenas .escena__capa {
+  .scroll-scenes .scene__layer {
     position: sticky;
     top: 72px;
     min-height: calc(100vh - 72px);
@@ -12,49 +12,49 @@
 }
 
 @media (min-width: 961px) {
-  .santal-escenas .escena--hero {
+  .scroll-scenes .scene--hero {
     height: 200vh;
     height: 200dvh;
   }
 
-  .santal-escenas .escena--hero .hero {
+  .scroll-scenes .scene--hero .hero {
     display: flex;
     align-items: center;
   }
 
   /* perspective only affects direct children, so it goes on the headline's parent */
-  .santal-escenas .escena--hero .hero > .container {
+  .scroll-scenes .scene--hero .hero > .container {
     width: 100%;
     perspective: 1200px;
   }
 
-  .santal-escenas .escena--hero .hero__texto {
+  .scroll-scenes .scene--hero .hero__texto {
     transform-origin: 30% 50%;
     transform:
-      translateZ(calc(var(--p, 0) * -600px))
-      rotateX(calc(var(--p, 0) * 18deg));
-    opacity: calc(1 - max(0, var(--p, 0) - 0.4) * 1.6);
+      translateZ(calc(var(--progress, 0) * -600px))
+      rotateX(calc(var(--progress, 0) * 18deg));
+    opacity: calc(1 - max(0, var(--progress, 0) - 0.4) * 1.6);
     will-change: transform, opacity;
   }
 
-  .santal-escenas .escena--hero .hero-field,
-  .santal-escenas .escena--hero .ascii-portrait {
-    opacity: calc(1 - max(0, var(--p, 0) - 0.35) * 1.8);
+  .scroll-scenes .scene--hero .hero-field,
+  .scroll-scenes .scene--hero .ascii-portrait {
+    opacity: calc(1 - max(0, var(--progress, 0) - 0.35) * 1.8);
   }
 }
 
 @media (min-width: 961px) {
   /* No transition: the 600 ms entrance from scroll-reveal.js would make the cards lag behind the scroll */
-  .santal-escenas .capitulo .project {
-    --entrada: clamp(0, (var(--p, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
+  .scroll-scenes .capitulo .project {
+    --entrada: clamp(0, (var(--progress, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
     opacity: var(--entrada);
     transform: translateY(calc((1 - var(--entrada)) * 48px));
     transition: none;
   }
 
-  .santal-escenas .capitulo .project:nth-child(2) { --orden: 1; }
-  .santal-escenas .capitulo .project:nth-child(3) { --orden: 2; }
-  .santal-escenas .capitulo .project:nth-child(4) { --orden: 3; }
+  .scroll-scenes .capitulo .project:nth-child(2) { --orden: 1; }
+  .scroll-scenes .capitulo .project:nth-child(3) { --orden: 2; }
+  .scroll-scenes .capitulo .project:nth-child(4) { --orden: 3; }
 }
 
 
@@ -68,7 +68,7 @@
   --santal-campo: oklch(60% 0.02 256);
 }
 
-:root:has(body[data-tono="biografia"]) {
+:root:has(body[data-tone="biografia"]) {
   --color-paper: oklch(86% 0.028 255);
   --color-paper-2: oklch(82% 0.032 255);
   --color-ink: oklch(21% 0.028 262);
@@ -86,7 +86,7 @@
   --santal-campo: oklch(52% 0.03 258);
 }
 
-:root:has(body[data-tono="portfolio"]) {
+:root:has(body[data-tone="portfolio"]) {
   --color-paper: oklch(30% 0.06 262);
   --color-paper-2: oklch(34% 0.06 262);
   --color-ink: oklch(96% 0.01 250);
@@ -104,7 +104,7 @@
   --santal-campo: oklch(64% 0.05 256);
 }
 
-:root:has(body[data-tono="contacto"]) {
+:root:has(body[data-tone="contacto"]) {
   --color-paper: #070b16;
   --color-paper-2: oklch(19% 0.03 262);
   --color-ink: oklch(96% 0.01 250);
@@ -123,7 +123,7 @@
 }
 
 /* Cobalt computes key shadows in :root from paper colours, so they are redeclared to read the current tone */
-:root:has(body[data-tono]) {
+:root:has(body[data-tone]) {
   --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.12);
   --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
 }
@@ -172,8 +172,8 @@ html {
   padding-top: var(--section-gap-s);
 }
 
-body[data-tono="portfolio"] .code-background__row,
-body[data-tono="contacto"] .code-background__row {
+body[data-tone="portfolio"] .code-background__row,
+body[data-tone="contacto"] .code-background__row {
   color: oklch(96% 0.01 250);
   opacity: 0.09;
 }
