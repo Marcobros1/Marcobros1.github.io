@@ -226,7 +226,7 @@ textarea:focus-visible {
   margin-top: var(--space-xl);
 }
 
-/* Placeholder only: js/cobalt.js moves the fixed .guia portrait over this gap */
+/* Placeholder only: js/companion.js moves the fixed .companion portrait over this gap */
 .hero__escenario {
   justify-self: center;
   width: min(100%, 300px);
@@ -790,21 +790,21 @@ html:not(.js) .hero__escenario {
 }
 
 /* The invisible copy fixes the size; the scramble sits on top, clipped to it, so the page never shifts */
-.descifrar {
+.title-scramble {
   position: relative;
 }
 
-.descifrar__molde {
+.title-scramble__sizer {
   visibility: hidden;
 }
 
-.descifrar__vista {
+.title-scramble__overlay {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 
-.campo {
+.hero-field {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -878,7 +878,7 @@ html:not(.js) .hero__escenario {
   transition: opacity var(--dur-short) var(--ease-out);
 }
 
-.indice__vista.is-activa {
+.indice__vista.is-active {
   opacity: 1;
 }
 
@@ -913,11 +913,11 @@ html:not(.js) .hero__escenario {
   transition-delay: calc(var(--i, 0) * 50ms);
 }
 
-.guia {
+.companion {
   display: none;
 }
 
-.guia.is-lista {
+.companion.is-ready {
   position: fixed;
   right: var(--space-lg);
   bottom: var(--space-lg);
@@ -929,12 +929,12 @@ html:not(.js) .hero__escenario {
   pointer-events: none;
 }
 
-.guia__caja,
-.guia__cara {
+.companion__bubble,
+.companion__face {
   pointer-events: auto;
 }
 
-.guia__caja {
+.companion__bubble {
   position: relative;
   width: 380px;
   max-width: 100%;
@@ -943,20 +943,20 @@ html:not(.js) .hero__escenario {
   border-radius: var(--cut-l) 4px var(--cut-l) 4px;
   background: var(--color-paper);
   box-shadow: var(--shadow-float);
-  animation: guia-entra var(--dur-long) var(--ease-out) both;
+  animation: companion-enter var(--dur-long) var(--ease-out) both;
 }
 
 @supports (corner-shape: bevel) {
-  .guia__caja {
+  .companion__bubble {
     corner-shape: bevel round bevel round;
   }
 }
 
-.guia__caja[hidden] {
+.companion__bubble[hidden] {
   display: none;
 }
 
-.guia__caja::after {
+.companion__bubble::after {
   content: "";
   position: absolute;
   right: -7px;
@@ -969,7 +969,7 @@ html:not(.js) .hero__escenario {
   transform: rotate(45deg);
 }
 
-.guia__nombre {
+.companion__name {
   margin: 0 0 var(--space-2xs);
   font-family: var(--font-display);
   font-weight: 600;
@@ -977,7 +977,7 @@ html:not(.js) .hero__escenario {
   color: var(--color-accent);
 }
 
-.guia__texto {
+.companion__text {
   margin: 0;
   min-height: 4.8em;
   font-size: var(--text-md);
@@ -985,14 +985,14 @@ html:not(.js) .hero__escenario {
   color: var(--color-ink);
 }
 
-.guia__acciones {
+.companion__actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--space-xs);
   margin-top: var(--space-sm);
 }
 
-.guia__boton {
+.companion__button {
   min-height: 44px;
   padding: 0 var(--space-md);
   border: var(--rule-hair) solid var(--color-rule-2);
@@ -1007,25 +1007,25 @@ html:not(.js) .hero__escenario {
   transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
 }
 
-.guia__boton:hover {
+.companion__button:hover {
   transform: translateY(-1px);
 }
 
-.guia__boton:active {
+.companion__button:active {
   transform: translateY(1px);
 }
 
-.guia__siguiente {
+.companion__next {
   background: var(--color-accent);
   border-color: var(--color-accent-edge);
   color: var(--color-accent-ink);
 }
 
-.guia__cerrar {
+.companion__close {
   background: transparent;
 }
 
-.guia__cara {
+.companion__face {
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -1041,56 +1041,56 @@ html:not(.js) .hero__escenario {
   transition: transform var(--dur-micro) var(--ease-out);
 }
 
-.guia__cara:hover {
+.companion__face:hover {
   transform: translateY(-2px);
 }
 
-.guia__cara:active {
+.companion__face:active {
   transform: translateY(1px);
   box-shadow: var(--shadow-key-press);
 }
 
-.guia__cara img {
+.companion__face img {
   display: block;
   width: 100%;
   height: auto;
   image-rendering: pixelated;
 }
 
-.guia.is-abierta .guia__cara {
+.companion.is-open .companion__face {
   border-color: var(--color-accent-edge);
 }
 
-/* Absolute, so it scrolls with the page; js/cobalt.js sets --esc-x, --esc-y and --esc-w from the gap */
-.guia.is-lista.en-escenario {
+/* Absolute, so it scrolls with the page; js/companion.js sets --stage-x, --stage-y and --stage-width from the gap */
+.companion.is-ready.on-stage {
   position: absolute;
-  left: var(--esc-x);
-  top: var(--esc-y);
+  left: var(--stage-x);
+  top: var(--stage-y);
   right: auto;
   bottom: auto;
   z-index: var(--z-raised);
-  width: var(--esc-w);
+  width: var(--stage-width);
   max-width: none;
   flex-direction: column-reverse;
   align-items: center;
   gap: var(--space-md);
 }
 
-.guia.en-escenario .guia__cara {
-  width: var(--esc-w);
-  height: var(--esc-w);
+.companion.on-stage .companion__face {
+  width: var(--stage-width);
+  height: var(--stage-width);
   padding: var(--space-md);
   border-bottom-width: 4px;
 }
 
-/* --esc-caja is computed without the scrollbar, so the bubble never overflows on mobile */
-.guia.en-escenario .guia__caja {
+/* --stage-bubble-width is computed without the scrollbar, so the bubble never overflows on mobile */
+.companion.on-stage .companion__bubble {
   flex-shrink: 0;
-  width: var(--esc-caja, 380px);
-  translate: var(--esc-desvio, 0px) 0;
+  width: var(--stage-bubble-width, 380px);
+  translate: var(--stage-bubble-offset, 0px) 0;
 }
 
-.guia.en-escenario .guia__caja::after {
+.companion.on-stage .companion__bubble::after {
   right: auto;
   bottom: auto;
   left: 50%;
@@ -1098,7 +1098,7 @@ html:not(.js) .hero__escenario {
   transform: translateX(-50%) rotate(-45deg);
 }
 
-@keyframes guia-entra {
+@keyframes companion-enter {
   from {
     opacity: 0;
     transform: translateY(12px) scale(0.97);
@@ -1155,26 +1155,26 @@ html:not(.js) .hero__escenario {
 }
 
 @media (max-width: 560px) {
-  .guia.is-lista {
+  .companion.is-ready {
     right: var(--space-sm);
     bottom: var(--space-sm);
     max-width: calc(100% - 2 * var(--space-sm));
   }
-  .guia__cara {
+  .companion__face {
     width: 80px;
     height: 80px;
   }
-  .guia__caja {
+  .companion__bubble {
     width: auto;
     flex: 1;
     padding: var(--space-sm) var(--space-md);
   }
-  .guia__texto {
+  .companion__text {
     min-height: 0;
     font-size: var(--text-sm);
     line-height: 1.5;
   }
-  .guia__acciones {
+  .companion__actions {
     margin-top: var(--space-xs);
   }
   .contact__info {
@@ -1230,15 +1230,15 @@ html:not(.js) .hero__escenario {
   .cert__enlace,
   .indice__nombre,
   .social__link,
-  .guia__boton,
-  .guia__cara,
+  .companion__button,
+  .companion__face,
   .project__media--portada img {
     transition: none;
   }
   .project:hover .project__media--portada img {
     transform: none;
   }
-  .guia__caja {
+  .companion__bubble {
     animation: none;
   }
   .social__link,

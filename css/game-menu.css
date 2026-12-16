@@ -544,7 +544,7 @@
   color: var(--color-accent);
 }
 
-.guia__cara--wink img {
+.companion__face--wink img {
   animation: companion-wink 0.4s steps(1, end) 2;
 }
 

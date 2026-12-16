@@ -32,12 +32,12 @@
   }
 
   function iniciarComentarios() {
-    const guia = document.querySelector(".guia");
-    if (!guia) return;
+    const companion = document.querySelector(".companion");
+    if (!companion) return;
     const listas = new Map(
-      [...guia.querySelectorAll(".guia__seccion")].map((ol) => [ol.dataset.seccion, ol]),
+      [...companion.querySelectorAll(".companion__section")].map((list) => [list.dataset.section, list]),
     );
-    const principal = guia.querySelector(".guia__frases");
+    const principal = companion.querySelector(".companion__lines");
     if (!listas.size || !principal) return;
 
     const frasesInicio = principal.innerHTML;
@@ -56,16 +56,16 @@
       const html = actual === "main" ? frasesInicio : lista ? lista.innerHTML : null;
       if (html !== null && html !== principal.innerHTML) {
         principal.innerHTML = html;
-        guia.dispatchEvent(new CustomEvent("guia:frases", { detail: { abrir: false } }));
+        companion.dispatchEvent(new CustomEvent("companion:lines", { detail: { open: false } }));
       }
 
-      const clave = `guia-vista-${actual}`;
-      if (!lista || sessionStorage.getItem("guia-cerrada") || sessionStorage.getItem(clave)) return;
+      const clave = `companion-seen-${actual}`;
+      if (!lista || sessionStorage.getItem("companion-closed") || sessionStorage.getItem(clave)) return;
       const seccion = actual;
       temporizador = setTimeout(() => {
         if (actual !== seccion) return;
         sessionStorage.setItem(clave, "1");
-        guia.dispatchEvent(new CustomEvent("guia:frases", { detail: { abrir: true } }));
+        companion.dispatchEvent(new CustomEvent("companion:lines", { detail: { open: true } }));
       }, ESPERA);
     });
   }
@@ -164,14 +164,14 @@
   let pendiente = false;
 
   // Inside a pinned layer the gap stays still while the page scrolls, so copy its position every frame
-  const guia = document.querySelector(".guia");
+  const companion = document.querySelector(".companion");
   const hueco = document.querySelector(".escena .hero__escenario");
 
   function seguirHueco() {
-    if (!guia || !hueco || !guia.classList.contains("en-escenario")) return;
+    if (!companion || !hueco || !companion.classList.contains("on-stage")) return;
     const r = hueco.getBoundingClientRect();
-    guia.style.setProperty("--esc-x", `${r.left + window.scrollX}px`);
-    guia.style.setProperty("--esc-y", `${r.top + window.scrollY}px`);
+    companion.style.setProperty("--stage-x", `${r.left + window.scrollX}px`);
+    companion.style.setProperty("--stage-y", `${r.top + window.scrollY}px`);
   }
 
   const CABECERA = 72;

@@ -68,7 +68,7 @@ h3,
 .project__desc,
 .capitulo__lead,
 .live-code__caption,
-.guia__texto {
+.companion__text {
   font-family: var(--font-lectura);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -94,7 +94,7 @@ h3,
 .form__label,
 .live-code__bar,
 .bio__caption,
-.guia__nombre {
+.companion__name {
   font-family: var(--font-texto);
   font-size: 0.75rem;
   font-weight: 500;
@@ -274,7 +274,7 @@ html:not(.js) .ascii-portrait {
 }
 
 @media (max-width: 560px) {
-  .guia__cara {
+  .companion__face {
     width: 60px;
     height: 60px;
   }

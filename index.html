@@ -50,12 +50,17 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
   <link rel="stylesheet" href="css/tokens.css?v=24">
-  <link rel="stylesheet" href="css/cobalt.css?v=40">
-  <link rel="stylesheet" href="css/santal.css?v=22">
-  <link rel="stylesheet" href="css/tipografia.css?v=22">
-  <link rel="stylesheet" href="css/game-mode.css?v=15">
-  <link rel="stylesheet" href="css/game-menu.css?v=18">
-  <script src="js/cobalt.js?v=39" defer></script>
+  <link rel="stylesheet" href="css/cobalt.css?v=41">
+  <link rel="stylesheet" href="css/santal.css?v=23">
+  <link rel="stylesheet" href="css/tipografia.css?v=23">
+  <link rel="stylesheet" href="css/game-mode.css?v=16">
+  <link rel="stylesheet" href="css/game-menu.css?v=19">
+  <script src="js/js-enabled.js?v=1" defer></script>
+  <script src="js/hero-field.js?v=1" defer></script>
+  <script src="js/title-scramble.js?v=1" defer></script>
+  <script src="js/index-preview.js?v=1" defer></script>
+  <script src="js/scroll-reveal.js?v=1" defer></script>
+  <script src="js/companion.js?v=42" defer></script>
   <script src="js/code-source.js?v=2" defer></script>
   <script src="js/code-background.js?v=7" defer></script>
   <script src="js/live-code.js?v=8" defer></script>
@@ -63,11 +68,11 @@
   <script src="js/copy-email.js?v=3" defer></script>
   <script src="js/ascii-portrait.js?v=10" defer></script>
   <script src="js/api-status.js?v=6" defer></script>
-  <script src="js/santal.js?v=12" defer></script>
+  <script src="js/santal.js?v=13" defer></script>
   <script src="js/game-mode-physics.js?v=8" defer></script>
   <script src="js/game-mode-level.js?v=12" defer></script>
   <script src="js/game-mode.js?v=17" defer></script>
-  <script src="js/game-menu.js?v=14" defer></script>
+  <script src="js/game-menu.js?v=16" defer></script>
   <script src="js/github-activity.js?v=3" defer></script>
   <script src="js/card-clips.js?v=4" defer></script>
 </head>
@@ -877,32 +882,32 @@
 
   </main>
 
-  <aside class="guia tono-fijo" data-pagina="inicio" aria-label="Mensaje de Marco">
-    <ol class="guia__frases" hidden>
+  <aside class="companion tono-fijo" data-page="inicio" aria-label="Mensaje de Marco">
+    <ol class="companion__lines" hidden>
       <li>¡Hola! Soy Marco, o una versión pixelada de él.</li>
       <li>Hago juegos, webs y herramientas. Si algo te llama la atención, pregúntame.</li>
       <li>Si tienes poco tiempo, ve directo al Portfolio. Si no, empieza por mi biografía.</li>
     </ol>
-    <ol class="guia__seccion" data-seccion="biografia" hidden>
+    <ol class="companion__section" data-section="biografia" hidden>
       <li>Aquí está mi trayectoria: de Interactive UPV a equipos de software entre España y Finlandia.</li>
       <li>Ahora mismo estoy en el bootcamp Full Stack de The Bridge.</li>
     </ol>
-    <ol class="guia__seccion" data-seccion="portfolio" hidden>
+    <ol class="companion__section" data-section="portfolio" hidden>
       <li>Aquí están mis juegos en Unity: cinco publicados en itch.io, más Your Mask, mi TFG.</li>
       <li>También hay software fuera del motor: dos webs en React con su propia API y BRLoop, un reproductor de audio en C que nació en el metro.</li>
       <li>La lista de arriba lo resume todo. Las tarjetas de abajo tienen los detalles y los enlaces.</li>
     </ol>
-    <div class="guia__caja" id="guia-caja" hidden>
-      <p class="guia__nombre">Marco</p>
-      <p class="guia__texto" aria-hidden="true"></p>
+    <div class="companion__bubble" id="companion-bubble" hidden>
+      <p class="companion__name">Marco</p>
+      <p class="companion__text" aria-hidden="true"></p>
       <p class="sr-only" aria-live="polite"></p>
-      <div class="guia__acciones">
-        <button class="guia__boton guia__siguiente" type="button">Siguiente</button>
-        <button class="guia__boton guia__cerrar" type="button">Cerrar</button>
+      <div class="companion__actions">
+        <button class="companion__button companion__next" type="button">Siguiente</button>
+        <button class="companion__button companion__close" type="button">Cerrar</button>
       </div>
     </div>
-    <button class="guia__cara" type="button" aria-expanded="false" aria-controls="guia-caja" aria-label="Abrir el mensaje de Marco">
-      <img src="assets/images/marco-pixel.gif?v=2" data-habla="assets/images/marco-habla.gif?v=2" data-quieto="assets/images/marco-quieto.png?v=3" alt="" width="128" height="128">
+    <button class="companion__face" type="button" aria-expanded="false" aria-controls="companion-bubble" aria-label="Abrir el mensaje de Marco">
+      <img src="assets/images/marco-pixel.gif?v=2" data-speaking="assets/images/marco-habla.gif?v=2" data-still="assets/images/marco-quieto.png?v=3" alt="" width="128" height="128">
     </button>
   </aside>
 

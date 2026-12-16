@@ -487,9 +487,13 @@
       openLink.textContent = `Abrir ${view.title}`;
     }
 
-    // userSelected is false only for the automatic first selection on page load
-    function selectProject(index, withSound, userSelected = true) {
-      if (index < 0 || index === current) return;
+    // source is "auto" (first selection on load), "focus", "hover", "click" or "keyboard"; only the last two are a deliberate pick
+    function selectProject(index, source) {
+      if (index < 0) return;
+      if (source === "click" || source === "keyboard") sayAbout(index);
+      if (index === current) return;
+      const userSelected = source !== "auto";
+      const withSound = source === "hover" || source === "click" || source === "keyboard";
       if (current >= 0) rows[current].classList.remove("is-selected");
       const view = selectionView(projects, index);
       current = view.index;
@@ -498,13 +502,16 @@
       if (withSound) playSound("cursor");
       // The automatic first selection is not a visit: saving it would offer CONTINUAR to everyone on their second visit
       if (userSelected) writeSave(localStorage, projects[current].id);
-      const sentence = projectSummarySentence(view.desc);
-      if (sentence) document.dispatchEvent(new CustomEvent("guia:decir", { detail: { texto: sentence } }));
       const achievement = projectAchievement(achievements, view.title);
       const noticeState = nextAchievementNotice(seenAchievements, view.id, achievement);
       seenAchievements.length = 0;
       noticeState.seen.forEach((seenId) => seenAchievements.push(seenId));
       if (noticeState.show && achievement) showAchievementNotice(achievement);
+    }
+
+    function sayAbout(index) {
+      const sentence = projectSummarySentence(projects[index].desc);
+      if (sentence) document.dispatchEvent(new CustomEvent("companion:say", { detail: { text: sentence } }));
     }
 
     const visibleRows = () => rows.map((row) => !row.hidden && row.getClientRects().length > 0);
@@ -515,18 +522,23 @@
       const index = moveCursor(current, event.key === "ArrowDown" ? 1 : -1, visibleRows(), { cyclic: true });
       if (index < 0) return;
       event.preventDefault();
-      selectProject(index, true);
+      selectProject(index, "keyboard");
       links[index].focus();
     });
 
     let lastPointerType = "mouse";
     rows.forEach((row, index) => {
-      row.addEventListener("focusin", () => selectProject(index, false));
+      row.addEventListener("focusin", () => selectProject(index, "focus"));
       row.addEventListener("pointerdown", (event) => {
         lastPointerType = event.pointerType;
       });
       row.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") selectProject(index, true);
+        if (event.pointerType === "mouse") selectProject(index, "hover");
+      });
+      // A click with detail 0 is Enter on the link. A touch tap in one column opens the card, so it is not a pick
+      row.addEventListener("click", (event) => {
+        if (event.detail === 0) selectProject(index, "keyboard");
+        else if (lastPointerType !== "touch") selectProject(index, "click");
       });
     });
 
@@ -536,7 +548,7 @@
       link.addEventListener("click", (event) => {
         if (lastPointerType === "touch" && current !== index && !singleColumnQuery.matches) {
           event.preventDefault();
-          selectProject(index, true);
+          selectProject(index, "click");
           return;
         }
         playSound("open");
@@ -544,7 +556,7 @@
     });
     openLink.addEventListener("click", () => playSound("open"));
 
-    selectProject(0, false, false);
+    selectProject(0, "auto");
   }
 
   // While the panel or the player card fills the screen the bubble stays closed: on 390 px there is nowhere else to put it
@@ -562,7 +574,7 @@
       const isProtected = visibleZones.size > 0;
       if (isProtected === wasProtected) return;
       wasProtected = isProtected;
-      document.dispatchEvent(new CustomEvent("guia:proteger", { detail: isProtected }));
+      document.dispatchEvent(new CustomEvent("companion:protect", { detail: isProtected }));
     }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
     zones.forEach((zone) => observer.observe(zone));
   }
@@ -594,10 +606,10 @@
   }
 
   function winkCompanion() {
-    const face = document.querySelector(".guia__cara");
+    const face = document.querySelector(".companion__face");
     if (!face) return;
-    face.classList.add("guia__cara--wink");
-    setTimeout(() => face.classList.remove("guia__cara--wink"), 400);
+    face.classList.add("companion__face--wink");
+    setTimeout(() => face.classList.remove("companion__face--wink"), 400);
   }
 
   function isInputField(element) {
@@ -656,7 +668,7 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      const guideBubble = document.getElementById("guia-caja");
+      const guideBubble = document.getElementById("companion-bubble");
       const state = {
         bubbleOpen: guideBubble ? !guideBubble.hidden : false,
         inInputField: isInputField(document.activeElement),

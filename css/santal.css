@@ -37,14 +37,14 @@
     will-change: transform, opacity;
   }
 
-  .santal-escenas .escena--hero .campo,
+  .santal-escenas .escena--hero .hero-field,
   .santal-escenas .escena--hero .ascii-portrait {
     opacity: calc(1 - max(0, var(--p, 0) - 0.35) * 1.8);
   }
 }
 
 @media (min-width: 961px) {
-  /* No transition: the 600 ms entrance from cobalt.js would make the cards lag behind the scroll */
+  /* No transition: the 600 ms entrance from scroll-reveal.js would make the cards lag behind the scroll */
   .santal-escenas .capitulo .project {
     --entrada: clamp(0, (var(--p, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
     opacity: var(--entrada);
