@@ -50,11 +50,11 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
   <link rel="stylesheet" href="css/tokens.css?v=24">
-  <link rel="stylesheet" href="css/cobalt.css?v=42">
+  <link rel="stylesheet" href="css/cobalt.css?v=43">
   <link rel="stylesheet" href="css/santal.css?v=24">
   <link rel="stylesheet" href="css/tipografia.css?v=25">
   <link rel="stylesheet" href="css/game-mode.css?v=16">
-  <link rel="stylesheet" href="css/game-menu.css?v=19">
+  <link rel="stylesheet" href="css/game-menu.css?v=21">
   <script src="js/js-enabled.js?v=1" defer></script>
   <script src="js/hero-field.js?v=1" defer></script>
   <script src="js/title-scramble.js?v=1" defer></script>
@@ -63,7 +63,7 @@
   <script src="js/companion.js?v=42" defer></script>
   <script src="js/code-source.js?v=2" defer></script>
   <script src="js/code-background.js?v=7" defer></script>
-  <script src="js/live-code.js?v=8" defer></script>
+  <script src="js/live-code.js?v=9" defer></script>
   <script src="js/contact-form.js?v=3" defer></script>
   <script src="js/copy-email.js?v=3" defer></script>
   <script src="js/ascii-portrait.js?v=10" defer></script>
@@ -798,9 +798,11 @@
             <span class="live-code__path" id="live-code-path"></span>
             <button class="live-code__pause" type="button" aria-pressed="false">Pausar</button>
           </div>
-          <pre class="live-code__text" id="live-code-text" role="region" aria-label="Fragmento de código"><code></code></pre>
+          <div class="live-code__screen">
+            <pre class="live-code__text" id="live-code-text" role="region" aria-label="Fragmento de código" tabindex="0"><code></code></pre>
+            <p class="live-code__status" id="live-code-status" role="status" hidden></p>
+          </div>
           <p class="live-code__caption" id="live-code-caption"></p>
-          <p class="live-code__status" id="live-code-status" role="status" hidden></p>
         </div>
       </section>
     </section>

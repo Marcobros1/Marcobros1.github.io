@@ -1307,6 +1307,8 @@ html:not(.js) .hero__escenario {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+  /* As tall as the pause button even when reduced motion hides it */
+  min-height: calc(44px + 2 * var(--space-xs) + var(--rule-hair));
   padding: var(--space-xs) var(--space-md);
   border-bottom: var(--rule-hair) solid var(--color-graphite-2);
   font-family: var(--font-outlier);
@@ -1314,8 +1316,12 @@ html:not(.js) .hero__escenario {
   color: var(--color-graphite-muted);
 }
 
+/* One line whatever the path, so a long path cannot make the bar taller; the full path is in its title */
 .live-code__path {
-  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .live-code__pause {
@@ -1340,11 +1346,19 @@ html:not(.js) .hero__escenario {
   outline-offset: 2px;
 }
 
+.live-code__screen {
+  position: relative;
+}
+
+/* Fixed to a number of code lines whatever is typed, so the panel never pushes the page below it */
 .live-code__text {
+  --code-lines: 24;
   margin: 0;
   padding: var(--space-lg);
-  min-height: 18em;
-  overflow-x: auto;
+  height: calc(var(--code-lines) * 1.6em + 2 * var(--space-lg));
+  height: calc(var(--code-lines) * 1lh + 2 * var(--space-lg));
+  overflow: auto;
+  overscroll-behavior: contain;
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   line-height: 1.6;
@@ -1353,7 +1367,13 @@ html:not(.js) .hero__escenario {
   tab-size: 4;
 }
 
+.live-code__text:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: -4px;
+}
+
 .live-code__caption {
+  display: grid;
   margin: 0;
   padding: var(--space-md) var(--space-lg);
   border-top: var(--rule-hair) solid var(--color-graphite-2);
@@ -1361,9 +1381,21 @@ html:not(.js) .hero__escenario {
   color: var(--color-graphite-muted);
 }
 
+.live-code__caption-current,
+.live-code__caption-sizer {
+  grid-area: 1 / 1;
+}
+
+.live-code__caption-sizer {
+  visibility: hidden;
+}
+
+/* Laid over the empty code window instead of below it, so the failure notice adds no height */
 .live-code__status {
+  position: absolute;
+  inset: 0 0 auto;
   margin: 0;
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-lg);
   font-size: var(--text-sm);
   color: var(--color-graphite-muted);
 }
@@ -1376,8 +1408,15 @@ html:not(.js) .hero__escenario {
 
 @media (max-width: 560px) {
   .live-code__text {
+    --code-lines: 18;
     padding: var(--space-md);
+    height: calc(var(--code-lines) * 1.6em + 2 * var(--space-md));
+    height: calc(var(--code-lines) * 1lh + 2 * var(--space-md));
     font-size: var(--text-xs);
+  }
+
+  .live-code__status {
+    padding: var(--space-md);
   }
 }
 

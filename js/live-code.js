@@ -1,6 +1,34 @@
 (() => {
   "use strict";
 
+  // Sub-pixel scroll positions on zoomed or high-density screens never land exactly on the end
+  const BOTTOM_TOLERANCE = 2;
+
+  function isAtBottom({ scrollTop, clientHeight, scrollHeight }) {
+    return scrollTop + clientHeight >= scrollHeight - BOTTOM_TOLERANCE;
+  }
+
+  // Only the visitor moves the window up, so an upward move stops the following until they are back at the end
+  function keepsFollowing({ following, previousTop, scrollTop, clientHeight, scrollHeight }) {
+    if (isAtBottom({ scrollTop, clientHeight, scrollHeight })) return true;
+    if (scrollTop < previousTop) return false;
+    return following;
+  }
+
+  const UPWARD_KEYS = ["ArrowUp", "PageUp", "Home"];
+
+  // Read from the gesture itself: the scroll it causes can arrive after the next typed letter has moved the window
+  function asksToScrollUp(event) {
+    if (event.type === "wheel") return event.deltaY < 0;
+    if (event.type === "keydown") return UPWARD_KEYS.includes(event.key);
+    return false;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { asksToScrollUp, isAtBottom, keepsFollowing };
+  }
+  if (typeof document === "undefined") return;
+
   // Keyed by the ids in js/code-source.js, which also holds the URLs
   const SNIPPETS = {
     "brloop": {
@@ -37,23 +65,38 @@
   if (!panel) return;
 
   const pathLabel = document.getElementById("live-code-path");
-  const codeText = document.querySelector("#live-code-text code");
+  const codeWindow = document.getElementById("live-code-text");
+  const codeText = codeWindow.querySelector("code");
   const captionText = document.getElementById("live-code-caption");
   const statusText = document.getElementById("live-code-status");
   const pauseButton = document.querySelector(".live-code__pause");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Every caption sits invisible in the same grid cell, so the caption is always as tall as the longest one
+  const captionCurrent = Object.assign(document.createElement("span"), { className: "live-code__caption-current" });
+  const captionSizers = Object.values(SNIPPETS).map((snippet) => {
+    const sizer = Object.assign(document.createElement("span"), {
+      className: "live-code__caption-sizer",
+      textContent: snippet.caption,
+    });
+    sizer.setAttribute("aria-hidden", "true");
+    return sizer;
+  });
+  captionText.replaceChildren(...captionSizers, captionCurrent);
+
   let ready = [];
   let paused = false;
-  let previous = -1;
+  let previousIndex = -1;
   let started = false;
+  let following = true;
+  let previousTop = 0;
 
-  const available = () => ready.map((x) => ({ ...SNIPPETS[x.id], code: x.code }));
+  const available = () => ready.map((source) => ({ ...SNIPPETS[source.id], code: source.code }));
 
   function showHeader(snippet) {
     pathLabel.textContent = snippet.path;
-    pathLabel.title = snippet.repo;
-    captionText.textContent = snippet.caption;
+    pathLabel.title = `${snippet.path} (${snippet.repo})`;
+    captionCurrent.textContent = snippet.caption;
   }
 
   function showFailure(snippet) {
@@ -72,18 +115,54 @@
     );
   }
 
-  function type(code, onDone) {
+  function moveWindowTo(top) {
+    codeWindow.scrollTop = top;
+    previousTop = codeWindow.scrollTop;
+  }
+
+  // Scrolls only the code window, never the page, so the visitor's place in the page stays put
+  function followTyping() {
+    if (following) moveWindowTo(codeWindow.scrollHeight);
+  }
+
+  codeWindow.addEventListener("scroll", () => {
+    following = keepsFollowing({
+      following,
+      previousTop,
+      scrollTop: codeWindow.scrollTop,
+      clientHeight: codeWindow.clientHeight,
+      scrollHeight: codeWindow.scrollHeight,
+    });
+    previousTop = codeWindow.scrollTop;
+  }, { passive: true });
+
+  const stopOnUpwardGesture = (event) => {
+    if (asksToScrollUp(event)) following = false;
+  };
+  codeWindow.addEventListener("wheel", stopOnUpwardGesture, { passive: true });
+  codeWindow.addEventListener("keydown", stopOnUpwardGesture);
+  // A finger on the window holds it still; lifted at the bottom, the following resumes
+  codeWindow.addEventListener("touchstart", () => { following = false; }, { passive: true });
+  codeWindow.addEventListener("touchend", () => { if (isAtBottom(codeWindow)) following = true; }, { passive: true });
+
+  function startSnippet(code) {
     statusText.hidden = true;
-    if (reducedMotion.matches) {
-      codeText.textContent = code;
-      return;
-    }
-    let i = 0;
+    codeText.textContent = "";
+    following = true;
+    moveWindowTo(0);
+    if (reducedMotion.matches) codeText.textContent = code;
+  }
+
+  function type(code, onDone) {
+    startSnippet(code);
+    if (reducedMotion.matches) return;
+    let typedLength = 0;
     const step = () => {
       if (paused) { setTimeout(step, 200); return; }
-      codeText.textContent = code.slice(0, i);
-      i++;
-      if (i <= code.length) {
+      codeText.textContent = code.slice(0, typedLength);
+      followTyping();
+      typedLength++;
+      if (typedLength <= code.length) {
         setTimeout(step, TYPING_DELAY);
       } else {
         setTimeout(onDone, PAUSE_AFTER);
@@ -94,10 +173,10 @@
 
   function pick(list) {
     if (list.length === 1) return 0;
-    let i;
-    do { i = Math.floor(Math.random() * list.length); } while (i === previous);
-    previous = i;
-    return i;
+    let index;
+    do { index = Math.floor(Math.random() * list.length); } while (index === previousIndex);
+    previousIndex = index;
+    return index;
   }
 
   function next() {
@@ -112,7 +191,7 @@
   }
 
   function publish(list, failed) {
-    ready = list.filter((x) => SNIPPETS[x.id]);
+    ready = list.filter((source) => SNIPPETS[source.id]);
     if (started) return;
     if (!ready.length) {
       if (failed) {

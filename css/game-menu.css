@@ -197,15 +197,19 @@
   color: var(--color-accent);
 }
 
+/* Laid over the top of the panel: in the flow it pushed the page 50 px down and back up three seconds later */
 .project-select__achievement-notice {
-  margin-top: var(--space-sm);
+  position: absolute;
+  inset: var(--space-md) var(--space-md) auto;
+  z-index: 1;
   padding: var(--space-xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-input);
   font-family: var(--font-texto);
   font-size: 0.75rem;
   color: var(--color-accent);
-  background: color-mix(in oklch, var(--color-accent) 8%, transparent);
+  background: color-mix(in oklch, var(--color-accent) 8%, var(--color-paper));
+  pointer-events: none;
 }
 
 @media (max-width: 960px) {
@@ -214,7 +218,8 @@
   }
 
   .project-select__panel {
-    position: static;
+    position: relative;
+    top: auto;
     order: -1;
   }
 }
