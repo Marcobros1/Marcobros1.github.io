@@ -49,6 +49,7 @@ body {
   z-index: var(--z-sticky-nav);
   background: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  view-transition-name: cabecera;
 }
 
 .site-header__inner {
@@ -652,9 +653,6 @@ html:not(.js) .hero__escenario {
 
 .contact__info {
   padding: var(--space-xl);
-}
-
-.contact__info {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-lg);
@@ -765,6 +763,7 @@ html:not(.js) .hero__escenario {
 .site-footer {
   background: var(--color-graphite);
   color: var(--color-graphite-ink);
+  view-transition-name: pie;
 }
 
 .site-footer__inner {
@@ -929,11 +928,6 @@ html:not(.js) .hero__escenario {
   pointer-events: none;
 }
 
-.companion__bubble,
-.companion__face {
-  pointer-events: auto;
-}
-
 .companion__bubble {
   position: relative;
   width: 380px;
@@ -944,6 +938,7 @@ html:not(.js) .hero__escenario {
   background: var(--color-paper);
   box-shadow: var(--shadow-float);
   animation: companion-enter var(--dur-long) var(--ease-out) both;
+  pointer-events: auto;
 }
 
 @supports (corner-shape: bevel) {
@@ -1039,6 +1034,7 @@ html:not(.js) .hero__escenario {
   box-shadow: var(--shadow-key);
   cursor: pointer;
   transition: transform var(--dur-micro) var(--ease-out);
+  pointer-events: auto;
 }
 
 .companion__face:hover {
@@ -1109,14 +1105,6 @@ html:not(.js) .hero__escenario {
   navigation: auto;
 }
 
-.site-header {
-  view-transition-name: cabecera;
-}
-
-.site-footer {
-  view-transition-name: pie;
-}
-
 ::view-transition-old(root) {
   animation: salida-pagina 180ms var(--ease-in) both;
 }
@@ -1159,10 +1147,6 @@ html:not(.js) .hero__escenario {
     right: var(--space-sm);
     bottom: var(--space-sm);
     max-width: calc(100% - 2 * var(--space-sm));
-  }
-  .companion__face {
-    width: 80px;
-    height: 80px;
   }
   .companion__bubble {
     width: auto;

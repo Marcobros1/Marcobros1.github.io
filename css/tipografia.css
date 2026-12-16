@@ -310,11 +310,9 @@ html:not(.js) .ascii-portrait {
   border-top: 1px solid var(--color-rule-2);
 }
 
-.caso__cabeza { grid-area: cabeza; }
-.caso__ficha { grid-area: ficha; }
-.caso__medio { grid-area: medio; }
-.caso__informe { grid-area: informe; }
-.caso__enlaces { grid-area: enlaces; }
+.caso__cabeza {
+  grid-area: cabeza;
+}
 
 .caso__titulo {
   margin: 0;
@@ -336,6 +334,7 @@ html:not(.js) .ascii-portrait {
 }
 
 .caso__ficha {
+  grid-area: ficha;
   align-self: end;
   margin: 0;
   font-family: var(--font-texto);
@@ -370,6 +369,7 @@ html:not(.js) .ascii-portrait {
 }
 
 .caso__medio {
+  grid-area: medio;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--color-rule-2);
@@ -386,6 +386,7 @@ html:not(.js) .ascii-portrait {
 }
 
 .caso__informe {
+  grid-area: informe;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
@@ -410,6 +411,7 @@ html:not(.js) .ascii-portrait {
 }
 
 .caso__enlaces {
+  grid-area: enlaces;
   margin: 0;
 }
 

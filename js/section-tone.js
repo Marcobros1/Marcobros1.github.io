@@ -1,27 +1,16 @@
 (() => {
   "use strict";
 
-  const sections = ["biografia", "portfolio", "contacto"].map((sectionId) => document.getElementById(sectionId));
-  if (sections.some((section) => !section)) return;
-  const HEADER_HEIGHT = 72;
-  let pending = false;
+  const TONED_SECTIONS = ["biografia", "portfolio", "contacto"];
+  if (TONED_SECTIONS.some((sectionId) => !document.getElementById(sectionId))) return;
 
-  function markTone() {
-    pending = false;
-    let tone = "inicio";
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= HEADER_HEIGHT) tone = section.id;
-    }
+  // The tone follows the section the menu marks (js/section-nav.js), so both agree even when an anchor jump lands short
+  function markTone(sectionId) {
+    const tone = TONED_SECTIONS.includes(sectionId) ? sectionId : "inicio";
     if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone;
   }
 
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(markTone);
-  }
-
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  markTone();
+  document.addEventListener("section:change", (event) => markTone(event.detail));
+  // section-nav may have announced the start-up section before this listener existed
+  markTone(document.documentElement.dataset.activeSection);
 })();
