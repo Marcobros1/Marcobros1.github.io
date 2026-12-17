@@ -168,8 +168,9 @@
       });
     }
 
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    // A quick jump can report entering and leaving in one batch: only the last entry is current
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) start();
     }).observe(hero);
     document.addEventListener("visibilitychange", () => {

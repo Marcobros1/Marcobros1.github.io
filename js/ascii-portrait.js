@@ -244,8 +244,8 @@
     });
   }
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
     if (visible && pointer.col >= 0) startLoop();
   }).observe(container);
 
