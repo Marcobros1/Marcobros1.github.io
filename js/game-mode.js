@@ -3,8 +3,9 @@
 
   const physics = window.GameModePhysics;
   const levelApi = window.GameModeLevel;
+  const projectIndex = window.ProjectIndex;
   const button = document.querySelector(".game-mode-button");
-  if (!physics || !levelApi || !button) return;
+  if (!physics || !levelApi || !projectIndex || !button) return;
 
   const SPRITE = {
     idle: "assets/images/marco-cara.png?v=3",
@@ -122,33 +123,6 @@
   function clean(text) {
     const oneLine = text.replace(/\s+/g, " ");
     return oneLine.replaceAll("↗", "").replaceAll("→", "").trim();
-  }
-
-  function readProjects() {
-    return [...document.querySelectorAll(".index__row")].map((row) => {
-      const link = row.querySelector(".index__name");
-      const id = link.getAttribute("href").slice(1);
-      const card = document.getElementById(id);
-      const description = card && card.querySelector(".project__desc, .case__summary");
-      return {
-        id,
-        name: clean(link.textContent),
-        kind: clean(row.querySelector(".index__type").textContent),
-        fact: clean(row.querySelector(".index__fact").textContent),
-        image: row.dataset.preview,
-        contain: row.dataset.previewFit === "contain",
-        desc: description ? clean(description.textContent) : "",
-        target: targetOf(card, id),
-      };
-    });
-  }
-
-  function targetOf(card, id) {
-    if (!card) return null;
-    if (card.classList.contains("case")) return { internal: true, href: `#${id}`, verb: "leer su caso de estudio en la web" };
-    const link = card.querySelector(".project__link");
-    if (!link) return null;
-    return { internal: false, href: link.href, verb: clean(link.textContent).toLowerCase() };
   }
 
   function readContact() {
@@ -444,9 +418,9 @@
     frame.append(createScreenshot(project, sign));
     node.append(
       el("p", "level-station__number", number),
-      el("h3", "level-station__name", project.name),
-      el("p", "level-station__card", `${project.kind} · ${project.fact}`),
-      el("p", "level-station__desc", project.desc),
+      el("h3", "level-station__name", project.title),
+      el("p", "level-station__card", `${project.type} · ${project.fact}`),
+      el("p", "level-station__desc", project.description),
       frame,
     );
     return frame;
@@ -457,7 +431,7 @@
   }
 
   function createScreenshot(project, sign) {
-    const className = project.contain ? "level-sign__img level-sign__img--contain" : "level-sign__img";
+    const className = project.imageFit === "contain" ? "level-sign__img level-sign__img--contain" : "level-sign__img";
     const screenshot = el("img", className);
     screenshot.src = project.image;
     screenshot.alt = "";
@@ -750,8 +724,8 @@
     }
     signs.get(project.id).classList.add("is-active");
     const position = projects.indexOf(project) + 1;
-    progress.textContent = `${project.name} · ${position} de ${projects.length}`;
-    hint.textContent = project.target ? `${project.name}: pulsa E para ${project.target.verb}` : project.name;
+    progress.textContent = `${project.title} · ${position} de ${projects.length}`;
+    hint.textContent = project.target ? `${project.title}: pulsa E para ${project.target.verb}` : project.title;
     hint.hidden = false;
   }
 
@@ -980,7 +954,7 @@
   }
 
   function startRun() {
-    projects = readProjects();
+    projects = projectIndex.readProjects(document.querySelectorAll(".index__row"));
     const seed = Math.floor(Math.random() * 1e9) + 1;
     level = levelApi.buildLevel(projects, readWords(), { seed });
     clock = 0;

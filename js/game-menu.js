@@ -47,9 +47,9 @@
       title: project.title,
       type: project.type || "",
       image: project.image || null,
-      fit: project.fit === "contain" ? "contain" : "cover",
+      imageFit: project.imageFit === "contain" ? "contain" : "cover",
       video: project.video || null,
-      link: project.link,
+      href: project.href,
       specs: buildSpecCard(project.specs),
     };
   }
@@ -169,10 +169,10 @@
       if (!places.has(milestone.place)) places.set(milestone.place, []);
       places.get(milestone.place).push({ text, dates: milestone.dates || "", from: String(milestone.from || "") });
     }
-    const byDate = (a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
+    const byDate = (first, second) => (first.from < second.from ? -1 : first.from > second.from ? 1 : 0);
     return [...places.entries()]
       .map(([place, list]) => ({ place, milestones: list.sort(byDate) }))
-      .sort((a, b) => byDate(a.milestones[0], b.milestones[0]))
+      .sort((first, second) => byDate(first.milestones[0], second.milestones[0]))
       .map((node, i) => ({
         level: i + 1,
         place: node.place,
@@ -324,17 +324,17 @@
       const row = document.createElement("div");
       const isInventory = label === "Lenguajes" || label === "Herramientas";
       row.className = `player-card__row player-card__row--${label === "Logros" ? "achievements" : isInventory ? "inventory" : "list"}`;
-      const dt = document.createElement("dt");
-      dt.textContent = label;
-      const dd = document.createElement("dd");
-      const ul = document.createElement("ul");
+      const labelCell = document.createElement("dt");
+      labelCell.textContent = label;
+      const valueCell = document.createElement("dd");
+      const valueList = document.createElement("ul");
       for (const value of values) {
-        const li = document.createElement("li");
-        li.textContent = value;
-        ul.append(li);
+        const valueItem = document.createElement("li");
+        valueItem.textContent = value;
+        valueList.append(valueItem);
       }
-      dd.append(ul);
-      row.append(dt, dd);
+      valueCell.append(valueList);
+      row.append(labelCell, valueCell);
       list.append(row);
     }
     container.append(header, list);
@@ -357,43 +357,16 @@
       for (const [label, value] of rows) {
         const pair = document.createElement("div");
         pair.className = label === "Dato" ? "spec-card__row spec-card__row--fact" : "spec-card__row";
-        const dt = document.createElement("dt");
-        dt.textContent = label;
-        const dd = document.createElement("dd");
-        dd.textContent = value;
-        pair.append(dt, dd);
+        const labelCell = document.createElement("dt");
+        labelCell.textContent = label;
+        const valueCell = document.createElement("dd");
+        valueCell.textContent = value;
+        pair.append(labelCell, valueCell);
         specs.append(pair);
       }
       const desc = card.querySelector(".project__desc");
       if (desc) desc.after(specs);
     }
-  }
-
-  function readProjects(rows) {
-    return rows.map((row) => {
-      const link = row.querySelector(".index__name");
-      const target = document.querySelector(link.getAttribute("href"));
-      const dataset = target ? target.dataset : {};
-      const type = row.querySelector(".index__type");
-      const desc = target ? target.querySelector(".project__desc") : null;
-      return {
-        id: link.getAttribute("href").slice(1),
-        title: link.textContent.trim(),
-        type: type ? type.textContent.trim() : "",
-        image: row.dataset.preview,
-        fit: row.dataset.previewFit === "contain" ? "contain" : "cover",
-        video: row.dataset.video,
-        link: link.getAttribute("href"),
-        desc: desc ? desc.textContent.trim() : "",
-        specs: {
-          engine: dataset.specEngine,
-          stack: dataset.specStack,
-          team: dataset.specTeam,
-          role: dataset.specRole,
-          fact: dataset.specFact,
-        },
-      };
-    });
   }
 
   function createElement(tag, className) {
@@ -404,10 +377,10 @@
 
   function initProjectSelect() {
     const list = document.querySelector(".index[data-project-select]");
-    if (!list) return;
+    if (!list || !window.ProjectIndex) return;
     const rows = [...list.querySelectorAll(".index__row")];
     const links = rows.map((row) => row.querySelector(".index__name"));
-    const projects = readProjects(rows);
+    const projects = window.ProjectIndex.readProjects(rows);
     let achievements = [];
     try {
       const source = document.getElementById("player-data");
@@ -459,7 +432,7 @@
     function render(view, userSelected) {
       title.textContent = view.title;
       type.textContent = view.type;
-      media.classList.toggle("project-select__media--contain", view.fit === "contain");
+      media.classList.toggle("project-select__media--contain", view.imageFit === "contain");
       if (shouldPlayVideo(view, { userSelected, reducedMotion: reducedMotionQuery.matches })) {
         if (video.getAttribute("src") !== view.video) video.src = view.video;
         video.poster = view.image || "";
@@ -475,15 +448,15 @@
       specs.replaceChildren();
       for (const [label, value] of view.specs) {
         const pair = createElement("div", label === "Dato" ? "spec-card__row spec-card__row--fact" : "spec-card__row");
-        const dt = createElement("dt");
-        dt.textContent = label;
-        const dd = createElement("dd");
-        dd.textContent = value;
-        pair.append(dt, dd);
+        const labelCell = createElement("dt");
+        labelCell.textContent = label;
+        const valueCell = createElement("dd");
+        valueCell.textContent = value;
+        pair.append(labelCell, valueCell);
         specs.append(pair);
       }
       specs.hidden = !view.specs.length;
-      openLink.href = view.link;
+      openLink.href = view.href;
       openLink.textContent = `Abrir ${view.title}`;
     }
 
@@ -510,7 +483,7 @@
     }
 
     function sayAbout(index) {
-      const sentence = projectSummarySentence(projects[index].desc);
+      const sentence = projectSummarySentence(projects[index].description);
       if (sentence) document.dispatchEvent(new CustomEvent("companion:say", { detail: { text: sentence } }));
     }
 
