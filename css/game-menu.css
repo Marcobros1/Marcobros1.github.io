@@ -3,7 +3,7 @@
   padding: var(--space-xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-input);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
 }
 
@@ -37,7 +37,7 @@
 }
 
 /* The cursor always reserves its space, so moving it never shifts the name */
-.indice--menu .indice__nombre::before {
+.index--menu .index__name::before {
   content: "▶";
   display: inline-block;
   width: 1.4em;
@@ -46,11 +46,11 @@
   opacity: 0;
 }
 
-.indice--menu .is-selected .indice__nombre::before {
+.index--menu .is-selected .index__name::before {
   opacity: 1;
 }
 
-.indice--menu .is-selected .indice__nombre {
+.index--menu .is-selected .index__name {
   color: var(--color-accent);
 }
 
@@ -76,7 +76,7 @@
   gap: var(--space-md);
   min-height: 44px;
   padding-block: var(--space-xs);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: clamp(1rem, 0.5vw + 0.9rem, 1.25rem);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -110,24 +110,24 @@
   align-items: start;
 }
 
-.project-select .indice__fila {
+.project-select .index__row {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--space-md);
   padding-block: var(--space-xs);
 }
 
-.project-select .indice__tipo {
+.project-select .index__type {
   grid-column: 1;
   grid-row: 2;
   padding-left: calc(1.4em * 0.6 + 0.2em);
 }
 
-.project-select .indice__dato {
+.project-select .index__fact {
   grid-column: 2;
   grid-row: 1;
 }
 
-.project-select .indice__fila.is-selected {
+.project-select .index__row.is-selected {
   background: color-mix(in oklch, var(--color-accent) 10%, transparent);
 }
 
@@ -165,7 +165,7 @@
 
 .project-select__title {
   margin: var(--space-md) 0 0;
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-size: var(--text-title);
   line-height: 1;
   color: var(--color-ink);
@@ -173,7 +173,7 @@
 
 .project-select__type {
   margin: var(--space-2xs) 0 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -189,7 +189,7 @@
   align-items: center;
   min-height: 44px;
   margin-top: var(--space-sm);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -205,7 +205,7 @@
   padding: var(--space-xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-input);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   color: var(--color-accent);
   background: color-mix(in oklch, var(--color-accent) 8%, var(--color-paper));
@@ -252,7 +252,7 @@
 
 .player-card__title {
   margin: 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -262,7 +262,7 @@
 
 .player-card__name {
   margin: var(--space-2xs) 0 0;
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-size: var(--text-title);
   line-height: 1;
   color: var(--color-ink);
@@ -270,7 +270,7 @@
 
 .player-card__attributes {
   margin: 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
 }
 
@@ -361,7 +361,7 @@
 
 .site-footer .credits__label,
 .site-footer .credits__end {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -375,7 +375,7 @@
 }
 
 .credits__list dt {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -384,7 +384,7 @@
 
 .credits__list dd {
   margin: var(--space-2xs) 0 0;
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-size: var(--text-lg);
   color: var(--color-graphite-ink);
 }
@@ -417,7 +417,7 @@
   border-radius: 50%;
   background: var(--color-accent);
   color: var(--color-accent-ink);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
@@ -483,7 +483,7 @@
 
 .pause-menu__title {
   margin: 0 0 var(--space-lg);
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-size: var(--text-title);
   color: var(--color-ink);
 }
@@ -514,7 +514,7 @@
   text-align: left;
   border: none;
   background: transparent;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.875rem;
   color: var(--color-ink);
   text-decoration: none;
@@ -578,7 +578,7 @@
 
 .github-activity__title {
   margin: 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -587,7 +587,7 @@
 }
 
 .github-activity__profile {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-ink-2);
@@ -622,7 +622,7 @@
 }
 
 .github-activity__when {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-muted);
@@ -643,7 +643,7 @@
 }
 
 /* The clip sits over the cover, which never moves, so the card keeps its size */
-.project__media--portada .project__clip {
+.project__media--cover .project__clip {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -654,17 +654,17 @@
   transition: opacity var(--dur-short) var(--ease-out);
 }
 
-.project__media--portada.is-playing .project__clip {
+.project__media--cover.is-playing .project__clip {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project__media--portada .project__clip {
+  .project__media--cover .project__clip {
     transition: none;
   }
 }
 
-.caso__informe p a {
+.case__report p a {
   color: var(--color-ink);
   text-decoration: underline;
   text-decoration-color: var(--color-rule-2);
@@ -672,7 +672,7 @@
   transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
 }
 
-.caso__informe p a:hover {
+.case__report p a:hover {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
 }

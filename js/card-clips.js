@@ -27,8 +27,8 @@
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function readIndexRows() {
-    return [...document.querySelectorAll(".indice__fila")].map((row) => ({
-      id: row.querySelector(".indice__nombre").getAttribute("href").slice(1),
+    return [...document.querySelectorAll(".index__row")].map((row) => ({
+      id: row.querySelector(".index__name").getAttribute("href").slice(1),
       video: row.dataset.video || null,
     }));
   }
@@ -45,7 +45,7 @@
   }
 
   function setupCard(card, src) {
-    const frame = card.querySelector(".project__media--portada");
+    const frame = card.querySelector(".project__media--cover");
     const cover = frame && frame.querySelector("img");
     if (!cover) return;
 

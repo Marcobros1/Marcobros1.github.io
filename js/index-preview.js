@@ -4,17 +4,17 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function initIndexPreview() {
-    const list = document.querySelector(".indice");
+    const list = document.querySelector(".index");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!list || !finePointer || list.hasAttribute("data-project-select")) return;
 
     const preview = document.createElement("div");
-    preview.className = "indice__vista";
+    preview.className = "index__preview";
     preview.setAttribute("aria-hidden", "true");
     const image = document.createElement("img");
     image.alt = "";
     const veil = document.createElement("canvas");
-    veil.className = "indice__velo";
+    veil.className = "index__veil";
     preview.append(image, veil);
     document.body.append(preview);
     const reveal = createAsciiReveal(veil);
@@ -43,13 +43,13 @@
       if (!frame) frame = requestAnimationFrame(follow);
     });
 
-    for (const row of list.querySelectorAll(".indice__fila")) {
+    for (const row of list.querySelectorAll(".index__row")) {
       row.addEventListener("pointerenter", () => {
-        if (row.dataset.vista) {
-          image.src = row.dataset.vista;
-          preview.classList.toggle("indice__vista--contener", row.dataset.vistaAjuste === "contener");
+        if (row.dataset.preview) {
+          image.src = row.dataset.preview;
+          preview.classList.toggle("index__preview--contain", row.dataset.previewFit === "contain");
           preview.classList.add("is-active");
-          reveal(row.dataset.vista);
+          reveal(row.dataset.preview);
         } else {
           preview.classList.remove("is-active");
         }

@@ -8,7 +8,7 @@
   const emailField = form.querySelector("#contact-email");
   const subjectField = form.querySelector("#contact-subject");
   const messageField = form.querySelector("#contact-message");
-  const notice = form.querySelector(".form__aviso");
+  const notice = form.querySelector(".form__notice");
   const submitButton = form.querySelector("button[type='submit']");
   const honeypot = form.querySelector("[name='botcheck']");
   if (!nameField || !emailField || !messageField || !notice || !submitButton) return;

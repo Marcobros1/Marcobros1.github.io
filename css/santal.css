@@ -28,7 +28,7 @@
     perspective: 1200px;
   }
 
-  .scroll-scenes .scene--hero .hero__texto {
+  .scroll-scenes .scene--hero .hero__text {
     transform-origin: 30% 50%;
     transform:
       translateZ(calc(var(--progress, 0) * -600px))
@@ -45,16 +45,16 @@
 
 @media (min-width: 961px) {
   /* No transition: the 600 ms entrance from scroll-reveal.js would make the cards lag behind the scroll */
-  .scroll-scenes .capitulo .project {
-    --entrada: clamp(0, (var(--progress, 1) - 0.1 - var(--orden, 0) * 0.04) * 6, 1);
-    opacity: var(--entrada);
-    transform: translateY(calc((1 - var(--entrada)) * 48px));
+  .scroll-scenes .chapter .project {
+    --entrance: clamp(0, (var(--progress, 1) - 0.1 - var(--order, 0) * 0.04) * 6, 1);
+    opacity: var(--entrance);
+    transform: translateY(calc((1 - var(--entrance)) * 48px));
     transition: none;
   }
 
-  .scroll-scenes .capitulo .project:nth-child(2) { --orden: 1; }
-  .scroll-scenes .capitulo .project:nth-child(3) { --orden: 2; }
-  .scroll-scenes .capitulo .project:nth-child(4) { --orden: 3; }
+  .scroll-scenes .chapter .project:nth-child(2) { --order: 1; }
+  .scroll-scenes .chapter .project:nth-child(3) { --order: 2; }
+  .scroll-scenes .chapter .project:nth-child(4) { --order: 3; }
 }
 
 
@@ -63,7 +63,7 @@
   border-bottom-color: var(--color-accent);
 }
 
-.tono--inicio {
+.tone--inicio {
   --santal-fondo: oklch(98.6% 0.005 250);
   --santal-campo: oklch(60% 0.02 256);
 }
@@ -141,23 +141,23 @@
 @property --color-key-edge { syntax: "<color>"; inherits: true; initial-value: oklch(80% 0.016 254); }
 
 :root {
-  --tono-dur: 500ms;
+  --tone-duration: 500ms;
   transition:
-    --color-paper var(--tono-dur) var(--ease-in-out),
-    --color-paper-2 var(--tono-dur) var(--ease-in-out),
-    --color-ink var(--tono-dur) var(--ease-in-out),
-    --color-ink-2 var(--tono-dur) var(--ease-in-out),
-    --color-muted var(--tono-dur) var(--ease-in-out),
-    --color-rule var(--tono-dur) var(--ease-in-out),
-    --color-rule-2 var(--tono-dur) var(--ease-in-out),
-    --color-accent var(--tono-dur) var(--ease-in-out),
-    --color-key-face var(--tono-dur) var(--ease-in-out),
-    --color-key-edge var(--tono-dur) var(--ease-in-out);
+    --color-paper var(--tone-duration) var(--ease-in-out),
+    --color-paper-2 var(--tone-duration) var(--ease-in-out),
+    --color-ink var(--tone-duration) var(--ease-in-out),
+    --color-ink-2 var(--tone-duration) var(--ease-in-out),
+    --color-muted var(--tone-duration) var(--ease-in-out),
+    --color-rule var(--tone-duration) var(--ease-in-out),
+    --color-rule-2 var(--tone-duration) var(--ease-in-out),
+    --color-accent var(--tone-duration) var(--ease-in-out),
+    --color-key-face var(--tone-duration) var(--ease-in-out),
+    --color-key-edge var(--tone-duration) var(--ease-in-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --tono-dur: 0ms;
+    --tone-duration: 0ms;
   }
 }
 
@@ -165,9 +165,9 @@ html {
   background: var(--color-paper);
 }
 
-.tono--biografia,
-.tono--portfolio,
-.tono--contacto {
+.tone--biografia,
+.tone--portfolio,
+.tone--contacto {
   color: var(--color-ink);
   padding-top: var(--section-gap-s);
 }
@@ -179,42 +179,42 @@ body[data-tone="contacto"] .code-background__row {
 }
 
 /* --color-rule-2 does not reach 3:1 on every tone */
-.tono--contacto .form__input,
-.tono--contacto .form__textarea {
+.tone--contacto .form__input,
+.tone--contacto .form__textarea {
   border-color: var(--santal-campo);
 }
 
-.tono-fijo.site-header {
+.tone-fixed.site-header {
   background: var(--color-paper);
   border-bottom-color: var(--color-rule);
 }
 
-.tono-fijo .brand,
-.tono-fijo .nav__link {
+.tone-fixed .brand,
+.tone-fixed .nav__link {
   color: var(--color-ink-2);
 }
 
-.tono-fijo .nav__link:hover,
-.tono-fijo .nav__link[aria-current] {
+.tone-fixed .nav__link:hover,
+.tone-fixed .nav__link[aria-current] {
   color: var(--color-ink);
 }
 
-.site-footer.tono--pie {
+.site-footer.tone--footer {
   --color-paper: #070b16;
   background: #070b16;
   border-top: var(--rule-hair) solid oklch(30% 0.04 260);
 }
 
-.site-footer.tono--pie p {
+.site-footer.tone--footer p {
   color: oklch(72% 0.03 256);
 }
 
 /* The <body> stays transparent: its own background would cover the background code at z-index: -1 */
-html:has(.site-footer.tono--pie) {
+html:has(.site-footer.tone--footer) {
   background: var(--color-paper);
 }
 
-html:has(.site-footer.tono--pie) body {
+html:has(.site-footer.tone--footer) body {
   background: transparent;
 }
 
@@ -229,11 +229,11 @@ html:has(.site-footer.tono--pie) body {
   border-color: var(--color-error);
 }
 
-.form__aviso[data-kind="error"] {
+.form__notice[data-kind="error"] {
   color: var(--color-error);
 }
 
-.form__trampa {
+.form__honeypot {
   position: absolute;
   left: -9999px;
   width: 1px;

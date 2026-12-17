@@ -50,21 +50,21 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/fuentes-editorial.css?v=4">
   <link rel="stylesheet" href="css/tokens.css?v=24">
-  <link rel="stylesheet" href="css/cobalt.css?v=43">
-  <link rel="stylesheet" href="css/santal.css?v=24">
-  <link rel="stylesheet" href="css/tipografia.css?v=25">
-  <link rel="stylesheet" href="css/game-mode.css?v=16">
-  <link rel="stylesheet" href="css/game-menu.css?v=21">
+  <link rel="stylesheet" href="css/cobalt.css?v=44">
+  <link rel="stylesheet" href="css/santal.css?v=25">
+  <link rel="stylesheet" href="css/tipografia.css?v=26">
+  <link rel="stylesheet" href="css/game-mode.css?v=17">
+  <link rel="stylesheet" href="css/game-menu.css?v=22">
   <script src="js/js-enabled.js?v=1" defer></script>
-  <script src="js/hero-field.js?v=2" defer></script>
+  <script src="js/hero-field.js?v=3" defer></script>
   <script src="js/title-scramble.js?v=1" defer></script>
-  <script src="js/index-preview.js?v=1" defer></script>
-  <script src="js/scroll-reveal.js?v=1" defer></script>
-  <script src="js/companion.js?v=42" defer></script>
+  <script src="js/index-preview.js?v=2" defer></script>
+  <script src="js/scroll-reveal.js?v=2" defer></script>
+  <script src="js/companion.js?v=43" defer></script>
   <script src="js/code-source.js?v=2" defer></script>
   <script src="js/code-background.js?v=7" defer></script>
   <script src="js/live-code.js?v=9" defer></script>
-  <script src="js/contact-form.js?v=3" defer></script>
+  <script src="js/contact-form.js?v=4" defer></script>
   <script src="js/copy-email.js?v=3" defer></script>
   <script src="js/ascii-portrait.js?v=11" defer></script>
   <script src="js/api-status.js?v=6" defer></script>
@@ -75,17 +75,17 @@
   <script src="js/scroll-scenes.js?v=2" defer></script>
   <script src="js/game-mode-physics.js?v=8" defer></script>
   <script src="js/game-mode-level.js?v=12" defer></script>
-  <script src="js/game-mode.js?v=17" defer></script>
-  <script src="js/game-menu.js?v=16" defer></script>
+  <script src="js/game-mode.js?v=18" defer></script>
+  <script src="js/game-menu.js?v=17" defer></script>
   <script src="js/github-activity.js?v=3" defer></script>
-  <script src="js/card-clips.js?v=4" defer></script>
+  <script src="js/card-clips.js?v=5" defer></script>
   <script src="js/anchor-landing.js?v=1" defer></script>
 </head>
 <body>
 
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <header class="site-header tono-fijo">
+  <header class="site-header tone-fixed">
     <div class="site-header__inner container">
       <a class="brand" href="#main">
         <img class="brand__mark" src="assets/images/marco-cara.png?v=3" alt="Retrato pixel art de Marco" width="34" height="34">
@@ -113,13 +113,13 @@
     <div class="scene scene--hero" data-scene>
       <section class="hero scene__layer" aria-labelledby="hero-title">
         <div class="container">
-          <div class="hero__texto">
-            <h1 id="hero-title">Marco de Miguel <span class="titular-remate">Parga.</span></h1>
+          <div class="hero__text">
+            <h1 id="hero-title">Marco de Miguel <span class="headline-tail">Parga.</span></h1>
             <p class="hero__sub">
               Ingeniero informático especializado en el desarrollo de software y experiencias interactivas. Disfruto creando desde videojuegos y aplicaciones web hasta herramientas y soluciones de escritorio, explorando distintas tecnologías y formas de transformar ideas en productos funcionales.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--principal" href="#portfolio">Ver portfolio</a>
+              <a class="btn btn--primary" href="#portfolio">Ver portfolio</a>
               <a class="btn btn--quiet" href="#biografia">Conóceme</a>
             </div>
             <nav class="main-menu" aria-label="Selección de nivel" hidden>
@@ -137,9 +137,9 @@
       </section>
     </div>
 
-    <section class="page container capitulo" data-scene="step" aria-labelledby="resumen-title">
+    <section class="page container chapter" data-scene="step" aria-labelledby="summary-title">
       <div class="page-head">
-        <h2 class="page-head__title" id="resumen-title">Lo que hago</h2>
+        <h2 class="page-head__title" id="summary-title">Lo que hago</h2>
       </div>
 
       <div class="projects">
@@ -206,9 +206,9 @@
     </section>
 
 
-    <section class="seccion page container tono--biografia" id="biografia" data-seccion="biografia" aria-labelledby="biografia-titulo">
+    <section class="section page container tone--biografia" id="biografia" data-section-id="biografia" aria-labelledby="biography-title">
   <div class="page-head">
-        <h2 class="page-head__title" id="biografia-titulo">Biografía</h2>
+        <h2 class="page-head__title" id="biography-title">Biografía</h2>
         <p class="page-head__lead">
           Un poco de mí, más allá del código.
         </p>
@@ -268,7 +268,7 @@
             }
           </script>
 
-          <h2 class="bio__heading" id="trayectoria-titulo">Trayectoria</h2>
+          <h2 class="bio__heading" id="career-title">Trayectoria</h2>
           <script type="application/json" id="career-map-data">
             [
               { "place": "Alcoy", "from": "2021", "text": "Grado en Ingeniería Informática, especialidad en Ingeniería de Computadores, UPV", "dates": "2021-2026" },
@@ -281,7 +281,7 @@
             ]
           </script>
           <div class="career-map" id="career-map">
-            <ol class="career-map__list" aria-labelledby="trayectoria-titulo">
+            <ol class="career-map__list" aria-labelledby="career-title">
               <li class="career-map__level">
                 <p class="career-map__place">Alcoy</p>
                 <ul class="career-map__milestones">
@@ -312,21 +312,21 @@
             <li class="timeline__item">
               <span class="timeline__year">sept 2026</span>
               <div>
-                <h3><a class="cert__enlace" href="https://www.credly.com/badges/798b7b48-ad5a-44b4-937e-cd84176cd7ce" target="_blank" rel="noopener">Unity Junior Programmer<span class="sr-only"> (abre la credencial en Credly)</span></a></h3>
+                <h3><a class="cert__link" href="https://www.credly.com/badges/798b7b48-ad5a-44b4-937e-cd84176cd7ce" target="_blank" rel="noopener">Unity Junior Programmer<span class="sr-only"> (abre la credencial en Credly)</span></a></h3>
                 <p>Unity. Credencial verificable en Credly.</p>
               </div>
             </li>
             <li class="timeline__item">
               <span class="timeline__year">sept 2026</span>
               <div>
-                <h3><a class="cert__enlace" href="https://www.commitacademy.io/app/verify-certificate/cert_bzxK6cY0ih" target="_blank" rel="noopener">Fundamentos de AWS: Cloud, Serverless y Operación<span class="sr-only"> (abre la verificación en Commit Academy)</span></a></h3>
+                <h3><a class="cert__link" href="https://www.commitacademy.io/app/verify-certificate/cert_bzxK6cY0ih" target="_blank" rel="noopener">Fundamentos de AWS: Cloud, Serverless y Operación<span class="sr-only"> (abre la verificación en Commit Academy)</span></a></h3>
                 <p>Commit Academy. Certificado verificable.</p>
               </div>
             </li>
             <li class="timeline__item">
               <span class="timeline__year">jul 2026</span>
               <div>
-                <h3><a class="cert__enlace" href="https://www.credly.com/badges/77acf385-14cd-43a9-a08f-32b20ca234d0" target="_blank" rel="noopener">Unity Essentials<span class="sr-only"> (abre la credencial en Credly)</span></a></h3>
+                <h3><a class="cert__link" href="https://www.credly.com/badges/77acf385-14cd-43a9-a08f-32b20ca234d0" target="_blank" rel="noopener">Unity Essentials<span class="sr-only"> (abre la credencial en Credly)</span></a></h3>
                 <p>Unity. Credencial verificable en Credly.</p>
               </div>
             </li>
@@ -357,99 +357,99 @@
       </section>
     </section>
 
-    <section class="seccion page container tono--portfolio" id="portfolio" data-seccion="portfolio" aria-labelledby="portfolio-titulo">
+    <section class="section page container tone--portfolio" id="portfolio" data-section-id="portfolio" aria-labelledby="portfolio-title">
   <div class="page-head">
-        <h2 class="page-head__title" id="portfolio-titulo">Portfolio</h2>
+        <h2 class="page-head__title" id="portfolio-title">Portfolio</h2>
         <p class="page-head__lead">
           Cinco juegos publicados en itch.io, una tienda hecha entre trece personas, dos webs
           en React con su propia API, un reproductor de audio en C y proyectos de múltiple índole. Empieza por donde quieras.
         </p>
       </div>
 
-      <section class="casos" aria-labelledby="casos-titulo">
-        <h2 class="sr-only" id="casos-titulo">Casos de estudio</h2>
+      <section class="cases" aria-labelledby="cases-title">
+        <h2 class="sr-only" id="cases-title">Casos de estudio</h2>
 
-        <article class="caso" id="your-mask" aria-labelledby="caso-your-mask" data-spec-engine="Unity" data-spec-team="En solitario" data-spec-role="Investigación, diseño y desarrollo" data-spec-fact="Nota 10">
-          <header class="caso__cabeza">
-            <h3 class="caso__titulo" id="caso-your-mask">Your Mask</h3>
-            <p class="caso__resumen">Un plataformero 2D donde cada máscara es una parte de la personalidad del protagonista, y jugar es recomponerla.</p>
+        <article class="case" id="your-mask" aria-labelledby="case-your-mask" data-spec-engine="Unity" data-spec-team="En solitario" data-spec-role="Investigación, diseño y desarrollo" data-spec-fact="Nota 10">
+          <header class="case__head">
+            <h3 class="case__title" id="case-your-mask">Your Mask</h3>
+            <p class="case__summary">Un plataformero 2D donde cada máscara es una parte de la personalidad del protagonista, y jugar es recomponerla.</p>
           </header>
 
-          <dl class="caso__ficha">
+          <dl class="case__specs">
             <div><dt>Tipo</dt><dd>Trabajo de fin de grado</dd></div>
             <div><dt>Papel</dt><dd>Investigación, diseño y desarrollo, en solitario</dd></div>
             <div><dt>Stack</dt><dd>Unity, C#</dd></div>
             <div><dt>Año</dt><dd>2025 · LAB University (Finlandia)</dd></div>
-            <div><dt>Nota</dt><dd class="caso__dato">10</dd></div>
+            <div><dt>Nota</dt><dd class="case__fact">10</dd></div>
           </dl>
 
-          <figure class="caso__medio">
+          <figure class="case__media">
             <video controls preload="none" poster="assets/images/juegos/your-mask.webp?v=1" aria-label="Partida de Your Mask, 3 minutos 20 segundos">
               <source src="assets/videos/demo.mp4" type="video/mp4">
               <a href="assets/videos/demo.mp4">Descargar el vídeo de Your Mask</a>.
             </video>
           </figure>
 
-          <div class="caso__informe">
+          <div class="case__report">
             <section>
-              <h4 class="caso__rotulo">--Problema</h4>
+              <h4 class="case__label">--Problema</h4>
               <p>¿Puede un videojuego servir para explorar la identidad? El TFG parte de la teoría de la persona de Carl Jung y de la idea del mundo como voluntad y representación de Schopenhauer.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Solución</h4>
+              <h4 class="case__label">--Solución</h4>
               <p>Las máscaras son la mecánica central: cada una representa un aspecto de la psique del protagonista. Resolviendo retos y explorando el mundo, el jugador reconstruye su verdadero yo.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Resultado</h4>
+              <h4 class="case__label">--Resultado</h4>
               <p>Prototipo completo y memoria de investigación, calificados con un 10. La memoria está publicada en abierto en Theseus, el repositorio de las universidades de ciencias aplicadas de Finlandia.</p>
             </section>
           </div>
 
-          <p class="caso__enlaces">
+          <p class="case__links">
             <a href="https://www.theseus.fi/handle/10024/892691" target="_blank" rel="noopener">Leer la memoria en Theseus <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
+          <p class="case__contact"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
-        <article class="caso" id="brloop" aria-labelledby="caso-brloop" data-spec-stack="C, Python y PowerShell" data-spec-team="En solitario" data-spec-fact="180 pruebas">
-          <header class="caso__cabeza">
-            <h3 class="caso__titulo" id="caso-brloop">BRLoop</h3>
-            <p class="caso__resumen">Un reproductor de audio de Wii y GameCube que respeta los puntos de bucle de cada canción, sin convertir el fichero.</p>
+        <article class="case" id="brloop" aria-labelledby="case-brloop" data-spec-stack="C, Python y PowerShell" data-spec-team="En solitario" data-spec-fact="180 pruebas">
+          <header class="case__head">
+            <h3 class="case__title" id="case-brloop">BRLoop</h3>
+            <p class="case__summary">Un reproductor de audio de Wii y GameCube que respeta los puntos de bucle de cada canción, sin convertir el fichero.</p>
           </header>
 
-          <dl class="caso__ficha">
+          <dl class="case__specs">
             <div><dt>Tipo</dt><dd>Aplicación de escritorio, código abierto (MIT)</dd></div>
             <div><dt>Papel</dt><dd>Desarrollo completo, en solitario</dd></div>
             <div><dt>Stack</dt><dd>C, Python y PowerShell para las pruebas</dd></div>
             <div><dt>Versión</dt><dd>1.1.0 · Windows</dd></div>
-            <div><dt>Pruebas</dt><dd class="caso__dato">180</dd></div>
+            <div><dt>Pruebas</dt><dd class="case__fact">180</dd></div>
           </dl>
 
-          <figure class="caso__medio">
+          <figure class="case__media">
             <img src="assets/images/software/brloop.webp?v=3" alt="Ventana de BRLoop 1.1.0 en español: biblioteca con tres ficheros BRSTM, la información del fichero abierto, el control de velocidad y la reproducción con el bucle activado" width="1280" height="720" loading="lazy">
           </figure>
 
-          <div class="caso__informe">
+          <div class="case__report">
             <section>
-              <h4 class="caso__rotulo">--Problema</h4>
+              <h4 class="case__label">--Problema</h4>
               <p>Hice un pack de música para Retro Rewind, un mod de Mario Kart Wii, y quería escuchar esas canciones fuera de la consola. Estas canciones son BRSTM, archivos de audio con un punto de bucle para sonar sin fin, y para escucharlas en el ordenador hay que convertirlas y el bucle se pierde. Yendo a clase en metro, sin conexión, quise llevarlas en el móvil tal cual.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Solución</h4>
+              <h4 class="case__label">--Solución</h4>
               <p>Antes del móvil, el primer paso: un núcleo en C, rápido y fácil de llevar a otras plataformas, que lee el formato y decodifica el audio DSP-ADPCM, y una aplicación de escritorio encima, con control de velocidad en tiempo real e interfaz en español e inglés que cambia de idioma al momento. La versión 1.1 añade un deslizamiento al cambiar de modo, dibujado con doble búfer para que no parpadee. Nada del fichero se da por bueno sin comprobarlo antes.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Resultado</h4>
+              <h4 class="case__label">--Resultado</h4>
               <p>180 comprobaciones contra vgmstream, la herramienta de referencia: el audio decodificado sale idéntico byte a byte, y 38 ficheros corruptos a propósito fallan con el código de error exacto. Cada pull request pasa por SonarQube, con medida de cobertura, y por gitleaks, que busca secretos. Cada versión la compila GitHub Actions desde una etiqueta de Git, con su huella SHA-256 y una atestación de procedencia que cualquiera puede verificar.</p>
             </section>
           </div>
 
-          <figure class="caso__codigo">
-            <figcaption class="caso__codigo-pie">
-              <a class="caso__codigo-ruta" href="https://github.com/Marcobros1/brloop/blob/32e27769748796a9eab72ed1fec3b1e774e7a2ba/app/src/player.c#L346-L357" target="_blank" rel="noopener">app/src/player.c<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
+          <figure class="case__code">
+            <figcaption class="case__code-footer">
+              <a class="case__code-path" href="https://github.com/Marcobros1/brloop/blob/32e27769748796a9eab72ed1fec3b1e774e7a2ba/app/src/player.c#L346-L357" target="_blank" rel="noopener">app/src/player.c<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
               <span>La vuelta al punto de bucle. En la primera pasada guarda el estado del decodificador al entrar en el bucle y aquí lo restaura, así que el empalme es exacto a nivel de muestra sin fiarse de la tabla del fichero.</span>
             </figcaption>
-            <pre class="caso__codigo-texto" tabindex="0" style="--lineas: 12" aria-label="Código de app/src/player.c"><span class="caso__codigo-franja" aria-hidden="true"></span><code>if (p-&gt;cursor &gt;= info-&gt;total_samples) {
+            <pre class="case__code-text" tabindex="0" style="--lines: 12" aria-label="Código de app/src/player.c"><span class="case__code-bar" aria-hidden="true"></span><code>if (p-&gt;cursor &gt;= info-&gt;total_samples) {
     if (p-&gt;loop_enabled &amp;&amp; info-&gt;loop &amp;&amp; p-&gt;have_loop_state) {
         p-&gt;wraps++;
         p-&gt;last_wrap_position = info-&gt;loop_start;
@@ -462,52 +462,52 @@
         break;
     }</code></pre>
           </figure>
-          <p class="caso__enlaces">
+          <p class="case__links">
             <a href="https://github.com/Marcobros1/brloop" target="_blank" rel="noopener">Ver el código en GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://gamebanana.com/mods/697619" target="_blank" rel="noopener">El pack de música en GameBanana <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
+          <p class="case__contact"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
 
-        <article class="caso" id="furniro" aria-labelledby="caso-furniro" data-spec-stack="React, Redux Toolkit, NestJS" data-spec-team="13 personas" data-spec-role="Responsable del carril del carrito" data-spec-fact="Más revisiones del proyecto">
-          <header class="caso__cabeza">
-            <h3 class="caso__titulo" id="caso-furniro">Furniro</h3>
-            <p class="caso__resumen">Una tienda online de muebles hecha entre 13 personas en el bootcamp, trabajando como en una empresa.</p>
+        <article class="case" id="furniro" aria-labelledby="case-furniro" data-spec-stack="React, Redux Toolkit, NestJS" data-spec-team="13 personas" data-spec-role="Responsable del carril del carrito" data-spec-fact="Más revisiones del proyecto">
+          <header class="case__head">
+            <h3 class="case__title" id="case-furniro">Furniro</h3>
+            <p class="case__summary">Una tienda online de muebles hecha entre 13 personas en el bootcamp, trabajando como en una empresa.</p>
           </header>
 
-          <dl class="caso__ficha">
+          <dl class="case__specs">
             <div><dt>Tipo</dt><dd>Tienda online, backoffice y API, en equipo</dd></div>
             <div><dt>Papel</dt><dd>Responsable del carril del carrito, en un trío</dd></div>
             <div><dt>Stack</dt><dd>React, Redux Toolkit, NestJS, PostgreSQL y Playwright</dd></div>
             <div><dt>Equipo</dt><dd>13 personas</dd></div>
-            <div><dt>PR</dt><dd class="caso__dato">117</dd></div>
+            <div><dt>PR</dt><dd class="case__fact">117</dd></div>
           </dl>
 
-          <figure class="caso__medio">
+          <figure class="case__media">
             <img src="assets/images/software/furniro.webp?v=1" alt="Catálogo de la tienda Furniro con sillas y taburetes, filtros y la cabecera con la cuenta y el carrito" width="1280" height="720" loading="lazy">
           </figure>
 
-          <div class="caso__informe">
+          <div class="case__report">
             <section>
-              <h4 class="caso__rotulo">--Problema</h4>
+              <h4 class="case__label">--Problema</h4>
               <p>13 personas construyendo a la vez una tienda, su backoffice y la API, sin pisarse y con cada cambio revisado antes de llegar a producción.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Solución</h4>
+              <h4 class="case__label">--Solución</h4>
               <p>Cada tarjeta de Jira es una rama y una pull request pequeña, que solo entra con los tests en verde y una revisión. Dirigí el trío del carril del carrito, con <a href="https://github.com/jbalaguersalas" target="_blank" rel="noopener">José<span class="sr-only"> (GitHub, se abre en otra pestaña)</span></a> y <a href="https://github.com/javiervcf98" target="_blank" rel="noopener">Javier<span class="sr-only"> (GitHub, se abre en otra pestaña)</span></a>: las 11 tarjetas estaban a mi nombre y las repartí entre los tres. Al terminar el carrito seguimos juntos con el pago, el cierre de sesión y los tests e2e. Yo hice la cantidad del carrito en Redux Toolkit, el carrito en el móvil, y la cabecera y el pie de la tienda con el desplegable de cuenta, cada parte con sus tests y un test e2e con Playwright.</p>
             </section>
             <section>
-              <h4 class="caso__rotulo">--Resultado</h4>
+              <h4 class="case__label">--Resultado</h4>
               <p>La tienda está en línea y las 11 tarjetas del carril están terminadas. Fui quien más revisiones hizo de todo el proyecto: 33 revisiones en 8 pull requests de 7 compañeros, con 9 aprobaciones y 4 peticiones de cambios. El equipo fusionó 117 en total.</p>
             </section>
           </div>
 
-          <figure class="caso__codigo">
-            <figcaption class="caso__codigo-pie">
-              <a class="caso__codigo-ruta" href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/blob/0ed2172c846eee951457322e29e89c5249849190/shop/src/features/cart/cartSlice.ts#L95-L113" target="_blank" rel="noopener">shop/src/features/cart/cartSlice.ts<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
+          <figure class="case__code">
+            <figcaption class="case__code-footer">
+              <a class="case__code-path" href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/blob/0ed2172c846eee951457322e29e89c5249849190/shop/src/features/cart/cartSlice.ts#L95-L113" target="_blank" rel="noopener">shop/src/features/cart/cartSlice.ts<span class="sr-only"> (GitHub, se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
               <span>Cambiar la cantidad de un producto del carrito, de mi pull request #52. Nunca pasa del stock y, con cantidad 0, quita la línea. Devuelve un estado nuevo, sin modificar el anterior.</span>
             </figcaption>
-            <pre class="caso__codigo-texto" tabindex="0" style="--lineas: 19" aria-label="Código de shop/src/features/cart/cartSlice.ts"><span class="caso__codigo-franja" aria-hidden="true"></span><code>quantityChanged: (state, action: PayloadAction&lt;{ productId: string; quantity: number }&gt;) =&gt; {
+            <pre class="case__code-text" tabindex="0" style="--lines: 19" aria-label="Código de shop/src/features/cart/cartSlice.ts"><span class="case__code-bar" aria-hidden="true"></span><code>quantityChanged: (state, action: PayloadAction&lt;{ productId: string; quantity: number }&gt;) =&gt; {
   const { productId, quantity } = action.payload;
   const line = state.items.find((cartLine) =&gt; cartLine.productId === productId);
   if (!line || quantity &gt; line.stock) {
@@ -527,11 +527,11 @@
   };
 },</code></pre>
           </figure>
-          <p class="caso__enlaces">
+          <p class="case__links">
             <a href="https://furniro-shop-prod.netlify.app/" target="_blank" rel="noopener">Abrir la tienda <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/migueldonaire/furniro-bootcamp-fullstack/pulls?q=is%3Apr+author%3AMarcobros1" target="_blank" rel="noopener">Ver mis pull requests en GitHub <span aria-hidden="true">↗</span></a>
           </p>
-          <p class="caso__contactar"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
+          <p class="case__contact"><a href="#contacto">¿Te interesa algo así? Hablemos</a></p>
         </article>
       </section>
 
@@ -543,68 +543,68 @@
         <ul class="github-activity__list"></ul>
       </section>
 
-      <section aria-labelledby="indice-title">
-        <h2 class="sr-only" id="indice-title">Índice de proyectos</h2>
-        <ul class="indice" data-project-select>
-          <li class="indice__fila" data-vista="assets/images/juegos/your-mask.webp?v=1" data-video="assets/videos/demo.mp4">
-            <a class="indice__nombre" href="#your-mask">Your Mask</a>
-            <span class="indice__tipo">TFG, plataformas 2D</span>
-            <span class="indice__dato">Nota 10</span>
+      <section aria-labelledby="index-title">
+        <h2 class="sr-only" id="index-title">Índice de proyectos</h2>
+        <ul class="index" data-project-select>
+          <li class="index__row" data-preview="assets/images/juegos/your-mask.webp?v=1" data-video="assets/videos/demo.mp4">
+            <a class="index__name" href="#your-mask">Your Mask</a>
+            <span class="index__type">TFG, plataformas 2D</span>
+            <span class="index__fact">Nota 10</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/hooking-to-top.webp?v=2" data-video="assets/videos/juegos/hooking-to-top.mp4">
-            <a class="indice__nombre" href="#hooking-to-top">Hooking to Top</a>
-            <span class="indice__tipo">Team Lead, equipo de 7</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/hooking-to-top.webp?v=2" data-video="assets/videos/juegos/hooking-to-top.mp4">
+            <a class="index__name" href="#hooking-to-top">Hooking to Top</a>
+            <span class="index__type">Team Lead, equipo de 7</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/hugos-smoke-sauna.webp?v=2">
-            <a class="indice__nombre" href="#hugos-smoke-sauna">Hugo&rsquo;s Smoke Sauna</a>
-            <span class="indice__tipo">Minijuegos, cliente externo</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/hugos-smoke-sauna.webp?v=2">
+            <a class="index__name" href="#hugos-smoke-sauna">Hugo&rsquo;s Smoke Sauna</a>
+            <span class="index__type">Minijuegos, cliente externo</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/pied-piper-vr.webp?v=2" data-video="assets/videos/juegos/pied-piper-vr.mp4">
-            <a class="indice__nombre" href="#pied-piper-vr">Pied Piper VR</a>
-            <span class="indice__tipo">VR, Meta Quest 3</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/pied-piper-vr.webp?v=2" data-video="assets/videos/juegos/pied-piper-vr.mp4">
+            <a class="index__name" href="#pied-piper-vr">Pied Piper VR</a>
+            <span class="index__type">VR, Meta Quest 3</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/randomazer.webp?v=2" data-video="assets/videos/juegos/randomazer.mp4">
-            <a class="indice__nombre" href="#randomazer">RANDOMAZER</a>
-            <span class="indice__tipo">3D, generación procedimental</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/randomazer.webp?v=2" data-video="assets/videos/juegos/randomazer.mp4">
+            <a class="index__name" href="#randomazer">RANDOMAZER</a>
+            <span class="index__type">3D, generación procedimental</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/game-gallery.webp?v=1">
-            <a class="indice__nombre" href="#game-gallery">Marco&rsquo;s Game Gallery</a>
-            <span class="indice__tipo">Portfolio 3D jugable</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/game-gallery.webp?v=1">
+            <a class="index__name" href="#game-gallery">Marco&rsquo;s Game Gallery</a>
+            <span class="index__type">Portfolio 3D jugable</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/juegos/eternal-waves.webp?v=2" data-video="assets/videos/juegos/eternal-waves.mp4">
-            <a class="indice__nombre" href="#eternal-waves">Eternal Waves of Realism</a>
-            <span class="indice__tipo">Roguelike de acción 2D</span>
-            <span class="indice__dato">itch.io</span>
+          <li class="index__row" data-preview="assets/images/juegos/eternal-waves.webp?v=2" data-video="assets/videos/juegos/eternal-waves.mp4">
+            <a class="index__name" href="#eternal-waves">Eternal Waves of Realism</a>
+            <span class="index__type">Roguelike de acción 2D</span>
+            <span class="index__fact">itch.io</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/pixelizador-quieto.webp?v=1" data-vista-ajuste="contener">
-            <a class="indice__nombre" href="#pixelizador">Pixelizador</a>
-            <span class="indice__tipo">Visión por computador, GPU</span>
-            <span class="indice__dato">GitLab</span>
+          <li class="index__row" data-preview="assets/images/software/pixelizador-quieto.webp?v=1" data-preview-fit="contain">
+            <a class="index__name" href="#pixelizador">Pixelizador</a>
+            <span class="index__type">Visión por computador, GPU</span>
+            <span class="index__fact">GitLab</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/brloop.webp?v=3">
-            <a class="indice__nombre" href="#brloop">BRLoop</a>
-            <span class="indice__tipo">Reproductor de audio en C</span>
-            <span class="indice__dato">GitHub</span>
+          <li class="index__row" data-preview="assets/images/software/brloop.webp?v=3">
+            <a class="index__name" href="#brloop">BRLoop</a>
+            <span class="index__type">Reproductor de audio en C</span>
+            <span class="index__fact">GitHub</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/furniro.webp?v=1">
-            <a class="indice__nombre" href="#furniro">Furniro</a>
-            <span class="indice__tipo">Tienda en equipo de 13, React y NestJS</span>
-            <span class="indice__dato">En línea</span>
+          <li class="index__row" data-preview="assets/images/software/furniro.webp?v=1">
+            <a class="index__name" href="#furniro">Furniro</a>
+            <span class="index__type">Tienda en equipo de 13, React y NestJS</span>
+            <span class="index__fact">En línea</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/rastro-web.webp?v=1">
-            <a class="indice__nombre" href="#rastro">Rastro</a>
-            <span class="indice__tipo">Web React con API REST propia</span>
-            <span class="indice__dato">Netlify</span>
+          <li class="index__row" data-preview="assets/images/software/rastro-web.webp?v=1">
+            <a class="index__name" href="#rastro">Rastro</a>
+            <span class="index__type">Web React con API REST propia</span>
+            <span class="index__fact">Netlify</span>
           </li>
-          <li class="indice__fila" data-vista="assets/images/software/fitval-web.webp?v=1">
-            <a class="indice__nombre" href="#fitval-web">FitVal (web)</a>
-            <span class="indice__tipo">Web React con API NestJS propia</span>
-            <span class="indice__dato">Netlify</span>
+          <li class="index__row" data-preview="assets/images/software/fitval-web.webp?v=1">
+            <a class="index__name" href="#fitval-web">FitVal (web)</a>
+            <span class="index__type">Web React con API NestJS propia</span>
+            <span class="index__fact">Netlify</span>
           </li>
         </ul>
       </section>
@@ -616,8 +616,8 @@
 
       <section class="projects" aria-label="Juegos">
 
-        <article class="project project--destacado cut" id="hooking-to-top" data-spec-engine="Unity" data-spec-team="7 personas" data-spec-role="Team Lead" data-spec-fact="Publicado en itch.io">
-          <div class="project__media project__media--portada">
+        <article class="project project--featured cut" id="hooking-to-top" data-spec-engine="Unity" data-spec-team="7 personas" data-spec-role="Team Lead" data-spec-fact="Publicado en itch.io">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/hooking-to-top.webp?v=2" alt="Portada de Hooking to Top" width="640" height="360" loading="lazy">
           </div>
           <div class="project__body">
@@ -632,7 +632,7 @@
         </article>
 
         <article class="project cut" id="randomazer" data-spec-engine="Unity" data-spec-team="En solitario" data-spec-fact="60 FPS">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/randomazer.webp?v=2" alt="Portada de RANDOMAZER" width="640" height="360" loading="lazy">
           </div>
           <div class="project__body">
@@ -647,7 +647,7 @@
         </article>
 
         <article class="project cut" id="hugos-smoke-sauna" data-spec-engine="Unity" data-spec-team="4 personas" data-spec-role="Programación y sistemas" data-spec-fact="35 iteraciones">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/hugos-smoke-sauna.webp?v=2" alt="Portada de Hugo&rsquo;s Smoke Sauna" width="640" height="360" loading="lazy">
           </div>
           <div class="project__body">
@@ -662,7 +662,7 @@
         </article>
 
         <article class="project cut" id="pied-piper-vr" data-spec-engine="Unity XR" data-spec-fact="60 FPS en Meta Quest 3">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/pied-piper-vr.webp?v=2" alt="Portada de Pied Piper VR" width="640" height="360" loading="lazy">
           </div>
           <div class="project__body">
@@ -677,7 +677,7 @@
         </article>
 
         <article class="project cut" id="eternal-waves" data-spec-engine="Unity" data-spec-fact="Oleadas de 20 minutos">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/eternal-waves.webp?v=2" alt="Portada de Eternal Waves of Realism" width="640" height="360" loading="lazy">
           </div>
           <div class="project__body">
@@ -692,7 +692,7 @@
         </article>
 
         <article class="project cut" id="game-gallery" data-spec-engine="Unity" data-spec-fact="Publicado en itch.io">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/juegos/game-gallery.webp?v=1" alt="Sala de la galería 3D con las portadas de RANDOMAZER y Eternal Waves of Realism colgadas en la pared" width="1280" height="718" loading="lazy">
           </div>
           <div class="project__body">
@@ -717,7 +717,7 @@
       <section class="projects" aria-label="Software">
 
         <article class="project cut" id="rastro" data-spec-stack="React 19, Express 5, MongoDB" data-spec-fact="8 endpoints">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/software/rastro-web.webp?v=1" alt="Listado de anuncios de Rastro con filtros por categoría, ciudad y precio" width="1197" height="673" loading="lazy">
           </div>
           <div class="project__body">
@@ -732,12 +732,12 @@
             <a class="project__link" href="https://github.com/Marcobros1/rastro-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-rastro" target="_blank" rel="noopener">Código de la API ↗</a>
             <p class="api-status" data-api="api-rastro" role="status" hidden><span class="api-status__dot" aria-hidden="true"></span><span class="api-status__text">Comprobando la API…</span></p>
-            <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
+            <p class="project__notice">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
 
         <article class="project cut" id="pixelizador" data-spec-stack="Python, OpenCV, ONNX" data-spec-fact="~60 FPS en RX 6800M">
-          <div class="project__media project__media--portada project__media--sprite">
+          <div class="project__media project__media--cover project__media--sprite">
             <picture>
               <source srcset="assets/images/software/pixelizador-quieto.webp?v=1" media="(prefers-reduced-motion: reduce)">
               <img src="assets/images/software/pixelizador.webp?v=1" alt="Sprite pixelado de una persona caminando, generado por el Pixelizador a partir de un vídeo, sin fondo" width="130" height="345" loading="lazy">
@@ -756,7 +756,7 @@
         </article>
 
         <article class="project cut" id="fitval-web" data-spec-stack="React 19, TypeScript, NestJS">
-          <div class="project__media project__media--portada">
+          <div class="project__media project__media--cover">
             <img src="assets/images/software/fitval-web.webp?v=1" alt="Página de planes de FitVal con cuatro tarifas mensuales de gimnasio" width="1197" height="673" loading="lazy">
           </div>
           <div class="project__body">
@@ -770,7 +770,7 @@
             <a class="project__link" href="https://github.com/Marcobros1/fitval-web" target="_blank" rel="noopener">Código de la web ↗</a>
             <a class="project__link" href="https://github.com/Marcobros1/api-fitval" target="_blank" rel="noopener">Código de la API ↗</a>
             <p class="api-status" data-api="api-fitval" role="status" hidden><span class="api-status__dot" aria-hidden="true"></span><span class="api-status__text">Comprobando la API…</span></p>
-            <p class="project__aviso">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
+            <p class="project__notice">La API está en Render, plan gratuito: si lleva un rato sin uso, tarda unos 30 a 60 segundos en arrancar.</p>
           </div>
         </article>
 
@@ -808,9 +808,9 @@
       </section>
     </section>
 
-    <section class="seccion page container tono--contacto" id="contacto" data-seccion="contacto" aria-labelledby="contacto-titulo">
+    <section class="section page container tone--contacto" id="contacto" data-section-id="contacto" aria-labelledby="contact-title">
   <div class="page-head">
-        <h2 class="page-head__title" id="contacto-titulo">Contacto</h2>
+        <h2 class="page-head__title" id="contact-title">Contacto</h2>
         <p class="page-head__lead">
           Si tienes un equipo, un proyecto o solo una pregunta, escríbeme. Leo todos los mensajes y contesto a todos.
         </p>
@@ -844,11 +844,11 @@
           </div>
 
           <!-- Honeypot: hidden from view, from the tab order and from screen readers -->
-          <input class="form__trampa" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="form__honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <p class="form__aviso" role="status" aria-live="polite"></p>
+          <p class="form__notice" role="status" aria-live="polite"></p>
 
-          <button class="btn btn--principal form__submit" type="submit">Enviar mensaje</button>
+          <button class="btn btn--primary form__submit" type="submit">Enviar mensaje</button>
         </form>
 
         <aside class="contact__info cut" aria-label="Datos y redes">
@@ -880,7 +880,7 @@
                 </a>
               </li>
             </ul>
-          <p class="form__aviso"><small>Contesto siempre.</small></p>
+          <p class="form__notice"><small>Contesto siempre.</small></p>
           <img class="contact__avatar" src="assets/images/marco-habla.gif?v=2" alt="Retrato pixel art de Marco hablando" width="256" height="256" loading="lazy">
         </aside>
 
@@ -889,7 +889,7 @@
 
   </main>
 
-  <aside class="companion tono-fijo" data-page="inicio" aria-label="Mensaje de Marco">
+  <aside class="companion tone-fixed" data-page="inicio" aria-label="Mensaje de Marco">
     <ol class="companion__lines" hidden>
       <li>¡Hola! Soy Marco, o una versión pixelada de él.</li>
       <li>Hago juegos, webs y herramientas. Si algo te llama la atención, pregúntame.</li>
@@ -919,7 +919,7 @@
   </aside>
 
 
-  <footer class="site-footer tono--pie">
+  <footer class="site-footer tone--footer">
     <div class="site-footer__inner container">
       <section class="credits" aria-label="Créditos">
         <p class="credits__label">Créditos</p>

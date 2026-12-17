@@ -2,7 +2,7 @@
   "use strict";
 
   function initScrollReveal() {
-    const selector = ".page-head, .project, .timeline__item, .indice__fila, .form, .contact__info, .bio__figure";
+    const selector = ".page-head, .project, .timeline__item, .index__row, .form, .contact__info, .bio__figure";
     const elements = [...document.querySelectorAll(selector)];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!elements.length || reducedMotion || !("IntersectionObserver" in window)) return;

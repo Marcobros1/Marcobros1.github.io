@@ -1,11 +1,11 @@
 :root {
-  --font-titular: "Instrument Serif", "Times New Roman", serif;
-  --font-texto: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-lectura: "Instrument Sans", system-ui, sans-serif;
+  --font-headline: "Instrument Serif", "Times New Roman", serif;
+  --font-text: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-reading: "Instrument Sans", system-ui, sans-serif;
 
-  --font-display: var(--font-titular);
-  --font-body: var(--font-texto);
-  --font-outlier: var(--font-texto);
+  --font-display: var(--font-headline);
+  --font-body: var(--font-text);
+  --font-outlier: var(--font-text);
 
   --display-weight: 400;
   --tracking-display: -0.02em;
@@ -20,7 +20,7 @@
 }
 
 body {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-weight: 400;
   line-height: 1.7;
   font-feature-settings: "ss01", "ss02";
@@ -32,29 +32,29 @@ h2,
 .project__title,
 .bio__heading,
 .contact__info h2 {
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-weight: 400;
   letter-spacing: var(--tracking-display);
   line-height: 0.95;
 }
 
-.titular-remate {
+.headline-tail {
   font-style: italic;
   color: var(--color-accent);
 }
 
 h3,
 .timeline__item h3,
-.indice__nombre {
-  font-family: var(--font-texto);
+.index__name {
+  font-family: var(--font-text);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.35;
 }
 
 .project__title,
-.indice__nombre {
-  font-family: var(--font-titular);
+.index__name {
+  font-family: var(--font-headline);
   font-weight: 400;
   font-size: var(--text-title);
   letter-spacing: -0.01em;
@@ -66,10 +66,10 @@ h3,
 .bio__text p,
 .timeline__item p,
 .project__desc,
-.capitulo__lead,
+.chapter__lead,
 .live-code__caption,
 .companion__text {
-  font-family: var(--font-lectura);
+  font-family: var(--font-reading);
   font-size: 1.0625rem;
   line-height: 1.6;
   letter-spacing: 0;
@@ -88,14 +88,14 @@ h3,
 }
 
 .timeline__year,
-.indice__tipo,
-.indice__dato,
+.index__type,
+.index__fact,
 .project__tags li,
 .form__label,
 .live-code__bar,
 .bio__caption,
 .companion__name {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -104,7 +104,7 @@ h3,
 
 .brand,
 .nav__link {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -116,7 +116,7 @@ h3,
 }
 
 .btn {
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -196,7 +196,7 @@ html:not(.js) .ascii-portrait {
     overflow: hidden;
     white-space: nowrap;
     margin-inline: var(--space-sm);
-    font-family: var(--font-texto);
+    font-family: var(--font-text);
     font-size: 0.8125rem;
     letter-spacing: 0.1em;
     color: var(--color-rule-2);
@@ -291,13 +291,13 @@ html:not(.js) .ascii-portrait {
   }
 }
 
-.casos {
+.cases {
   display: grid;
   gap: var(--space-4xl);
   margin: var(--space-2xl) 0 var(--space-4xl);
 }
 
-.caso {
+.case {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   grid-template-areas:
@@ -310,13 +310,13 @@ html:not(.js) .ascii-portrait {
   border-top: 1px solid var(--color-rule-2);
 }
 
-.caso__cabeza {
+.case__head {
   grid-area: cabeza;
 }
 
-.caso__titulo {
+.case__title {
   margin: 0;
-  font-family: var(--font-titular);
+  font-family: var(--font-headline);
   font-weight: 400;
   font-size: clamp(3.5rem, 6vw + 1rem, 8rem);
   line-height: 0.9;
@@ -324,24 +324,24 @@ html:not(.js) .ascii-portrait {
   color: var(--color-ink);
 }
 
-.caso__resumen {
+.case__summary {
   margin: var(--space-lg) 0 0;
   max-width: 40ch;
-  font-family: var(--font-lectura);
+  font-family: var(--font-reading);
   font-size: var(--text-lead);
   line-height: 1.5;
   color: var(--color-ink-2);
 }
 
-.caso__ficha {
+.case__specs {
   grid-area: ficha;
   align-self: end;
   margin: 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
 }
 
-.caso__ficha div {
+.case__specs div {
   display: grid;
   grid-template-columns: 9ch minmax(0, 1fr);
   gap: var(--space-md);
@@ -349,26 +349,26 @@ html:not(.js) .ascii-portrait {
   border-bottom: 1px dashed var(--color-rule-2);
 }
 
-.caso__ficha dt {
+.case__specs dt {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
-.caso__ficha dd {
+.case__specs dd {
   margin: 0;
   color: var(--color-ink);
 }
 
-.caso__ficha .caso__dato {
-  font-family: var(--font-titular);
+.case__specs .case__fact {
+  font-family: var(--font-headline);
   font-size: 2.5rem;
   line-height: 0.9;
   color: var(--color-accent);
 }
 
-.caso__medio {
+.case__media {
   grid-area: medio;
   margin: 0;
   overflow: hidden;
@@ -376,8 +376,8 @@ html:not(.js) .ascii-portrait {
   background: var(--color-graphite);
 }
 
-.caso__medio img,
-.caso__medio video {
+.case__media img,
+.case__media video {
   display: block;
   width: 100%;
   height: auto;
@@ -385,16 +385,16 @@ html:not(.js) .ascii-portrait {
   object-fit: cover;
 }
 
-.caso__informe {
+.case__report {
   grid-area: informe;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
 }
 
-.caso__rotulo {
+.case__label {
   margin: 0 0 var(--space-sm);
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -402,24 +402,24 @@ html:not(.js) .ascii-portrait {
   color: var(--color-accent);
 }
 
-.caso__informe p {
+.case__report p {
   margin: 0;
-  font-family: var(--font-lectura);
+  font-family: var(--font-reading);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-ink-2);
 }
 
-.caso__enlaces {
+.case__links {
   grid-area: enlaces;
   margin: 0;
 }
 
-.caso__enlaces a {
+.case__links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -429,14 +429,14 @@ html:not(.js) .ascii-portrait {
   text-underline-offset: 0.3em;
 }
 
-.caso__contactar {
+.case__contact {
   grid-column: 1 / -1;
   margin: 0;
-  font-family: var(--font-lectura);
+  font-family: var(--font-reading);
   color: var(--color-ink-2);
 }
 
-.caso__contactar a {
+.case__contact a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -447,18 +447,18 @@ html:not(.js) .ascii-portrait {
   transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
 }
 
-.caso__contactar a::after {
+.case__contact a::after {
   content: " →";
   white-space: pre;
 }
 
-.caso__contactar a:hover {
+.case__contact a:hover {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
 }
 
 /* steps() holds the stripe still on each line, without JavaScript */
-.caso__codigo {
+.case__code {
   grid-column: 1 / -1;
   /* Without min-width: 0, long code widens the grid instead of scrolling */
   min-width: 0;
@@ -467,23 +467,23 @@ html:not(.js) .ascii-portrait {
   background: var(--color-graphite);
 }
 
-.caso__codigo-pie {
+.case__code-footer {
   display: grid;
   gap: var(--space-xs);
   padding: var(--space-md) var(--space-lg);
   border-bottom: 1px dashed var(--color-rule-2);
-  font-family: var(--font-lectura);
+  font-family: var(--font-reading);
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-graphite-muted);
 }
 
-.caso__codigo-ruta {
+.case__code-path {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
   color: var(--color-accent-2);
   text-decoration: underline;
@@ -491,39 +491,39 @@ html:not(.js) .ascii-portrait {
   text-underline-offset: 0.2em;
 }
 
-.caso__codigo-ruta:hover {
+.case__code-path:hover {
   text-decoration-color: var(--color-accent-2);
 }
 
-.caso__codigo-texto {
-  --alto-linea: 1.7em;
+.case__code-text {
+  --line-height: 1.7em;
   position: relative;
   margin: 0;
   padding: var(--space-lg);
   overflow-x: auto;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.8125rem;
-  line-height: var(--alto-linea);
+  line-height: var(--line-height);
   color: var(--color-graphite-ink);
   white-space: pre;
   tab-size: 4;
 }
 
-.caso__codigo-texto:focus-visible {
+.case__code-text:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
-.caso__codigo-texto code {
+.case__code-text code {
   position: relative;
 }
 
-.caso__codigo-franja {
+.case__code-bar {
   position: absolute;
   top: var(--space-lg);
   left: 0;
   right: 0;
-  height: var(--alto-linea);
+  height: var(--line-height);
   border-left: 2px solid var(--color-accent-2);
   background: color-mix(in oklch, var(--color-accent-2) 16%, transparent);
   opacity: 0;
@@ -531,24 +531,24 @@ html:not(.js) .ascii-portrait {
   transition: opacity var(--dur-micro) var(--ease-out);
 }
 
-.caso__codigo:hover .caso__codigo-franja {
+.case__code:hover .case__code-bar {
   opacity: 1;
-  animation: depurar calc(var(--lineas) * 0.5s) steps(var(--lineas), jump-end) infinite;
+  animation: debug-step calc(var(--lines) * 0.5s) steps(var(--lines), jump-end) infinite;
 }
 
-@keyframes depurar {
-  to { transform: translateY(calc(var(--lineas) * var(--alto-linea))); }
+@keyframes debug-step {
+  to { transform: translateY(calc(var(--lines) * var(--line-height))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caso__codigo:hover .caso__codigo-franja {
+  .case__code:hover .case__code-bar {
     opacity: 0;
     animation: none;
   }
 }
 
 @media (max-width: 760px) {
-  .caso__codigo-texto {
+  .case__code-text {
     padding: var(--space-md);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -556,7 +556,7 @@ html:not(.js) .ascii-portrait {
 }
 
 @media (max-width: 960px) {
-  .caso {
+  .case {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "cabeza"
@@ -566,7 +566,7 @@ html:not(.js) .ascii-portrait {
       "enlaces";
   }
 
-  .caso__informe {
+  .case__report {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
   }
@@ -577,7 +577,7 @@ html:not(.js) .ascii-portrait {
   align-items: center;
   gap: var(--space-xs);
   margin: 0;
-  font-family: var(--font-texto);
+  font-family: var(--font-text);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-ink-2);
@@ -622,25 +622,25 @@ html:not(.js) .ascii-portrait {
 }
 
 @media (min-width: 961px) {
-  .project--destacado {
+  .project--featured {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
-  .project--destacado .project__media--portada {
+  .project--featured .project__media--cover {
     aspect-ratio: auto;
     min-height: 100%;
     border-bottom: 0;
     border-right: var(--rule-hair) solid var(--color-rule);
   }
 
-  .project--destacado .project__body {
+  .project--featured .project__body {
     justify-content: center;
     padding: var(--space-2xl) var(--space-xl);
   }
 
-  .project--destacado .project__title {
+  .project--featured .project__title {
     font-size: var(--text-section);
   }
 }

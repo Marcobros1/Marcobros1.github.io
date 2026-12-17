@@ -12,7 +12,7 @@
     canvas.className = "hero-field";
     canvas.setAttribute("aria-hidden", "true");
     hero.prepend(canvas);
-    hero.classList.add("hero--campo");
+    hero.classList.add("hero--field");
 
     const context = canvas.getContext("2d");
     const rootStyle = getComputedStyle(document.documentElement);
@@ -69,7 +69,7 @@
         .map((element) => element.getBoundingClientRect())
         .filter((rect) => rect.width > 0 && rect.height > 0);
       gaps = [boundingBox(visibleRects("h1, .hero__sub, .hero__actions .btn, .main-menu a"))];
-      const portrait = visibleRects(".hero__escenario, .ascii-portrait");
+      const portrait = visibleRects(".ascii-portrait");
       if (portrait.length) gaps.push(boundingBox(portrait));
 
       masks = new Float32Array(columns * rows);
@@ -183,7 +183,7 @@
       paint(currentTime);
     });
     resizeObserver.observe(hero);
-    const textBlock = hero.querySelector(".hero__texto");
+    const textBlock = hero.querySelector(".hero__text");
     if (textBlock) resizeObserver.observe(textBlock);
     reducedMotion.addEventListener("change", () => {
       if (reducedMotion.matches) paint(currentTime);

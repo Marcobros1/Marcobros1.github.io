@@ -234,7 +234,7 @@
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function createContinueLink() {
-    const indexLinks = [...document.querySelectorAll(".indice__nombre")];
+    const indexLinks = [...document.querySelectorAll(".index__name")];
     const indexIds = indexLinks.map((anchor) => anchor.getAttribute("href").slice(1));
     const savedId = readSave(localStorage, indexIds);
     if (!savedId) return null;
@@ -371,17 +371,17 @@
 
   function readProjects(rows) {
     return rows.map((row) => {
-      const link = row.querySelector(".indice__nombre");
+      const link = row.querySelector(".index__name");
       const target = document.querySelector(link.getAttribute("href"));
       const dataset = target ? target.dataset : {};
-      const type = row.querySelector(".indice__tipo");
+      const type = row.querySelector(".index__type");
       const desc = target ? target.querySelector(".project__desc") : null;
       return {
         id: link.getAttribute("href").slice(1),
         title: link.textContent.trim(),
         type: type ? type.textContent.trim() : "",
-        image: row.dataset.vista,
-        fit: row.dataset.vistaAjuste === "contener" ? "contain" : "cover",
+        image: row.dataset.preview,
+        fit: row.dataset.previewFit === "contain" ? "contain" : "cover",
         video: row.dataset.video,
         link: link.getAttribute("href"),
         desc: desc ? desc.textContent.trim() : "",
@@ -403,10 +403,10 @@
   }
 
   function initProjectSelect() {
-    const list = document.querySelector(".indice[data-project-select]");
+    const list = document.querySelector(".index[data-project-select]");
     if (!list) return;
-    const rows = [...list.querySelectorAll(".indice__fila")];
-    const links = rows.map((row) => row.querySelector(".indice__nombre"));
+    const rows = [...list.querySelectorAll(".index__row")];
+    const links = rows.map((row) => row.querySelector(".index__name"));
     const projects = readProjects(rows);
     let achievements = [];
     try {
@@ -454,7 +454,7 @@
     const wrapper = createElement("div", "project-select");
     list.before(wrapper);
     wrapper.append(list, panel);
-    list.classList.add("indice--menu");
+    list.classList.add("index--menu");
 
     function render(view, userSelected) {
       title.textContent = view.title;

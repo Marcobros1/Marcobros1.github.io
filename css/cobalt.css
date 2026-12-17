@@ -149,7 +149,7 @@ body {
   box-shadow: none;
 }
 
-.btn--principal {
+.btn--primary {
   background: var(--color-accent);
   border-color: var(--color-accent-edge);
   color: var(--color-accent-ink);
@@ -225,17 +225,6 @@ textarea:focus-visible {
   flex-wrap: wrap;
   gap: var(--space-md);
   margin-top: var(--space-xl);
-}
-
-/* Placeholder only: js/companion.js moves the fixed .companion portrait over this gap */
-.hero__escenario {
-  justify-self: center;
-  width: min(100%, 300px);
-  aspect-ratio: 1;
-}
-
-html:not(.js) .hero__escenario {
-  display: none;
 }
 
 .page {
@@ -321,7 +310,7 @@ html:not(.js) .hero__escenario {
   height: auto;
 }
 
-.project__media--portada {
+.project__media--cover {
   min-height: 0;
   padding: 0;
   aspect-ratio: 16 / 9;
@@ -329,8 +318,8 @@ html:not(.js) .hero__escenario {
   background: var(--color-graphite);
 }
 
-.project__media--portada img,
-.project__media--portada video {
+.project__media--cover img,
+.project__media--cover video {
   display: block;
   max-width: none;
   width: 100%;
@@ -339,12 +328,12 @@ html:not(.js) .hero__escenario {
   transition: transform var(--dur-long) var(--ease-out);
 }
 
-.project__media--portada video {
+.project__media--cover video {
   object-fit: contain;
   background: var(--color-graphite);
 }
 
-.project:hover .project__media--portada img {
+.project:hover .project__media--cover img {
   transform: scale(1.03);
 }
 
@@ -439,7 +428,7 @@ html:not(.js) .hero__escenario {
   margin-top: calc(-1 * var(--space-sm));
 }
 
-.project__aviso {
+.project__notice {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -526,7 +515,7 @@ html:not(.js) .hero__escenario {
 }
 
 /* Vertical padding gives a 44 px tap target without moving the text */
-.cert__enlace {
+.cert__link {
   display: inline-block;
   padding-block: var(--space-sm);
   margin-block: calc(-1 * var(--space-sm));
@@ -537,12 +526,12 @@ html:not(.js) .hero__escenario {
   transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
 }
 
-.cert__enlace::after {
+.cert__link::after {
   content: " ↗";
   color: var(--color-muted);
 }
 
-.cert__enlace:hover {
+.cert__link:hover {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
 }
@@ -708,7 +697,7 @@ html:not(.js) .hero__escenario {
   background: var(--color-key-face);
   color: var(--color-ink);
   box-shadow: var(--shadow-key);
-  animation: social-flota 3.4s var(--ease-in-out) infinite;
+  animation: social-float 3.4s var(--ease-in-out) infinite;
   animation-delay: calc(var(--i, 0) * 180ms);
   transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
@@ -719,7 +708,7 @@ html:not(.js) .hero__escenario {
   border-color: var(--color-accent-edge);
   color: var(--color-accent-ink);
   box-shadow: var(--shadow-key-accent);
-  animation: social-salto 550ms var(--ease-out);
+  animation: social-hop 550ms var(--ease-out);
 }
 
 .social__link:active {
@@ -735,7 +724,7 @@ html:not(.js) .hero__escenario {
   fill: currentColor;
 }
 
-@keyframes social-flota {
+@keyframes social-float {
   0%,
   100% {
     transform: translateY(0);
@@ -745,7 +734,7 @@ html:not(.js) .hero__escenario {
   }
 }
 
-@keyframes social-salto {
+@keyframes social-hop {
   0% {
     transform: translateY(0) scale(1);
   }
@@ -811,18 +800,18 @@ html:not(.js) .hero__escenario {
   pointer-events: none;
 }
 
-.hero--campo::before {
+.hero--field::before {
   display: none;
 }
 
-.indice {
+.index {
   margin: 0;
   padding: 0;
   list-style: none;
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-.indice__fila {
+.index__row {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr);
   gap: var(--gap-columns);
@@ -831,7 +820,7 @@ html:not(.js) .hero__escenario {
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.indice__nombre {
+.index__name {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -844,23 +833,23 @@ html:not(.js) .hero__escenario {
   transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 
-.indice__fila:hover .indice__nombre,
-.indice__nombre:focus-visible {
+.index__row:hover .index__name,
+.index__name:focus-visible {
   color: var(--color-accent);
   transform: translateX(var(--space-xs));
 }
 
-.indice__tipo {
+.index__type {
   color: var(--color-ink-2);
 }
 
-.indice__dato {
+.index__fact {
   font-size: var(--text-sm);
   color: var(--color-muted);
   text-align: right;
 }
 
-.indice__vista {
+.index__preview {
   position: fixed;
   left: 0;
   top: 0;
@@ -877,23 +866,23 @@ html:not(.js) .hero__escenario {
   transition: opacity var(--dur-short) var(--ease-out);
 }
 
-.indice__vista.is-active {
+.index__preview.is-active {
   opacity: 1;
 }
 
-.indice__vista img {
+.index__preview img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.indice__vista--contener img {
+.index__preview--contain img {
   object-fit: contain;
   image-rendering: pixelated;
 }
 
-.indice__velo {
+.index__veil {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1057,43 +1046,6 @@ html:not(.js) .hero__escenario {
   border-color: var(--color-accent-edge);
 }
 
-/* Absolute, so it scrolls with the page; js/companion.js sets --stage-x, --stage-y and --stage-width from the gap */
-.companion.is-ready.on-stage {
-  position: absolute;
-  left: var(--stage-x);
-  top: var(--stage-y);
-  right: auto;
-  bottom: auto;
-  z-index: var(--z-raised);
-  width: var(--stage-width);
-  max-width: none;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.companion.on-stage .companion__face {
-  width: var(--stage-width);
-  height: var(--stage-width);
-  padding: var(--space-md);
-  border-bottom-width: 4px;
-}
-
-/* --stage-bubble-width is computed without the scrollbar, so the bubble never overflows on mobile */
-.companion.on-stage .companion__bubble {
-  flex-shrink: 0;
-  width: var(--stage-bubble-width, 380px);
-  translate: var(--stage-bubble-offset, 0px) 0;
-}
-
-.companion.on-stage .companion__bubble::after {
-  right: auto;
-  bottom: auto;
-  left: 50%;
-  top: -7px;
-  transform: translateX(-50%) rotate(-45deg);
-}
-
 @keyframes companion-enter {
   from {
     opacity: 0;
@@ -1106,21 +1058,21 @@ html:not(.js) .hero__escenario {
 }
 
 ::view-transition-old(root) {
-  animation: salida-pagina 180ms var(--ease-in) both;
+  animation: page-exit 180ms var(--ease-in) both;
 }
 
 ::view-transition-new(root) {
-  animation: entrada-pagina 320ms var(--ease-out) both;
+  animation: page-enter 320ms var(--ease-out) both;
 }
 
-@keyframes salida-pagina {
+@keyframes page-exit {
   to {
     opacity: 0;
     transform: translateY(-12px);
   }
 }
 
-@keyframes entrada-pagina {
+@keyframes page-enter {
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -1183,27 +1135,24 @@ html:not(.js) .hero__escenario {
   .project__body {
     padding: var(--space-lg);
   }
-  .hero__escenario {
-    width: min(100%, 220px);
-  }
 }
 
 @media (max-width: 560px) {
-  .indice__fila {
+  .index__row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-xs) var(--space-md);
   }
-  .indice__tipo {
+  .index__type {
     grid-column: 1;
     grid-row: 2;
     font-size: var(--text-sm);
   }
   /* Without an explicit column, auto-placement put the value in column 1 and pushed the name right */
-  .indice__nombre {
+  .index__name {
     grid-column: 1;
     grid-row: 1;
   }
-  .indice__dato {
+  .index__fact {
     grid-column: 2;
     grid-row: 1;
   }
@@ -1211,15 +1160,15 @@ html:not(.js) .hero__escenario {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .cert__enlace,
-  .indice__nombre,
+  .cert__link,
+  .index__name,
   .social__link,
   .companion__button,
   .companion__face,
-  .project__media--portada img {
+  .project__media--cover img {
     transition: none;
   }
-  .project:hover .project__media--portada img {
+  .project:hover .project__media--cover img {
     transform: none;
   }
   .companion__bubble {
@@ -1230,8 +1179,8 @@ html:not(.js) .hero__escenario {
   .social__link:focus-visible {
     animation: none;
   }
-  .indice__fila:hover .indice__nombre,
-  .indice__nombre:focus-visible {
+  .index__row:hover .index__name,
+  .index__name:focus-visible {
     transform: none;
   }
   .js .reveal,
@@ -1257,10 +1206,10 @@ html:not(.js) .hero__escenario {
 .bio__text li,
 .timeline__item,
 .project__desc,
-.project__aviso,
-.indice__nombre,
-.indice__tipo,
-.indice__dato,
+.project__notice,
+.index__name,
+.index__type,
+.index__fact,
 .form__label {
   text-shadow: 0 0 3px var(--color-paper), 0 0 8px var(--color-paper);
 }
