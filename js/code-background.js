@@ -7,15 +7,15 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const shuffle = (list) =>
     list
-      .map((l) => ({ l, k: Math.random() }))
-      .sort((a, b) => a.k - b.k)
-      .map((x) => x.l);
+      .map((item) => ({ item, key: Math.random() }))
+      .sort((first, second) => first.key - second.key)
+      .map((entry) => entry.item);
 
   let mounted = false;
   let update = () => {};
 
   function publish(available) {
-    const lines = available.flatMap((s) => s.code.split("\n")).filter((l) => l.trim().length > 6);
+    const lines = available.flatMap((source) => source.code.split("\n")).filter((line) => line.trim().length > 6);
     if (!mounted) {
       if (lines.length) {
         mounted = true;

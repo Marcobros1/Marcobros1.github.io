@@ -146,7 +146,7 @@
       .filter((line) => line.length > 8);
   }
 
-  function el(tag, className, text) {
+  function makeElement(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text) node.textContent = text;
@@ -158,7 +158,7 @@
   }
 
   function addToWorld(tag, className, text, x, y) {
-    const node = el(tag, className, text);
+    const node = makeElement(tag, className, text);
     place(node, x, y);
     world.append(node);
     return node;
@@ -171,7 +171,7 @@
   }
 
   function createOverlay() {
-    overlay = el("div", "level tone-fixed");
+    overlay = makeElement("div", "level tone-fixed");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Nivel de plataformas: los proyectos de Marco");
@@ -181,37 +181,37 @@
   }
 
   function createScene() {
-    const sceneNode = el("div", "level-scene");
+    const sceneNode = makeElement("div", "level-scene");
     sceneNode.setAttribute("aria-hidden", "true");
     backgrounds = createBackgrounds(level.width);
     for (const background of backgrounds) sceneNode.append(background.node);
-    pixelBackground = el("div", "level-pixel-background");
+    pixelBackground = makeElement("div", "level-pixel-background");
     sceneNode.append(pixelBackground);
     createWorld();
     sceneNode.append(world);
-    darkness = el("div", "level-darkness");
-    light = el("div", "level-darkness__light");
+    darkness = makeElement("div", "level-darkness");
+    light = makeElement("div", "level-darkness__light");
     darkness.append(light);
     sceneNode.append(darkness);
     return sceneNode;
   }
 
   function createBar() {
-    const bar = el("div", "level-bar");
-    progress = el("p", "level-bar__progress");
+    const bar = makeElement("div", "level-bar");
+    progress = makeElement("p", "level-bar__progress");
     progress.setAttribute("aria-hidden", "true");
-    const exit = el("button", "level-bar__exit", "Salir");
+    const exit = makeElement("button", "level-bar__exit", "Salir");
     exit.type = "button";
     exit.setAttribute("aria-keyshortcuts", "Escape");
     exit.addEventListener("click", close);
-    scoreboard = el("p", "level-bar__score");
+    scoreboard = makeElement("p", "level-bar__score");
     scoreboard.setAttribute("aria-hidden", "true");
     bar.append(progress, scoreboard, exit);
     return bar;
   }
 
   function createHud() {
-    const hud = el("div", "game-hud");
+    const hud = makeElement("div", "game-hud");
     hud.setAttribute("aria-hidden", "true");
     hud.innerHTML =
       '<p class="game-hud__keys"><kbd>←</kbd><kbd>→</kbd> mover · <kbd>↑</kbd> o <kbd>Espacio</kbd> saltar · <kbd>↓</kbd> bajar · <kbd>J</kbd>, <kbd>Mayús</kbd> o clic gancho · <kbd>E</kbd> abrir · <kbd>Tab</kbd> final · <kbd>Esc</kbd> salir</p>' +
@@ -221,24 +221,24 @@
   }
 
   function createContactPanel() {
-    contactPanel = el("nav", "level-contact");
+    contactPanel = makeElement("nav", "level-contact");
     contactPanel.setAttribute("aria-label", "Contacto");
     contactPanel.hidden = true;
-    contactPanel.append(el("p", "level-contact__title", "Has llegado. Hablamos:"));
-    const list = el("ul", "level-contact__list");
+    contactPanel.append(makeElement("p", "level-contact__title", "Has llegado. Hablamos:"));
+    const list = makeElement("ul", "level-contact__list");
     for (const contact of readContact()) {
-      const item = el("li");
+      const item = makeElement("li");
       item.append(createContactLink(contact));
       list.append(item);
     }
     contactPanel.append(list);
-    summary = el("p", "level-contact__summary");
+    summary = makeElement("p", "level-contact__summary");
     contactPanel.append(summary);
     return contactPanel;
   }
 
   function createContactLink({ href, text }) {
-    const link = el("a", "level-contact__link", text);
+    const link = makeElement("a", "level-contact__link", text);
     link.href = href;
     if (!href.startsWith("mailto:")) {
       link.target = "_blank";
@@ -260,7 +260,7 @@
   const GLYPH_WIDTH = 9;
 
   function createGlyphBackground(width) {
-    const node = el("div", "level-background level-background--glyphs");
+    const node = makeElement("div", "level-background level-background--glyphs");
     const random = levelApi.seededRandom(7);
     const columns = Math.ceil((width * PARALLAX.far + BACKGROUND_EXTRA) / GLYPH_WIDTH);
     const rows = [];
@@ -283,7 +283,7 @@
   const CODE_CHAR_WIDTH = 8;
 
   function createCodeBackground(width) {
-    const node = el("div", "level-background level-background--code");
+    const node = makeElement("div", "level-background level-background--code");
     const code = readCode();
     if (!code.length) return node;
     const random = levelApi.seededRandom(3);
@@ -302,14 +302,14 @@
   const RULE_CHAR_WIDTH = 10;
 
   function createRulesBackground(width) {
-    const node = el("div", "level-background level-background--rules");
+    const node = makeElement("div", "level-background level-background--rules");
     const length = Math.ceil((width * PARALLAX.near + BACKGROUND_EXTRA) / RULE_CHAR_WIDTH);
     node.textContent = ["=".repeat(length), "", "", "", "", "", "-".repeat(length)].join("\n");
     return node;
   }
 
   function createWorld() {
-    world = el("div", "level-world");
+    world = makeElement("div", "level-world");
     createGround();
     createPlatforms();
     createLabels();
@@ -320,7 +320,7 @@
     createAnchors();
     createBossNodes();
     createEnemies();
-    rope = el("div", "level-rope");
+    rope = makeElement("div", "level-rope");
     rope.hidden = true;
     world.append(rope);
     createPlayer();
@@ -395,7 +395,7 @@
   function createCollectibles() {
     items = levelApi.placeCollectibles(level, levelApi.FACTS);
     itemNodes = items.map((item) => addToWorld("div", "level-item", "{ }", item.x, item.y));
-    factLabel = el("p", "level-fact");
+    factLabel = makeElement("p", "level-fact");
     factLabel.hidden = true;
     world.append(factLabel);
   }
@@ -411,16 +411,16 @@
   function createStation(project, index, sign) {
     const node = addToWorld("section", "level-station", "", sign.x, 0);
     const number = `${twoDigits(index + 1)} / ${twoDigits(projects.length)}`;
-    const frame = el("figure", "level-sign");
+    const frame = makeElement("figure", "level-sign");
     frame.style.width = `${sign.width}px`;
     frame.style.height = `${sign.height}px`;
     frame.style.transform = `translate3d(0, ${sign.y}px, 0)`;
     frame.append(createScreenshot(project, sign));
     node.append(
-      el("p", "level-station__number", number),
-      el("h3", "level-station__name", project.title),
-      el("p", "level-station__card", `${project.type} · ${project.fact}`),
-      el("p", "level-station__desc", project.description),
+      makeElement("p", "level-station__number", number),
+      makeElement("h3", "level-station__name", project.title),
+      makeElement("p", "level-station__card", `${project.type} · ${project.fact}`),
+      makeElement("p", "level-station__desc", project.description),
       frame,
     );
     return frame;
@@ -432,7 +432,7 @@
 
   function createScreenshot(project, sign) {
     const className = project.imageFit === "contain" ? "level-sign__img level-sign__img--contain" : "level-sign__img";
-    const screenshot = el("img", className);
+    const screenshot = makeElement("img", className);
     screenshot.src = project.image;
     screenshot.alt = "";
     screenshot.width = sign.width;
@@ -446,9 +446,9 @@
     goalNode = addToWorld("section", "level-goal", "", level.goal.x, 0);
     goalNode.hidden = true;
     goalNode.append(
-      el("p", "level-station__number", "Fin del nivel"),
-      el("h3", "level-goal__title", "Contacto"),
-      el("div", "level-goal__post"),
+      makeElement("p", "level-station__number", "Fin del nivel"),
+      makeElement("h3", "level-goal__title", "Contacto"),
+      makeElement("div", "level-goal__post"),
     );
   }
 
@@ -463,7 +463,7 @@
 
   function createEnemies() {
     enemyNodes = level.enemies.map((enemy) => {
-      const node = el("p", "level-enemy", enemy.text);
+      const node = makeElement("p", "level-enemy", enemy.text);
       node.style.width = `${enemy.width}px`;
       world.append(node);
       return node;
@@ -471,14 +471,14 @@
   }
 
   function createPlayer() {
-    player = el("div", "game-player");
-    image = el("img", "game-player__sprite");
+    player = makeElement("div", "game-player");
+    image = makeElement("img", "game-player__sprite");
     image.alt = "";
     image.width = IMAGE.size;
     image.height = IMAGE.size;
     image.src = SPRITE.idle;
     image.dataset.state = "idle";
-    mask = el("pre", "game-player__mask", "/‾‾‾‾‾\\\n| ◉ ◉ |\n \\___/");
+    mask = makeElement("pre", "game-player__mask", "/‾‾‾‾‾\\\n| ◉ ◉ |\n \\___/");
     mask.hidden = true;
     player.append(image, mask);
     world.append(player);

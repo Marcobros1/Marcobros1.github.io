@@ -189,10 +189,10 @@
           const i = row * cols + col;
           if (glyphs[i] === "" || tones[i] !== tone) continue;
           const amount = scramble[i];
-          const ch = amount > 0.15 && Math.random() < amount
+          const char = amount > 0.15 && Math.random() < amount
             ? SCRAMBLE_CHARS[(Math.random() * SCRAMBLE_CHARS.length) | 0]
             : glyphs[i];
-          ctx.fillText(ch, col * cellX * scale, row * cellY * scale);
+          ctx.fillText(char, col * cellX * scale, row * cellY * scale);
         }
       }
     }

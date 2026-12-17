@@ -33,17 +33,17 @@
   }
 
   function validate() {
-    const ok = [
+    const allValid = [
       mark(nameField, nameField.value.trim().length > 0),
       mark(emailField, VALID_EMAIL.test(emailField.value.trim())),
       mark(messageField, messageField.value.trim().length > 0),
     ].every(Boolean);
-    if (!ok) {
+    if (!allValid) {
       notify("Revisa los campos marcados.", "error");
       const first = form.querySelector("[aria-invalid='true']");
       if (first) first.focus();
     }
-    return ok;
+    return allValid;
   }
 
   for (const field of [nameField, emailField, messageField]) {
@@ -90,8 +90,8 @@
     }
   }
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
     if (!validate()) return;
     // Only a bot fills the honeypot: fake success and send nothing
     if (honeypot && honeypot.checked) {

@@ -20,12 +20,12 @@
   }
 
   function when(date) {
-    const d = new Date(date);
-    const time = d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    const parsed = new Date(date);
+    const time = parsed.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
     const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(date).setHours(0, 0, 0, 0)) / 86400000);
     if (days === 0) return `hoy a las ${time}`;
     if (days === 1) return `ayer a las ${time}`;
-    return `el ${d.toLocaleDateString("es-ES", { weekday: "long" })} a las ${time}`;
+    return `el ${parsed.toLocaleDateString("es-ES", { weekday: "long" })} a las ${time}`;
   }
 
   function render(badge, data) {
