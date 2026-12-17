@@ -1,71 +1,11 @@
-@media (min-width: 961px) {
-  .scroll-scenes .scene {
-    position: relative;
-  }
-
-  .scroll-scenes .scene__layer {
-    position: sticky;
-    top: 72px;
-    min-height: calc(100vh - 72px);
-    min-height: calc(100dvh - 72px);
-  }
-}
-
-@media (min-width: 961px) {
-  .scroll-scenes .scene--hero {
-    height: 200vh;
-    height: 200dvh;
-  }
-
-  .scroll-scenes .scene--hero .hero {
-    display: flex;
-    align-items: center;
-  }
-
-  /* perspective only affects direct children, so it goes on the headline's parent */
-  .scroll-scenes .scene--hero .hero > .container {
-    width: 100%;
-    perspective: 1200px;
-  }
-
-  .scroll-scenes .scene--hero .hero__text {
-    transform-origin: 30% 50%;
-    transform:
-      translateZ(calc(var(--progress, 0) * -600px))
-      rotateX(calc(var(--progress, 0) * 18deg));
-    opacity: calc(1 - max(0, var(--progress, 0) - 0.4) * 1.6);
-    will-change: transform, opacity;
-  }
-
-  .scroll-scenes .scene--hero .hero-field,
-  .scroll-scenes .scene--hero .ascii-portrait {
-    opacity: calc(1 - max(0, var(--progress, 0) - 0.35) * 1.8);
-  }
-}
-
-@media (min-width: 961px) {
-  /* No transition: the 600 ms entrance from scroll-reveal.js would make the cards lag behind the scroll */
-  .scroll-scenes .chapter .project {
-    --entrance: clamp(0, (var(--progress, 1) - 0.1 - var(--order, 0) * 0.04) * 6, 1);
-    opacity: var(--entrance);
-    transform: translateY(calc((1 - var(--entrance)) * 48px));
-    transition: none;
-  }
-
-  .scroll-scenes .chapter .project:nth-child(2) { --order: 1; }
-  .scroll-scenes .chapter .project:nth-child(3) { --order: 2; }
-  .scroll-scenes .chapter .project:nth-child(4) { --order: 3; }
-}
-
-
 .nav__link[aria-current="true"] {
   color: var(--color-ink);
   border-bottom-color: var(--color-accent);
 }
 
 .tone--inicio {
-  --santal-fondo: oklch(98.6% 0.005 250);
-  --santal-campo: oklch(60% 0.02 256);
+  --tone-background: oklch(98.6% 0.005 250);
+  --tone-field: oklch(60% 0.02 256);
 }
 
 :root:has(body[data-tone="biografia"]) {
@@ -83,7 +23,7 @@
   --color-key-face: oklch(93% 0.015 255);
   --color-key-edge: oklch(70% 0.03 256);
   --color-error: oklch(45% 0.19 27);
-  --santal-campo: oklch(52% 0.03 258);
+  --tone-field: oklch(52% 0.03 258);
 }
 
 :root:has(body[data-tone="portfolio"]) {
@@ -101,7 +41,7 @@
   --color-key-face: oklch(37% 0.06 262);
   --color-key-edge: oklch(24% 0.05 262);
   --color-error: oklch(75% 0.14 27);
-  --santal-campo: oklch(64% 0.05 256);
+  --tone-field: oklch(64% 0.05 256);
 }
 
 :root:has(body[data-tone="contacto"]) {
@@ -119,10 +59,10 @@
   --color-key-face: oklch(24% 0.04 262);
   --color-key-edge: oklch(14% 0.03 262);
   --color-error: oklch(75% 0.14 27);
-  --santal-campo: oklch(52% 0.04 258);
+  --tone-field: oklch(52% 0.04 258);
 }
 
-/* Cobalt computes key shadows in :root from paper colours, so they are redeclared to read the current tone */
+/* tokens.css computes key shadows in :root from paper colours, so they are redeclared to read the current tone */
 :root:has(body[data-tone]) {
   --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.12);
   --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(0% 0 0 / 0.4), inset 0 1px 0 oklch(100% 0 0 / 0.22);
@@ -181,7 +121,7 @@ body[data-tone="contacto"] .code-background__row {
 /* --color-rule-2 does not reach 3:1 on every tone */
 .tone--contacto .form__input,
 .tone--contacto .form__textarea {
-  border-color: var(--santal-campo);
+  border-color: var(--tone-field);
 }
 
 .tone-fixed.site-header {
@@ -224,6 +164,7 @@ html:has(.site-footer.tone--footer) body {
   display: block;
 }
 
+/* Must come after the .tone--contacto field border, which has the same specificity */
 .form__input[aria-invalid="true"],
 .form__textarea[aria-invalid="true"] {
   border-color: var(--color-error);

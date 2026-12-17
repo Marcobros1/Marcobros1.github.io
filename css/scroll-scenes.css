@@ -1,0 +1,58 @@
+@media (min-width: 961px) {
+  .scroll-scenes .scene {
+    position: relative;
+  }
+
+  .scroll-scenes .scene__layer {
+    position: sticky;
+    top: 72px;
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
+  }
+}
+
+@media (min-width: 961px) {
+  .scroll-scenes .scene--hero {
+    height: 200vh;
+    height: 200dvh;
+  }
+
+  .scroll-scenes .scene--hero .hero {
+    display: flex;
+    align-items: center;
+  }
+
+  /* perspective only affects direct children, so it goes on the headline's parent */
+  .scroll-scenes .scene--hero .hero > .container {
+    width: 100%;
+    perspective: 1200px;
+  }
+
+  .scroll-scenes .scene--hero .hero__text {
+    transform-origin: 30% 50%;
+    transform:
+      translateZ(calc(var(--progress, 0) * -600px))
+      rotateX(calc(var(--progress, 0) * 18deg));
+    opacity: calc(1 - max(0, var(--progress, 0) - 0.4) * 1.6);
+    will-change: transform, opacity;
+  }
+
+  .scroll-scenes .scene--hero .hero-field,
+  .scroll-scenes .scene--hero .ascii-portrait {
+    opacity: calc(1 - max(0, var(--progress, 0) - 0.35) * 1.8);
+  }
+}
+
+@media (min-width: 961px) {
+  /* No transition: the 600 ms entrance from scroll-reveal.js would make the cards lag behind the scroll */
+  .scroll-scenes .chapter .project {
+    --entrance: clamp(0, (var(--progress, 1) - 0.1 - var(--order, 0) * 0.04) * 6, 1);
+    opacity: var(--entrance);
+    transform: translateY(calc((1 - var(--entrance)) * 48px));
+    transition: none;
+  }
+
+  .scroll-scenes .chapter .project:nth-child(2) { --order: 1; }
+  .scroll-scenes .chapter .project:nth-child(3) { --order: 2; }
+  .scroll-scenes .chapter .project:nth-child(4) { --order: 3; }
+}
