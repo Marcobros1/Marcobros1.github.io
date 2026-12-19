@@ -470,10 +470,12 @@
 .pause-menu {
   position: fixed;
   inset: 0;
-  background: color-mix(in oklch, var(--color-ink) 80%, transparent);
+  background: color-mix(in oklch, var(--color-ink) 85%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
-  z-index: 200;
+  z-index: var(--z-modal);
   padding: var(--space-xl);
 }
 
@@ -496,8 +498,9 @@
   padding: 0;
   list-style: none;
   border: var(--rule-hair) solid var(--color-rule-2);
-  background: color-mix(in oklch, var(--color-ink) 90%, transparent);
+  background: color-mix(in oklch, var(--color-ink) 96%, transparent);
   border-radius: var(--radius-input);
+  box-shadow: var(--shadow-key);
 }
 
 .pause-menu__list li {
