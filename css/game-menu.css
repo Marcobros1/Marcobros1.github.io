@@ -471,8 +471,6 @@
   position: fixed;
   inset: 0;
   background: var(--color-ink);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   z-index: var(--z-modal);
@@ -487,7 +485,7 @@
   margin: 0 0 var(--space-lg);
   font-family: var(--font-headline);
   font-size: var(--text-title);
-  color: var(--color-ink);
+  color: var(--color-key-face);
 }
 
 .pause-menu__list {
@@ -519,7 +517,7 @@
   background: var(--color-ink);
   font-family: var(--font-text);
   font-size: 0.875rem;
-  color: var(--color-accent-wash);
+  color: var(--color-key-face);
   text-decoration: none;
   cursor: pointer;
 }
