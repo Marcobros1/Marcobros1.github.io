@@ -192,11 +192,12 @@
 
     // Canvas text does not trigger font loading: request the font explicitly
     const fontLoaded = document.fonts ? document.fonts.load('12px "Geist Mono"') : Promise.resolve();
-    fontLoaded.catch(() => {}).then(() => {
+    const startField = () => {
       measure();
       paint(reducedMotion.matches ? 12 : performance.now() / 1000);
       start();
-    });
+    };
+    fontLoaded.then(startField, startField);
   }
 
   if (document.readyState === "loading") {

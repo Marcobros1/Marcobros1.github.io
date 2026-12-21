@@ -13,7 +13,7 @@
   if (navigation && navigation.type !== "navigate") return;
 
   const GESTURES = ["wheel", "touchstart", "pointerdown", "keydown"];
-  const scrollPadding = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const scrollPadding = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 
   let lastHeight = null;
 

@@ -57,17 +57,17 @@
   <link rel="stylesheet" href="css/game-mode.css?v=17">
   <link rel="stylesheet" href="css/game-menu.css?v=24">
   <script src="js/js-enabled.js?v=1" defer></script>
-  <script src="js/hero-field.js?v=3" defer></script>
+  <script src="js/hero-field.js?v=4" defer></script>
   <script src="js/title-scramble.js?v=1" defer></script>
-  <script src="js/index-preview.js?v=2" defer></script>
+  <script src="js/index-preview.js?v=3" defer></script>
   <script src="js/scroll-reveal.js?v=2" defer></script>
   <script src="js/companion.js?v=43" defer></script>
-  <script src="js/code-source.js?v=2" defer></script>
+  <script src="js/code-source.js?v=4" defer></script>
   <script src="js/code-background.js?v=8" defer></script>
   <script src="js/live-code.js?v=9" defer></script>
-  <script src="js/contact-form.js?v=5" defer></script>
+  <script src="js/contact-form.js?v=7" defer></script>
   <script src="js/copy-email.js?v=3" defer></script>
-  <script src="js/ascii-portrait.js?v=12" defer></script>
+  <script src="js/ascii-portrait.js?v=13" defer></script>
   <script src="js/api-status.js?v=7" defer></script>
   <script src="js/section-nav.js?v=2" defer></script>
   <script src="js/nav-progress.js?v=1" defer></script>
@@ -78,10 +78,10 @@
   <script src="js/game-mode-physics.js?v=8" defer></script>
   <script src="js/game-mode-level.js?v=12" defer></script>
   <script src="js/game-mode.js?v=20" defer></script>
-  <script src="js/game-menu.js?v=19" defer></script>
-  <script src="js/github-activity.js?v=3" defer></script>
+  <script src="js/game-menu.js?v=21" defer></script>
+  <script src="js/github-activity.js?v=4" defer></script>
   <script src="js/card-clips.js?v=5" defer></script>
-  <script src="js/anchor-landing.js?v=1" defer></script>
+  <script src="js/anchor-landing.js?v=2" defer></script>
 </head>
 <body>
 
@@ -854,7 +854,8 @@
           </div>
 
           <!-- Honeypot: hidden from view, from the tab order and from screen readers -->
-          <input class="form__honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="form__honeypot" for="contact-botcheck" aria-hidden="true">No rellenar</label>
+          <input class="form__honeypot" type="checkbox" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p class="form__notice" role="status" aria-live="polite"></p>
 

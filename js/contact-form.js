@@ -1,6 +1,21 @@
 (() => {
   "use strict";
 
+  // Not a regex: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/ backtracks on long input (SonarCloud S8786)
+  function isValidEmail(text) {
+    if (/\s/.test(text)) return false;
+    const atIndex = text.indexOf("@");
+    if (atIndex < 1 || atIndex !== text.lastIndexOf("@")) return false;
+    const domain = text.slice(atIndex + 1);
+    const lastDot = domain.lastIndexOf(".");
+    return lastDot >= 1 && domain.length - lastDot - 1 >= 2;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { isValidEmail };
+    return;
+  }
+
   const form = document.querySelector("#contacto form");
   if (!form) return;
 
@@ -19,8 +34,6 @@
   const ACCESS_KEY = atob("NmI0MDIyMTUtNWM0MC00OGFlLWJlZDctNGM5OGVlYjc0Njli");
   const MAX_WAIT = 15000;
 
-  const VALID_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
   function mark(field, valid) {
     if (valid) field.removeAttribute("aria-invalid");
     else field.setAttribute("aria-invalid", "true");
@@ -35,7 +48,7 @@
   function validate() {
     const allValid = [
       mark(nameField, nameField.value.trim().length > 0),
-      mark(emailField, VALID_EMAIL.test(emailField.value.trim())),
+      mark(emailField, isValidEmail(emailField.value.trim())),
       mark(messageField, messageField.value.trim().length > 0),
     ].every(Boolean);
     if (!allValid) {
@@ -49,7 +62,7 @@
   for (const field of [nameField, emailField, messageField]) {
     field.addEventListener("input", () => {
       if (field.getAttribute("aria-invalid") !== "true") return;
-      const valid = field === emailField ? VALID_EMAIL.test(field.value.trim()) : field.value.trim().length > 0;
+      const valid = field === emailField ? isValidEmail(field.value.trim()) : field.value.trim().length > 0;
       mark(field, valid);
     });
   }
@@ -99,6 +112,6 @@
       notify("Mensaje enviado. Te responderé lo antes posible.", "ok");
       return;
     }
-    send();
+    void send();
   });
 })();

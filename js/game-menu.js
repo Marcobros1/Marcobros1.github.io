@@ -145,11 +145,23 @@
 
   const normalizeText = (text) => text.replace(/[\u2018\u2019]/g, "'").trim().toLowerCase();
 
+  // Same result as /^(.*)\(([^)]+)\)\s*$/ without its backtracking (SonarCloud S8786)
+  function splitAchievement(achievement) {
+    const trimmed = achievement.trimEnd();
+    if (!trimmed.endsWith(")")) return null;
+    const lineBreak = trimmed.search(/[\n\r\u2028\u2029]/);
+    const lastOpenAllowed = Math.min(trimmed.length - 3, lineBreak === -1 ? Infinity : lineBreak);
+    if (lastOpenAllowed < 0) return null;
+    const open = trimmed.lastIndexOf("(", lastOpenAllowed);
+    if (open < 0 || open <= trimmed.lastIndexOf(")", trimmed.length - 2)) return null;
+    return { text: trimmed.slice(0, open), fact: trimmed.slice(open + 1, -1) };
+  }
+
   function projectAchievement(achievements, title) {
     if (!Array.isArray(achievements) || !title) return null;
     for (const achievement of achievements) {
-      const match = /^(.*)\(([^)]+)\)\s*$/.exec(achievement);
-      if (match && normalizeText(match[2]) === normalizeText(title)) return match[1].trim();
+      const parts = splitAchievement(achievement);
+      if (parts && normalizeText(parts.fact) === normalizeText(title)) return parts.text.trim();
     }
     return null;
   }
@@ -573,7 +585,7 @@
       if (result.complete) {
         progress = 0;
         winkCompanion();
-        window.open("https://marcobros1.itch.io/marcos-game-gallery", "_blank");
+        window.open("https://marcobros1.itch.io/marcos-game-gallery", "_blank", "noopener,noreferrer");
       }
     });
   }

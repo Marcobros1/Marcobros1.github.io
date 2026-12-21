@@ -126,7 +126,7 @@
           clearOrder.push(i);
         }
         for (let i = clearOrder.length - 1; i > 0; i--) {
-          const j = (Math.random() * (i + 1)) | 0;
+          const j = Math.trunc(Math.random() * (i + 1));
           [clearOrder[i], clearOrder[j]] = [clearOrder[j], clearOrder[i]];
         }
 

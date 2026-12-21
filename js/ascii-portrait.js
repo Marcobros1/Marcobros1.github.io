@@ -190,7 +190,7 @@
           if (glyphs[i] === "" || tones[i] !== tone) continue;
           const amount = scramble[i];
           const char = amount > 0.15 && Math.random() < amount
-            ? SCRAMBLE_CHARS[(Math.random() * SCRAMBLE_CHARS.length) | 0]
+            ? SCRAMBLE_CHARS[Math.trunc(Math.random() * SCRAMBLE_CHARS.length)]
             : glyphs[i];
           ctx.fillText(char, col * cellX * scale, row * cellY * scale);
         }
@@ -256,9 +256,10 @@
 
   // Canvas text does not load the font by itself: request it before the first draw
   const fontReady = document.fonts ? document.fonts.load(`14px ${FONT_STACK}`) : Promise.resolve();
-  fontReady.catch(() => {}).then(() => {
+  const startPortrait = () => {
     measure();
     draw();
     container.classList.add("is-ready");
-  });
+  };
+  fontReady.then(startPortrait, startPortrait);
 })();

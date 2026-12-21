@@ -41,6 +41,15 @@
   const RETRY_MAX = 600000;
   const OTHER_RETRIES = 5;
 
+  // Trims leading and trailing "\n" without a regex: /^\n+|\n+$/ backtracks on long runs (SonarCloud S8786)
+  function trimNewlines(text) {
+    let startIndex = 0;
+    let endIndex = text.length;
+    while (startIndex < endIndex && text[startIndex] === "\n") startIndex++;
+    while (endIndex > startIndex && text[endIndex - 1] === "\n") endIndex--;
+    return text.slice(startIndex, endIndex);
+  }
+
   function stripComments(code) {
     let output = "";
     let i = 0;
@@ -73,16 +82,15 @@
       output += char;
       i++;
     }
-    return output
+    return trimNewlines(output
       .split(/\r?\n/)
-      .map((line) => line.replace(/\s+$/, ""))
+      .map((line) => line.trimEnd())
       .join("\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .replace(/^\n+|\n+$/g, "");
+      .replace(/\n{3,}/g, "\n\n"));
   }
 
   function extract(code, start, end) {
-    const lines = code.replace(/\r/g, "").split("\n");
+    const lines = code.replaceAll("\r", "").split("\n");
     const startIndex = lines.findIndex((line) => line.includes(start));
     if (startIndex < 0) return null;
     const endIndex = lines.findIndex((line, lineIndex) => lineIndex > startIndex && line === end);
@@ -202,7 +210,7 @@
     page.subscribe(listener);
   }
 
-  const api = { SOURCES, create, subscribe };
+  const api = { SOURCES, create, subscribe, stripComments };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CodeSource = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
