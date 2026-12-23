@@ -1,13 +1,13 @@
 {
-  "actualizado": "2026-12-23T14:42:19.799Z",
+  "actualizado": "2026-12-23T20:16:35.690Z",
   "apis": {
     "api-rastro": {
       "codigo": 200,
-      "segundos": 18.4
+      "segundos": 16.4
     },
     "api-fitval": {
       "codigo": 200,
-      "segundos": 23.9
+      "segundos": 29.8
     }
   }
 }
