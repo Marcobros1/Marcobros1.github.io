@@ -315,20 +315,12 @@
     const title = document.createElement("h2");
     title.className = "player-card__title";
     title.textContent = "Ficha de desarrollador";
-    const avatar = document.createElement("img");
-    avatar.className = "player-card__avatar";
-    avatar.src = "assets/images/marco-cara.png?v=3";
-    avatar.alt = "";
-    avatar.width = 96;
-    avatar.height = 96;
     const name = document.createElement("p");
     name.className = "player-card__name";
     name.textContent = "Marco de Miguel Parga";
     const header = document.createElement("div");
     header.className = "player-card__header";
-    const heading = document.createElement("div");
-    heading.append(title, name);
-    header.append(avatar, heading);
+    header.append(title, name);
 
     const list = document.createElement("dl");
     list.className = "player-card__attributes";

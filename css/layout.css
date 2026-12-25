@@ -642,27 +642,6 @@ textarea:focus-visible {
 
 .contact__info {
   padding: var(--space-xl);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-lg);
-  align-items: start;
-}
-
-.contact__info > * {
-  grid-column: 1;
-}
-
-.contact__info > .contact__avatar {
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  align-self: center;
-}
-
-.contact__avatar {
-  display: block;
-  width: 140px;
-  height: auto;
-  image-rendering: pixelated;
 }
 
 .contact__info a[href^="mailto"] {
@@ -1124,18 +1103,6 @@ textarea:focus-visible {
   }
   .companion__actions {
     margin-top: var(--space-xs);
-  }
-  .contact__info {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .contact__info > .contact__avatar {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    margin-bottom: var(--space-md);
-  }
-  .contact__avatar {
-    width: 96px;
   }
   .form__row--half {
     grid-template-columns: minmax(0, 1fr);

@@ -236,18 +236,8 @@
 }
 
 .player-card__header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
   padding-bottom: var(--space-md);
   border-bottom: 1px dashed var(--color-rule-2);
-}
-
-.player-card__avatar {
-  width: 72px;
-  height: 72px;
-  border: var(--rule-hair) solid var(--color-rule-2);
-  image-rendering: pixelated;
 }
 
 .player-card__title {
@@ -258,6 +248,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent);
+}
+
+/* Outranks the paragraph margin of .bio__text, which holds the card */
+.player-card .player-card__name {
+  margin-bottom: 0;
 }
 
 .player-card__name {
