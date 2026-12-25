@@ -38,7 +38,7 @@
   }
 
   .scroll-scenes .scene--hero .hero-field,
-  .scroll-scenes .scene--hero .ascii-portrait {
+  .scroll-scenes .scene--hero .hero-showcase {
     opacity: calc(1 - max(0, var(--progress, 0) - 0.35) * 1.8);
   }
 }

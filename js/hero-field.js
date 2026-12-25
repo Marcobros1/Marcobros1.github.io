@@ -69,8 +69,8 @@
         .map((element) => element.getBoundingClientRect())
         .filter((rect) => rect.width > 0 && rect.height > 0);
       gaps = [boundingBox(visibleRects("h1, .hero__sub, .hero__actions .btn, .main-menu a"))];
-      const portrait = visibleRects(".ascii-portrait");
-      if (portrait.length) gaps.push(boundingBox(portrait));
+      const showcase = visibleRects(".hero-showcase");
+      if (showcase.length) gaps.push(boundingBox(showcase));
 
       masks = new Float32Array(columns * rows);
       fades = new Float32Array(columns * rows);

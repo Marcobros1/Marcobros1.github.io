@@ -123,39 +123,64 @@ h3,
   text-transform: uppercase;
 }
 
-.ascii-portrait {
-  --portrait-skin: oklch(62% 0.12 256);
-  --portrait-dark: var(--color-ink);
+.hero-showcase {
+  align-self: start;
   justify-self: center;
-  width: min(100%, 460px);
+  /* Shorter screens get a smaller drawing, so the corner companion does not cover it */
+  width: min(100%, 460px, max(320px, 100vh - 310px));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.hero-showcase.is-ready {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-showcase__art {
+  --showcase-light: oklch(62% 0.12 256);
+  --showcase-dark: var(--color-ink);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   cursor: crosshair;
-  opacity: 0;
-  transition: opacity 600ms var(--ease-out);
 }
 
-.ascii-portrait.is-ready {
-  opacity: 1;
-}
-
-.ascii-portrait__canvas {
+.hero-showcase__canvas {
   display: block;
 }
 
-html:not(.js) .ascii-portrait {
+.hero-showcase__link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: var(--space-sm) auto 0;
+  font-family: var(--font-text);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero-showcase__link:hover {
+  color: var(--color-accent-deep);
+}
+
+html:not(.js) .hero-showcase {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ascii-portrait {
+  .hero-showcase {
     transition: none;
   }
 }
 
 @media (max-width: 960px) {
-  .ascii-portrait {
+  .hero-showcase {
     width: min(100%, 320px);
     margin-top: var(--space-xl);
   }
