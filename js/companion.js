@@ -10,26 +10,18 @@
     const readLines = () => [...companion.querySelectorAll(".companion__lines li")].map((item) => item.textContent.trim());
     let lines = readLines();
     if (!lines.length) return;
-    // When closed, only open if the event asks (detail.open): simulating a click would mark it as dismissed
     companion.addEventListener("companion:lines", (event) => {
-      lines = readLines();
-      if (event.detail && event.detail.open) openUnlessProtected();
-      else if (!bubble.hidden) showLine(0);
+      receive(readLines(), Boolean(event.detail && event.detail.isNew));
     });
 
-    let isProtected = false;
     document.addEventListener("companion:protect", (event) => {
-      isProtected = Boolean(event.detail);
-      if (isProtected && !bubble.hidden) hide(false);
+      if (event.detail && !bubble.hidden) hide();
     });
 
-    // On a narrow screen the protected panel fills the view, so the comment would cover it
-    const narrowScreen = window.matchMedia("(max-width: 560px)");
     document.addEventListener("companion:say", (event) => {
       if (!event.detail || !event.detail.text) return;
-      if (sessionStorage.getItem(closedKey) || (isProtected && narrowScreen.matches)) return;
-      lines = [event.detail.text];
-      open();
+      const isRepeated = lines.length === 1 && lines[0] === event.detail.text;
+      receive([event.detail.text], hasNews || !isRepeated);
     });
 
     const bubble = companion.querySelector(".companion__bubble");
@@ -50,6 +42,7 @@
     const seenKey = `companion-seen-${companion.dataset.page}`;
     const closedKey = "companion-closed";
 
+    let hasNews = false;
     let lineIndex = 0;
     let typingTimer = 0;
     let typing = false;
@@ -88,7 +81,20 @@
       typeNext();
     }
 
+    function setNews(value) {
+      hasNews = value && !sessionStorage.getItem(closedKey);
+      companion.classList.toggle("has-news", hasNews);
+      if (bubble.hidden) face.setAttribute("aria-label", hasNews ? "Abrir el mensaje nuevo de Marco" : "Abrir el mensaje de Marco");
+    }
+
+    function receive(newLines, isNew) {
+      lines = newLines;
+      if (bubble.hidden) setNews(isNew);
+      else showLine(0);
+    }
+
     function open() {
+      setNews(false);
       bubble.hidden = false;
       companion.classList.add("is-open");
       face.setAttribute("aria-expanded", "true");
@@ -96,17 +102,18 @@
       showLine(0);
     }
 
-    function openUnlessProtected() {
-      if (!isProtected) open();
-    }
-
-    function hide(remember) {
+    function hide() {
       stopTyping();
       bubble.hidden = true;
       companion.classList.remove("is-open");
       face.setAttribute("aria-expanded", "false");
       face.setAttribute("aria-label", "Abrir el mensaje de Marco");
-      if (remember) sessionStorage.setItem(closedKey, "1");
+    }
+
+    function silence() {
+      sessionStorage.setItem(closedKey, "1");
+      hide();
+      face.focus();
     }
 
     nextButton.addEventListener("click", () => {
@@ -118,38 +125,30 @@
       if (lineIndex < lines.length - 1) {
         showLine(lineIndex + 1);
       } else {
-        hide(false);
+        hide();
         face.focus();
       }
     });
 
-    closeButton.addEventListener("click", () => {
-      hide(true);
-      face.focus();
-    });
+    closeButton.addEventListener("click", silence);
 
     face.addEventListener("click", () => {
       if (bubble.hidden) open();
-      else hide(true);
+      else hide();
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !bubble.hidden) {
-        hide(true);
-        face.focus();
-      }
+      if (event.key !== "Escape" || bubble.hidden) return;
+      // game-menu.js listens after this one and would open the pause, finding the bubble already closed
+      event.stopImmediatePropagation();
+      silence();
     });
 
     companion.classList.add("is-ready");
 
-    // In the corner of a narrow screen it would cover the hero, so it waits for the first scroll
     if (!sessionStorage.getItem(closedKey) && !sessionStorage.getItem(seenKey)) {
       sessionStorage.setItem(seenKey, "1");
-      if (window.matchMedia("(max-width: 560px)").matches) {
-        window.addEventListener("scroll", () => setTimeout(openUnlessProtected, 400), { once: true, passive: true });
-      } else {
-        setTimeout(openUnlessProtected, reducedMotion.matches ? 0 : 1200);
-      }
+      setNews(true);
     }
   }
 
